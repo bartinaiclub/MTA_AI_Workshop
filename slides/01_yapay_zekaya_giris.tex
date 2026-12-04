@@ -160,7 +160,7 @@
 \begin{frame}{2. İlham Kaynağı: Doğal (Biyolojik) Nöron}
     \centering
     \vspace{0.5em}
-    \begin{tikzpicture}[node distance=0.6cm]
+    \begin{tikzpicture}[node distance=0.45cm, scale=0.88, transform shape]
         \node[pcard={fillSky}{accSky}, minimum width=2.7cm] (d)
             {\textbf{\small\color{accSky!85!black}Dendritler}\\[2pt]\scriptsize\color{fgMuted}Komşu nöronlardan\\gelen sinyalleri alır};
         \node[pcard={fillIndigo}{accIndigo}, minimum width=3.1cm, right=of d] (s)
@@ -187,7 +187,7 @@
         \begin{column}{0.56\textwidth}
             \centering
             \vspace{0.2em}
-            \begin{tikzpicture}
+            \begin{tikzpicture}[scale=0.86, transform shape]
                 % Inputs
                 \node[pnode={fillSky}{accSky}] (x1) at (0, 2.2) {$x_1$};
                 \node[pnode={fillSky}{accSky}] (x2) at (0, 1.0) {$x_2$};
@@ -232,7 +232,7 @@
             \centering
             {\small\bfseries\color{accMint!85!black}Doğrusal Ayrılabilir (AND)}\vspace{0.4em}
 
-            \begin{tikzpicture}[scale=1.15]
+            \begin{tikzpicture}[scale=0.98, transform shape]
                 \draw[parrow] (-0.2,0) -- (2.5,0) node[right, font=\scriptsize] {$x_1$};
                 \draw[parrow] (0,-0.2) -- (0,2.4) node[above, font=\scriptsize] {$x_2$};
                 % Points: (0,0),(1,0),(0,1) -> 0 (Rose); (1,1) -> 1 (Mint)
@@ -249,7 +249,7 @@
             \centering
             {\small\bfseries\color{accRose}Doğrusal Ayrılamaz (XOR)}\vspace{0.4em}
 
-            \begin{tikzpicture}[scale=1.15]
+            \begin{tikzpicture}[scale=0.98, transform shape]
                 \draw[parrow] (-0.2,0) -- (2.5,0) node[right, font=\scriptsize] {$x_1$};
                 \draw[parrow] (0,-0.2) -- (0,2.4) node[above, font=\scriptsize] {$x_2$};
                 % Points: (0,0),(1,1) -> 0 (Rose); (1,0),(0,1) -> 1 (Mint)
@@ -274,7 +274,7 @@
 \begin{frame}{5. Yapay Zeka Kışları (AI Winters) ve Yeniden Doğuş}
     \centering
     \vspace{0.4em}
-    \begin{tikzpicture}[node distance=0.4cm]
+    \begin{tikzpicture}[node distance=0.35cm, scale=0.87, transform shape]
         \node[pcard={fillRose}{accRose}, minimum width=2.7cm] (w1)
             {\textbf{\footnotesize\color{accRose}1969--1980}\\[2pt]\scriptsize\textbf{1. AI Kışı}\\[1pt]\color{fgMuted}Minsky \& Papert\\XOR eleştirisi};
         \node[pcard={fillMint}{accMint}, minimum width=2.7cm, right=of w1] (r1)
@@ -302,7 +302,7 @@
     \begin{columns}[T]
         \begin{column}{0.52\textwidth}
             \centering
-            \begin{tikzpicture}[scale=0.92]
+            \begin{tikzpicture}[scale=0.85, transform shape]
                 % Input layer
                 \node[pnode={fillSky}{accSky}] (i1) at (0, 2.2) {$x_1$};
                 \node[pnode={fillSky}{accSky}] (i2) at (0, 0.8) {$x_2$};
@@ -332,7 +332,8 @@
         \begin{column}{0.45\textwidth}
             \vspace{0.2em}
             \begin{itemize}
-                \setlength\itemsep{0.6em}
+                \setlength\itemsep{0.35em}
+                \small
                 \item \textbf{Gizli Katmanlar:} Birden fazla doğruyu birleştirerek \textbf{doğrusal olmayan karar sınırları} (ör. XOR) çizer.
                 \item \textbf{Doğrusal Olmayan Aktivasyon:} \texttt{ReLU}, \texttt{Sigmoid}, \texttt{Tanh} olmadan katman eklemek tek katmana indirgenir.
                 \item \textbf{Backpropagation:} Hatayı çıktıdan geriye dağıtarak ağırlıkları günceller (Gradyan İnişi).
@@ -346,7 +347,7 @@
 \begin{frame}{7. Modern Yapay Sinir Ağı (ANN) Yaklaşımları}
     \centering
     \vspace{0.2em}
-    \begin{tikzpicture}[node distance=0.45cm]
+    \begin{tikzpicture}[node distance=0.45cm, scale=0.95, transform shape]
         \node[pcard={fillSky}{accSky}, minimum width=4.0cm, minimum height=1.75cm] (cnn) at (0, 2.3)
             {\textbf{\small\color{accSky!85!black}CNN (Evrişimli Ağlar)}\\[3pt]
              \scriptsize\color{fgMuted}Görüntü, video ve uzamsal\\örüntü tanıma (ResNet, YOLO)};
@@ -375,7 +376,8 @@
 % ----------------------------------------------------------------------
 \begin{frame}{8. Özet ve Atölye Yolculuğumuz}
     \begin{itemize}
-        \setlength\itemsep{0.6em}
+        \setlength\itemsep{0.35em}
+        \small
         \item Yapay sinir ağları, biyolojik nörondaki \textbf{ağırlıklı toplama ve eşik} fikrinin matematiksel modelidir.
         \item Tek katmanlı \textbf{Perseptron} yalnızca doğrusal ayrılabilen problemleri çözer; \textbf{XOR} sınırı ilk AI kışını tetikledi.
         \item \textbf{MLP + Backpropagation + Doğrusal Olmayan Aktivasyon} bu sınırı aşarak modern derin öğrenmenin temelini attı.
