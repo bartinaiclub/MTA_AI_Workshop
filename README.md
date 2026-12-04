@@ -22,6 +22,8 @@ MTA_AI_Workshop/
 ├── notebooks/                  # Ders ve uygulama defterleri (.ipynb)
 │   ├── 00_kurulum_testi.ipynb          # Ortam doğrulama defteri
 │   └── 01_hafta_python_temelleri.ipynb # 1. Hafta: Değişkenlerden sınıflara Python temelleri
+├── slides/                     # LaTeX Beamer sunum taslakları (.tex)
+│   └── slide_structure.tex             # 1. Hafta sunum şablonu
 ├── src/                        # Ortak Python modülleri ve yardımcı betikler
 └── data/                       # Atölyede kullanılacak örnek veri setleri
 ```

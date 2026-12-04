@@ -1,0 +1,339 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Modern minimal Beamer theme
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% Color palette (MTA Tech Navy & Teal)
+\definecolor{mtaNavy}{RGB}{15, 38, 72}
+\definecolor{mtaTeal}{RGB}{0, 128, 128}
+\definecolor{mtaLight}{RGB}{244, 247, 251}
+\definecolor{codeBg}{RGB}{246, 248, 250}
+\definecolor{codeKw}{RGB}{0, 80, 179}
+\definecolor{codeStr}{RGB}{163, 21, 21}
+\definecolor{codeCmt}{RGB}{96, 115, 130}
+
+\setbeamercolor{palette primary}{bg=mtaNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=mtaTeal,fg=white}
+\setbeamercolor{palette tertiary}{bg=mtaNavy,fg=white}
+\setbeamercolor{structure}{fg=mtaNavy}
+\setbeamercolor{title}{bg=mtaNavy,fg=white}
+\setbeamercolor{frametitle}{bg=mtaNavy,fg=white}
+\setbeamercolor{block title}{bg=mtaTeal,fg=white}
+\setbeamercolor{block body}{bg=mtaLight,fg=black}
+
+% Fonts & Turkish UTF-8 (XeLaTeX / Tectonic compatible)
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{hyperref}
+
+% Python code listing style with Turkish UTF-8 support
+\lstdefinestyle{pycode}{
+    language=Python,
+    backgroundcolor=\color{codeBg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codeKw}\bfseries,
+    stringstyle=\color{codeStr},
+    commentstyle=\color{codeCmt}\itshape,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{mtaNavy!25},
+    breaklines=true,
+    tabsize=4,
+    literate=
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+        {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
+        {ı}{{\i}}1    {İ}{{\.{I}}}1
+        {ö}{{\"o}}1   {Ö}{{\"O}}1
+        {ş}{{\c{s}}}1 {Ş}{{\c{S}}}1
+        {ü}{{\"u}}1   {Ü}{{\"U}}1
+}
+\lstset{style=pycode}
+
+% Helper command for live-coding notebook cue
+\newcommand{\nbcue}[1]{%
+    \vfill
+    \hfill{\scriptsize\color{mtaTeal}\textbf{Canlı Kodlama:} \texttt{notebooks/01\_hafta\_python\_temelleri.ipynb} $\rightarrow$ #1}
+}
+
+% Metadata
+\title[MTA Yapay Zeka Atölyesi]{Python ve Yapay Zeka Atölyesi}
+\subtitle{1. Hafta: Değişkenlerden Sınıflara Python Temelleri}
+\author{Milli Teknoloji Atölyesi}
+\date{2026}
+
+\begin{document}
+
+% ----------------------------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{1. Hafta Akışı ve Seviye Haritası}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Temel Katman (Bölüm 1--4)}
+                \begin{enumerate}
+                    \item Değişkenler, Veri Tipleri, \texttt{f-string}
+                    \item Operatörler ve Koşullu İfadeler
+                    \item Veri Yapıları (\texttt{list}, \texttt{tuple}, \texttt{dict}, \texttt{set})
+                    \item Döngüler ve Comprehension
+                \end{enumerate}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{İleri Katman (Bölüm 5--9)}
+                \begin{enumerate}
+                    \setcounter{enumi}{4}
+                    \item Fonksiyonlar (\texttt{*args}, \texttt{**kwargs})
+                    \item \texttt{lambda}, \texttt{sorted}, \texttt{map}, \texttt{filter}
+                    \item Hata Yönetimi ve Modüller
+                    \item OOP: Sınıflar, Magic Metotlar, \texttt{@dataclass}
+                    \item Hafta Sonu Mini Uygulaması
+                \end{enumerate}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \nbcue{Tüm Bölümler (1--9)}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{Ortam Kurulumu: \texttt{uv} ile Tek Adımda Hazırlık}
+    \begin{itemize}
+        \item Tüm sınıfta aynı Python (\texttt{3.12}) ve kütüphane sürümleri için \textbf{\texttt{uv}} kullanıyoruz.
+        \item \textbf{Windows:} Klasördeki \texttt{setup.cmd} dosyasına çift tıklayın.
+        \item \textbf{macOS / Linux:} \texttt{chmod +x setup.sh \&\& ./setup.sh}
+    \end{itemize}
+    \vspace{0.3em}
+    \begin{lstlisting}[language=bash]
+# Manuel kurulum (alternatif)
+uv sync
+uv run jupyter lab
+    \end{lstlisting}
+    \nbcue{00\_kurulum\_testi.ipynb}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{1. Değişkenler, Temel Veri Tipleri ve \texttt{f-string}}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \begin{itemize}
+                \item Dinamik tip sistemi: tip bildirimi zorunlu değildir.
+                \item Temel tipler: \texttt{int}, \texttt{float}, \texttt{str}, \texttt{bool}, \texttt{None}.
+                \item Tip dönüşümü: \texttt{int()}, \texttt{float()}, \texttt{str()}.
+                \item Modern metin biçimlendirme: \texttt{f"..."}.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+\begin{lstlisting}
+isim = "Ada"
+yas = 21
+ortalama = 3.75
+aktif_mi = True
+
+x, y = 10, 20
+x, y = y, x  # Deger takasi
+
+print(f"{isim}: {ortalama:.2f}")
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Bölüm 1}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{2. Operatörler ve Koşullu İfadeler}
+    \begin{itemize}
+        \item Aritmetik: \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{//} (tam bölme), \texttt{\%} (kalan), \texttt{**} (üs).
+        \item Mantıksal: \texttt{and}, \texttt{or}, \texttt{not}.
+    \end{itemize}
+\begin{lstlisting}
+puan = 84
+if puan >= 90:
+    harf = "AA"
+elif puan >= 80:
+    harf = "BA"
+else:
+    harf = "BB veya alti"
+
+durum = "Gecti" if puan >= 50 else "Kaldi"  # Ternary
+\end{lstlisting}
+    \nbcue{Bölüm 2}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{3. Temel Veri Yapıları Karşılaştırması}
+    \centering
+    \begin{tabular}{llccc}
+        \toprule
+        \textbf{Yapı} & \textbf{Örnek} & \textbf{Sıralı} & \textbf{Değiştirilebilir} & \textbf{Tekrarlı} \\
+        \midrule
+        \texttt{list}  & \texttt{[1, 2, 3]}  & Evet  & Evet  & Evet \\
+        \texttt{tuple} & \texttt{(1, 2, 3)}  & Evet  & Hayır & Evet \\
+        \texttt{dict}  & \texttt{\{"a": 1\}} & Evet  & Evet  & Anahtar benzersiz \\
+        \texttt{set}   & \texttt{\{1, 2, 3\}} & Hayır & Evet  & Hayır \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.8em}
+    \begin{itemize}
+        \item Dilimleme (\textit{slicing}): \texttt{notlar[:3]}, \texttt{notlar[::-1]}.
+        \item Güvenli sözlük erişimi: \texttt{ogrenci.get("eposta", "Yok")}.
+        \item Küme işlemleri: kesişim (\texttt{\&}), birleşim (\texttt{|}), fark (\texttt{-}).
+    \end{itemize}
+    \nbcue{Bölüm 3}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{4. Döngüler ve Comprehension Yapıları}
+\begin{lstlisting}
+dersler = ["Python", "Lineer Cebir", "ML"]
+krediler = [4, 3, 5]
+
+for i, (ders, kredi) in enumerate(zip(dersler, krediler), start=1):
+    print(f"{i}. {ders} ({kredi} kredi)")
+
+# List & Dict Comprehension
+cift_kareler = [x**2 for x in range(1, 9) if x % 2 == 0]
+kare_sozlugu = {x: x**2 for x in range(1, 6)}
+\end{lstlisting}
+    \begin{block}{Sınıf İçi Kontrol}
+        Verilen kelime listesinden uzunluğu $\ge 5$ olanları büyük harfe çeviren tek satırlık list comprehension yazalım.
+    \end{block}
+    \nbcue{Bölüm 4}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{5. Fonksiyonlar (\texttt{def}, \texttt{*args}, \texttt{**kwargs})}
+\begin{lstlisting}
+def istatistik(degerler: list[float], yuvarla: int = 2):
+    return min(degerler), max(degerler), round(sum(degerler)/len(degerler), yuvarla)
+
+mn, mx, ort = istatistik([72, 85, 91, 68, 94])
+
+def model_ozeti(ad: str, *metrikler, **hiperparametreler):
+    print(ad, metrikler, hiperparametreler)
+
+model_ozeti("RandomForest", "accuracy", "f1", n_estimators=100, max_depth=8)
+\end{lstlisting}
+    \nbcue{Bölüm 5}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{6. \texttt{lambda} ve Fonksiyonel Araçlar}
+    \begin{itemize}
+        \item \texttt{lambda parametreler: ifade} $\rightarrow$ tek satırlık anonim fonksiyon.
+        \item En yaygın kullanım: \texttt{sorted(..., key=...)}, \texttt{map()}, \texttt{filter()} ve \texttt{pandas}.
+    \end{itemize}
+\begin{lstlisting}
+modeller = [
+    {"ad": "KNN", "dogruluk": 0.84},
+    {"ad": "SVM", "dogruluk": 0.91},
+]
+
+sirali = sorted(modeller, key=lambda m: m["dogruluk"], reverse=True)
+gecenler = list(filter(lambda p: p >= 50, [45, 72, 88, 39]))
+bonuslu  = list(map(lambda p: min(p + 5, 100), gecenler))
+\end{lstlisting}
+    \nbcue{Bölüm 6}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{7. Hata Yönetimi ve Modüller}
+\begin{lstlisting}
+import math
+
+def guvenli_bolme(a: float, b: float) -> float | None:
+    try:
+        return a / b
+    except ZeroDivisionError:
+        print("Uyari: Sifira bolme yapilamaz!")
+        return None
+\end{lstlisting}
+    \begin{itemize}
+        \item Gerçek veri setlerinde eksik/hatalı değerler için \texttt{try / except} kritik öneme sahiptir.
+        \item Standart kütüphane (\texttt{math}, \texttt{random}, \texttt{dataclasses}) harici kurulum gerektirmez.
+    \end{itemize}
+    \nbcue{Bölüm 7}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{8a. OOP: Sınıflar, \texttt{@property}, Kalıtım ve \texttt{@dataclass}}
+    \begin{itemize}
+        \item Yapay zeka kütüphanelerinde her model bir sınıftır (\texttt{model = SVM(); model.fit(X, y)}).
+        \item \texttt{\_\_init\_\_}: kurucu metot; \texttt{self}: nesnenin kendisi.
+        \item \texttt{@property}: alan gibi erişim + doğrulama (\textit{validation}).
+        \item Kalıtım (\texttt{super()}), \texttt{@classmethod}, \texttt{@staticmethod} ve \texttt{@dataclass}.
+    \end{itemize}
+\begin{lstlisting}
+from dataclasses import dataclass
+
+@dataclass
+class DeneySonucu:
+    model_adi: str
+    dogruluk: float
+    def basarili_mi(self, esik: float = 0.85) -> bool:
+        return self.dogruluk >= esik
+\end{lstlisting}
+    \nbcue{Bölüm 8.1, 8.3--8.5}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{8b. Özel (Magic / Dunder) Metotlar}
+    \begin{columns}[T]
+        \begin{column}{0.44\textwidth}
+            \small
+            \begin{tabular}{ll}
+                \toprule
+                \textbf{Metot} & \textbf{İfade} \\
+                \midrule
+                \texttt{\_\_str\_\_} & \texttt{print(v)} \\
+                \texttt{\_\_add\_\_} & \texttt{v1 + v2} \\
+                \texttt{\_\_mul\_\_} & \texttt{v1 * 2} \\
+                \texttt{\_\_eq\_\_}  & \texttt{v1 == v2} \\
+                \texttt{\_\_getitem\_\_} & \texttt{v[0]} \\
+                \texttt{\_\_call\_\_} & \texttt{v1(v2)} \\
+                \bottomrule
+            \end{tabular}
+            \vspace{0.5em}
+            \footnotesize
+            \textit{NumPy dizileri ve PyTorch \texttt{nn.Module} arka planda bu metotları kullanır.}
+        \end{column}
+        \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+class Vektor2D:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __add__(self, diger):
+        return Vektor2D(self.x + diger.x,
+                        self.y + diger.y)
+    def __getitem__(self, i):
+        return (self.x, self.y)[i]
+    def __call__(self, diger):
+        return self.x*diger.x + self.y*diger.y
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Bölüm 8.2}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{9. Hafta Sonu Mini Uygulaması}
+    \begin{block}{Görev: \texttt{SinifDefteri} Sınıfı}
+        \begin{itemize}
+            \item Öğrenci ekleme (\texttt{0 <= puan <= 100} doğrulaması ile)
+            \item \texttt{@property} ile sınıf ortalaması hesaplama
+            \item \texttt{lambda} kullanarak öğrencileri puana göre sıralama
+            \item \textbf{Sınıf İçi Ek Görev:} \texttt{gecen\_ogrenciler(esik=60)} metodunu ekleme
+        \end{itemize}
+    \end{block}
+    \vspace{0.5em}
+    \centering
+    \textbf{Sorular ve Canlı Kodlama}
+    \nbcue{Bölüm 9}
+\end{frame}
+
+\end{document}

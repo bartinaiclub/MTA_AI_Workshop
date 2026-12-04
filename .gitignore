@@ -63,3 +63,19 @@ agents.md
 *.h5
 *.zip
 *.tar.gz
+
+# Local binaries & toolchains
+*.exe
+toolchains/tectonic.exe
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
