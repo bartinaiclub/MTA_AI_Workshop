@@ -1,48 +1,106 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 
-% Modern minimal Beamer theme
-\usetheme{Madrid}
-\usecolortheme{default}
+% Clean frameless base (no clunky Madrid bars)
+\usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}{\color{neonCyan}$\blacktriangleright$}
+\setbeamertemplate{enumerate items}[circle]
 
-% Color palette (MTA Tech Navy & Teal)
-\definecolor{mtaNavy}{RGB}{15, 38, 72}
-\definecolor{mtaTeal}{RGB}{0, 128, 128}
-\definecolor{mtaLight}{RGB}{244, 247, 251}
-\definecolor{codeBg}{RGB}{246, 248, 250}
-\definecolor{codeKw}{RGB}{0, 80, 179}
-\definecolor{codeStr}{RGB}{163, 21, 21}
-\definecolor{codeCmt}{RGB}{96, 115, 130}
+% Midnight + Pastel-Neon Palette (Catppuccin / Modern Tech Aesthetic)
+\definecolor{bgDark}{RGB}{17, 21, 38}       % #111526 Deep velvety indigo
+\definecolor{cardDark}{RGB}{27, 33, 58}     % #1B213A Elevated card
+\definecolor{codeBg}{RGB}{22, 27, 48}       % #161B30 IDE code surface
+\definecolor{fgLight}{RGB}{241, 245, 249}   % #F1F5F9 Crisp off-white
+\definecolor{fgMuted}{RGB}{148, 163, 184}   % #94A3B8 Muted slate
 
-\setbeamercolor{palette primary}{bg=mtaNavy,fg=white}
-\setbeamercolor{palette secondary}{bg=mtaTeal,fg=white}
-\setbeamercolor{palette tertiary}{bg=mtaNavy,fg=white}
-\setbeamercolor{structure}{fg=mtaNavy}
-\setbeamercolor{title}{bg=mtaNavy,fg=white}
-\setbeamercolor{frametitle}{bg=mtaNavy,fg=white}
-\setbeamercolor{block title}{bg=mtaTeal,fg=white}
-\setbeamercolor{block body}{bg=mtaLight,fg=black}
+\definecolor{neonCyan}{RGB}{103, 232, 249}  % #67E8F9 Pastel neon cyan
+\definecolor{neonViolet}{RGB}{196, 181, 253}% #C4B5FD Pastel neon violet
+\definecolor{neonMint}{RGB}{110, 231, 183}  % #6EE7B7 Pastel neon mint
+\definecolor{neonPink}{RGB}{253, 164, 175}  % #FDA4AF Pastel neon pink
+\definecolor{neonAmber}{RGB}{253, 230, 138} % #FDE68A Pastel neon amber
 
-% Fonts & Turkish UTF-8 (XeLaTeX / Tectonic compatible)
+% Beamer color assignments
+\setbeamercolor{background canvas}{bg=bgDark}
+\setbeamercolor{normal text}{fg=fgLight,bg=bgDark}
+\setbeamercolor{structure}{fg=neonCyan}
+\setbeamercolor{title}{fg=fgLight}
+\setbeamercolor{subtitle}{fg=neonViolet}
+\setbeamercolor{author}{fg=fgMuted}
+\setbeamercolor{date}{fg=fgMuted}
+\setbeamercolor{frametitle}{fg=fgLight,bg=bgDark}
+\setbeamercolor{block title}{bg=cardDark,fg=neonCyan}
+\setbeamercolor{block body}{bg=cardDark,fg=fgLight}
+\setbeamercolor{item projected}{bg=neonViolet,fg=bgDark}
+
+% Packages (XeLaTeX / Tectonic)
 \usepackage{fontspec}
+\usepackage{tikz}
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{hyperref}
 
-% Python code listing style with Turkish UTF-8 support
+% Custom sleek frametitle with thin neon accent rule
+\setbeamertemplate{frametitle}{
+    \vspace*{0.55em}
+    \insertframetitle
+    \vspace*{0.25em}
+    \begin{tikzpicture}
+        \shade[left color=neonCyan, right color=neonViolet] (0,0) rectangle (\textwidth, 1.6pt);
+    \end{tikzpicture}
+    \vspace*{0.15em}
+}
+
+% Custom minimal footline
+\setbeamertemplate{footline}{
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
+            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{neonViolet}$\cdot$\;\color{fgMuted} Python ve Yapay Zeka Atölyesi
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
+            \hfill\scriptsize\color{neonCyan}\insertframenumber\,/\,\inserttotalframenumber
+        \end{beamercolorbox}%
+    }
+}
+
+% Custom modern title page
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[bgDark] (current page.south west) rectangle (current page.north east);
+        \fill[neonViolet, opacity=0.10] ([xshift=-1.2cm,yshift=-0.8cm]current page.north east) circle (4.2cm);
+        \fill[neonCyan, opacity=0.08] ([xshift=1.5cm,yshift=1.2cm]current page.south west) circle (3.5cm);
+        \shade[left color=neonCyan, right color=neonPink]
+            ([xshift=1.2cm,yshift=-0.9cm]current page.north west) rectangle
+            ([xshift=5.2cm,yshift=-0.82cm]current page.north west);
+    \end{tikzpicture}
+    \vspace*{2.2cm}
+    {\Huge\bfseries\color{fgLight}\inserttitle\par}
+    \vspace*{0.45em}
+    {\large\color{neonCyan}\insertsubtitle\par}
+    \vspace*{1.6cm}
+    {\normalsize\color{neonViolet}\bfseries\insertauthor\par}
+    \vspace*{0.25em}
+    {\small\color{fgMuted}\insertdate\par}
+}
+
+% Dark pastel-neon syntax highlighting for code
 \lstdefinestyle{pycode}{
     language=Python,
     backgroundcolor=\color{codeBg},
-    basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{codeKw}\bfseries,
-    stringstyle=\color{codeStr},
-    commentstyle=\color{codeCmt}\itshape,
+    basicstyle=\ttfamily\footnotesize\color{fgLight},
+    keywordstyle=\color{neonViolet}\bfseries,
+    stringstyle=\color{neonMint},
+    commentstyle=\color{fgMuted}\itshape,
+    identifierstyle=\color{fgLight},
     showstringspaces=false,
     frame=single,
-    rulecolor=\color{mtaNavy!25},
+    rulecolor=\color{neonCyan!40},
     breaklines=true,
     tabsize=4,
+    xleftmargin=0.4em,
+    xrightmargin=0.4em,
+    framesep=5pt,
     literate=
         {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
         {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
@@ -53,14 +111,13 @@
 }
 \lstset{style=pycode}
 
-% Helper command for live-coding notebook cue
 \newcommand{\nbcue}[1]{%
     \vfill
-    \hfill{\scriptsize\color{mtaTeal}\textbf{Canlı Kodlama:} \texttt{notebooks/01\_hafta\_python\_temelleri.ipynb} $\rightarrow$ #1}
+    \hfill{\scriptsize\color{neonMint}\textbf{Canlı Kodlama:} \texttt{notebooks/01\_hafta\_python\_temelleri.ipynb} $\rightarrow$ #1}
 }
 
 % Metadata
-\title[MTA Yapay Zeka Atölyesi]{Python ve Yapay Zeka Atölyesi}
+\title{Python ve Yapay Zeka Atölyesi}
 \subtitle{1. Hafta: Değişkenlerden Sınıflara Python Temelleri}
 \author{Milli Teknoloji Atölyesi}
 \date{2026}
@@ -68,7 +125,7 @@
 \begin{document}
 
 % ----------------------------------------------------------------------
-\begin{frame}
+\begin{frame}[plain]
     \titlepage
 \end{frame}
 
@@ -76,7 +133,7 @@
 \begin{frame}{1. Hafta Akışı ve Seviye Haritası}
     \begin{columns}[T]
         \begin{column}{0.48\textwidth}
-            \begin{block}{Temel Katman (Bölüm 1--4)}
+            \begin{block}{\color{neonCyan}Temel Katman (Bölüm 1--4)}
                 \begin{enumerate}
                     \item Değişkenler, Veri Tipleri, \texttt{f-string}
                     \item Operatörler ve Koşullu İfadeler
@@ -86,7 +143,7 @@
             \end{block}
         \end{column}
         \begin{column}{0.48\textwidth}
-            \begin{block}{İleri Katman (Bölüm 5--9)}
+            \begin{block}{\color{neonViolet}İleri Katman (Bölüm 5--9)}
                 \begin{enumerate}
                     \setcounter{enumi}{4}
                     \item Fonksiyonlar (\texttt{*args}, \texttt{**kwargs})
@@ -104,11 +161,11 @@
 % ----------------------------------------------------------------------
 \begin{frame}[fragile]{Ortam Kurulumu: \texttt{uv} ile Tek Adımda Hazırlık}
     \begin{itemize}
-        \item Tüm sınıfta aynı Python (\texttt{3.12}) ve kütüphane sürümleri için \textbf{\texttt{uv}} kullanıyoruz.
-        \item \textbf{Windows:} Klasördeki \texttt{setup.cmd} dosyasına çift tıklayın.
-        \item \textbf{macOS / Linux:} \texttt{chmod +x setup.sh \&\& ./setup.sh}
+        \item Tüm sınıfta aynı Python (\texttt{3.12}) ve kütüphane sürümleri için \textbf{\color{neonCyan}\texttt{uv}} kullanıyoruz.
+        \item \textbf{\color{neonMint}Windows:} Klasördeki \texttt{setup.cmd} dosyasına çift tıklayın.
+        \item \textbf{\color{neonViolet}macOS / Linux:} \texttt{chmod +x setup.sh \&\& ./setup.sh}
     \end{itemize}
-    \vspace{0.3em}
+    \vspace{0.4em}
     \begin{lstlisting}[language=bash]
 # Manuel kurulum (alternatif)
 uv sync
@@ -170,15 +227,15 @@ durum = "Gecti" if puan >= 50 else "Kaldi"  # Ternary
     \centering
     \begin{tabular}{llccc}
         \toprule
-        \textbf{Yapı} & \textbf{Örnek} & \textbf{Sıralı} & \textbf{Değiştirilebilir} & \textbf{Tekrarlı} \\
+        \color{neonCyan}\textbf{Yapı} & \color{neonCyan}\textbf{Örnek} & \color{neonCyan}\textbf{Sıralı} & \color{neonCyan}\textbf{Değiştirilebilir} & \color{neonCyan}\textbf{Tekrarlı} \\
         \midrule
-        \texttt{list}  & \texttt{[1, 2, 3]}  & Evet  & Evet  & Evet \\
-        \texttt{tuple} & \texttt{(1, 2, 3)}  & Evet  & Hayır & Evet \\
-        \texttt{dict}  & \texttt{\{"a": 1\}} & Evet  & Evet  & Anahtar benzersiz \\
-        \texttt{set}   & \texttt{\{1, 2, 3\}} & Hayır & Evet  & Hayır \\
+        \color{neonMint}\texttt{list}  & \texttt{[1, 2, 3]}  & Evet  & Evet  & Evet \\
+        \color{neonViolet}\texttt{tuple} & \texttt{(1, 2, 3)}  & Evet  & Hayır & Evet \\
+        \color{neonAmber}\texttt{dict}  & \texttt{\{"a": 1\}} & Evet  & Evet  & Anahtar benzersiz \\
+        \color{neonPink}\texttt{set}   & \texttt{\{1, 2, 3\}} & Hayır & Evet  & Hayır \\
         \bottomrule
     \end{tabular}
-    \vspace{0.8em}
+    \vspace{0.9em}
     \begin{itemize}
         \item Dilimleme (\textit{slicing}): \texttt{notlar[:3]}, \texttt{notlar[::-1]}.
         \item Güvenli sözlük erişimi: \texttt{ogrenci.get("eposta", "Yok")}.
@@ -200,7 +257,7 @@ for i, (ders, kredi) in enumerate(zip(dersler, krediler), start=1):
 cift_kareler = [x**2 for x in range(1, 9) if x % 2 == 0]
 kare_sozlugu = {x: x**2 for x in range(1, 6)}
 \end{lstlisting}
-    \begin{block}{Sınıf İçi Kontrol}
+    \begin{block}{\color{neonAmber}Sınıf İçi Kontrol}
         Verilen kelime listesinden uzunluğu $\ge 5$ olanları büyük harfe çeviren tek satırlık list comprehension yazalım.
     \end{block}
     \nbcue{Bölüm 4}
@@ -288,18 +345,18 @@ class DeneySonucu:
             \small
             \begin{tabular}{ll}
                 \toprule
-                \textbf{Metot} & \textbf{İfade} \\
+                \color{neonCyan}\textbf{Metot} & \color{neonCyan}\textbf{İfade} \\
                 \midrule
-                \texttt{\_\_str\_\_} & \texttt{print(v)} \\
-                \texttt{\_\_add\_\_} & \texttt{v1 + v2} \\
-                \texttt{\_\_mul\_\_} & \texttt{v1 * 2} \\
-                \texttt{\_\_eq\_\_}  & \texttt{v1 == v2} \\
-                \texttt{\_\_getitem\_\_} & \texttt{v[0]} \\
-                \texttt{\_\_call\_\_} & \texttt{v1(v2)} \\
+                \color{neonViolet}\texttt{\_\_str\_\_} & \texttt{print(v)} \\
+                \color{neonMint}\texttt{\_\_add\_\_} & \texttt{v1 + v2} \\
+                \color{neonMint}\texttt{\_\_mul\_\_} & \texttt{v1 * 2} \\
+                \color{neonAmber}\texttt{\_\_eq\_\_}  & \texttt{v1 == v2} \\
+                \color{neonPink}\texttt{\_\_getitem\_\_} & \texttt{v[0]} \\
+                \color{neonPink}\texttt{\_\_call\_\_} & \texttt{v1(v2)} \\
                 \bottomrule
             \end{tabular}
             \vspace{0.5em}
-            \footnotesize
+            \footnotesize\color{fgMuted}
             \textit{NumPy dizileri ve PyTorch \texttt{nn.Module} arka planda bu metotları kullanır.}
         \end{column}
         \begin{column}{0.54\textwidth}
@@ -322,17 +379,17 @@ class Vektor2D:
 
 % ----------------------------------------------------------------------
 \begin{frame}{9. Hafta Sonu Mini Uygulaması}
-    \begin{block}{Görev: \texttt{SinifDefteri} Sınıfı}
+    \begin{block}{\color{neonMint}Görev: \texttt{SinifDefteri} Sınıfı}
         \begin{itemize}
             \item Öğrenci ekleme (\texttt{0 <= puan <= 100} doğrulaması ile)
             \item \texttt{@property} ile sınıf ortalaması hesaplama
             \item \texttt{lambda} kullanarak öğrencileri puana göre sıralama
-            \item \textbf{Sınıf İçi Ek Görev:} \texttt{gecen\_ogrenciler(esik=60)} metodunu ekleme
+            \item \textbf{\color{neonAmber}Sınıf İçi Ek Görev:} \texttt{gecen\_ogrenciler(esik=60)} metodunu ekleme
         \end{itemize}
     \end{block}
-    \vspace{0.5em}
+    \vspace{0.6em}
     \centering
-    \textbf{Sorular ve Canlı Kodlama}
+    {\large\bfseries\color{neonCyan}Sorular ve Canlı Kodlama}
     \nbcue{Bölüm 9}
 \end{frame}
 
