@@ -20,6 +20,7 @@ MTA_AI_Workshop/
 ├── setup.sh                    # macOS/Linux için otomatik kurulum betiği
 ├── uv.lock                     # Birebir aynı paket sürümlerini kuran kilit dosyası
 ├── notebooks/                  # Ders ve uygulama defterleri (.ipynb)
+│   ├── 00_kodlamaya_giris.ipynb        # Kodlamaya giriş, neden Python ve ilk fonksiyon
 │   ├── 00_kurulum_testi.ipynb          # Ortam doğrulama defteri
 │   └── 01_hafta_python_temelleri.ipynb # 1. Hafta: Değişkenlerden sınıflara Python temelleri
 ├── slides/                     # LaTeX Beamer sunum taslakları (.tex)
