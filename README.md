@@ -25,6 +25,7 @@ MTA_AI_Workshop/
 │   └── 01_hafta_python_temelleri.ipynb # 1. Hafta: Değişkenlerden sınıflara Python temelleri
 ├── slides/                     # LaTeX Beamer sunum taslakları (.tex)
 │   ├── 00_kodlamaya_giris.tex          # Kodlamaya giriş ve neden Python (TikZ diyagramlı)
+│   ├── 01_yapay_zekaya_giris.tex       # Yapay zekaya giriş (nöron, perseptron, AI kışı, MLP, ANN)
 │   └── slide_structure.tex             # 1. Hafta sunum şablonu
 ├── src/                        # Ortak Python modülleri ve yardımcı betikler
 └── data/                       # Atölyede kullanılacak örnek veri setleri

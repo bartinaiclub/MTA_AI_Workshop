@@ -330,7 +330,39 @@ print(a, type(a))  # <class 'str'>
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}[fragile]{6. İlk Basit Fonksiyonumuz}
+\begin{frame}[fragile]{6. Temel Veri Yapıları: Her Şey \texttt{int} ve \texttt{char} Temelinde}
+    \centering
+    \vspace{0.1em}
+    \begin{tikzpicture}[node distance=0.45cm]
+        % Bottom layer: Bits -> int / char
+        \node[pcard={fillAmber}{accAmber}, minimum width=11.4cm] (base)
+            {\textbf{\footnotesize\color{accAmber}En Temel Yapı Taşları: Sayılar (\texttt{int}) ve Karakterler (\texttt{char})}\\[2pt]
+             {\scriptsize\color{fgMuted}Bellekte harfler bile sayıdır (ASCII/Unicode): \texttt{'A' $\leftrightarrow$ 65}, \texttt{True $\leftrightarrow$ 1}, \texttt{False $\leftrightarrow$ 0}}};
+
+        % Middle layer: Primitive types
+        \node[pcard={fillSky}{accSky}, minimum width=3.55cm, above=0.6cm of base, xshift=-3.92cm] (str)
+            {\textbf{\footnotesize\color{accSky!85!black}\texttt{str} (Metin)}\\[1pt]{\scriptsize\color{fgMuted}Yan yana \texttt{char} dizisi}};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.55cm, above=0.6cm of base] (num)
+            {\textbf{\footnotesize\color{accIndigo}\texttt{int}, \texttt{float}, \texttt{bool}}\\[1pt]{\scriptsize\color{fgMuted}Sayısal \& mantıksal tipler}};
+        \node[pcard={fillMint}{accMint}, minimum width=3.55cm, above=0.6cm of base, xshift=3.92cm] (col)
+            {\textbf{\footnotesize\color{accMint!85!black}\texttt{list}, \texttt{dict}, \texttt{tuple}}\\[1pt]{\scriptsize\color{fgMuted}Temelleri bir arada tutar}};
+
+        \draw[parrow] (base.north -| str.south) -- (str.south);
+        \draw[parrow] (base.north) -- (num.south);
+        \draw[parrow] (base.north -| col.south) -- (col.south);
+    \end{tikzpicture}
+
+    \vspace{0.55em}
+\begin{lstlisting}
+print(ord('A'), chr(65))          # 65 A  (karakter aslinda bir tam sayidir)
+print(isinstance(True, int))      # True  (bool aslinda 1 ve 0'dir)
+sayilar = [10, 20, 30]            # list: temel tipleri tutan kapsayici
+\end{lstlisting}
+    \nbcue{Bölüm 6}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}[fragile]{7. İlk Basit Fonksiyonumuz}
     \centering
     \vspace{0.2em}
     \begin{tikzpicture}[node distance=0.6cm]
@@ -353,11 +385,11 @@ def selamla(isim: str, atolye: str = "Milli Teknoloji Atölyesi") -> str:
 print(selamla("Ayşe"))
 print(selamla("Kerem", "Python ve Yapay Zeka"))
 \end{lstlisting}
-    \nbcue{Bölüm 6}
+    \nbcue{Bölüm 7}
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}{7. Kapanış ve Sonraki Adım}
+\begin{frame}{8. Kapanış ve Sonraki Adım}
     \begin{itemize}
         \setlength\itemsep{0.55em}
         \item \textbf{Kodlama}, bilgisayara adım adım talimat verme yöntemidir.
@@ -375,7 +407,7 @@ print(selamla("Kerem", "Python ve Yapay Zeka"))
             {\textbf{\footnotesize\color{accIndigo}\texttt{01\_hafta\_python\_temelleri.ipynb}}\\[2pt]{\scriptsize\color{fgMuted}Sıradaki Adım: Değişkenlerden Sınıflara}};
         \draw[parrow] (n0) -- (n1);
     \end{tikzpicture}
-    \nbcue{Bölüm 7}
+    \nbcue{Bölüm 8}
 \end{frame}
 
 \end{document}

@@ -1,0 +1,391 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Ultra-minimalist frameless Beamer base
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}{\color{accIndigo}$\bullet$}
+
+% Clean Light Minimalist + Soft Pastel Palette (high projector readability)
+\definecolor{bgPage}{RGB}{250, 251, 254}    % #FAFBFE Crisp soft off-white
+\definecolor{fgInk}{RGB}{15, 23, 42}        % #0F172A Deep slate ink
+\definecolor{fgMuted}{RGB}{100, 116, 139}   % #64748B Muted slate
+\definecolor{lineSoft}{RGB}{226, 232, 240}  % #E2E8F0 Subtle divider
+
+\definecolor{accIndigo}{RGB}{99, 102, 241}  % #6366F1 Indigo
+\definecolor{fillIndigo}{RGB}{238, 242, 255}% #EEF2FF Soft indigo
+\definecolor{accMint}{RGB}{16, 185, 129}    % #10B981 Mint/emerald
+\definecolor{fillMint}{RGB}{236, 253, 245}  % #ECFDF5 Soft mint
+\definecolor{accSky}{RGB}{14, 165, 233}     % #0EA5E9 Sky cyan
+\definecolor{fillSky}{RGB}{240, 249, 255}   % #F0F9FF Soft sky
+\definecolor{accRose}{RGB}{244, 63, 94}     % #F43F5E Coral rose
+\definecolor{fillRose}{RGB}{255, 241, 242}  % #FFF1F2 Soft rose
+\definecolor{accAmber}{RGB}{217, 119, 6}    % #D97706 Warm amber
+\definecolor{fillAmber}{RGB}{255, 251, 235} % #FFFBEB Soft amber
+
+% Beamer colors
+\setbeamercolor{background canvas}{bg=bgPage}
+\setbeamercolor{normal text}{fg=fgInk,bg=bgPage}
+\setbeamercolor{structure}{fg=accIndigo}
+\setbeamercolor{frametitle}{fg=fgInk,bg=bgPage}
+\setbeamercolor{block title}{bg=fillIndigo,fg=accIndigo}
+\setbeamercolor{block body}{bg=fillIndigo,fg=fgInk}
+
+% Packages (XeLaTeX / Tectonic)
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shadows}
+
+% Clean minimalist frametitle
+\setbeamertemplate{frametitle}{
+    \vspace*{0.6em}
+    {\Large\bfseries\color{fgInk}\insertframetitle}
+    \vspace*{0.25em}
+    \begin{tikzpicture}
+        \fill[lineSoft] (0,0) rectangle (\textwidth, 0.8pt);
+        \fill[accIndigo] (0,0) rectangle (2.2cm, 1.8pt);
+    \end{tikzpicture}
+    \vspace*{0.2em}
+}
+
+% Minimal footline
+\setbeamertemplate{footline}{
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
+            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{lineSoft}|\;\color{fgMuted} Yapay Zekaya Giriş
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
+            \hfill\scriptsize\color{fgMuted}\insertframenumber\,/\,\inserttotalframenumber
+        \end{beamercolorbox}%
+    }
+}
+
+% Clean minimalist Title Page
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[bgPage] (current page.south west) rectangle (current page.north east);
+        \fill[fillIndigo] ([xshift=-1.6cm,yshift=-1.2cm]current page.north east) circle (3.6cm);
+        \fill[fillRose] ([xshift=-4.2cm,yshift=1.0cm]current page.south east) circle (2.0cm);
+        \fill[fillMint] ([xshift=-0.8cm,yshift=2.2cm]current page.south east) circle (1.4cm);
+    \end{tikzpicture}
+
+    \vspace*{2.1cm}
+    \begin{minipage}{0.74\textwidth}
+        {\scriptsize\bfseries\color{accIndigo}MİLLİ TEKNOLOJİ ATÖLYESİ \;\textbullet\; 2026\par}
+        \vspace*{0.7em}
+        {\fontsize{28}{34}\selectfont\bfseries\color{fgInk}\inserttitle\par}
+        \vspace*{0.5em}
+        {\large\color{fgMuted}\insertsubtitle\par}
+        \vspace*{1.4cm}
+        \begin{tikzpicture}
+            \fill[accIndigo] (0,0) rectangle (1.6cm, 2.5pt);
+            \fill[accRose] (1.7cm,0) rectangle (2.5cm, 2.5pt);
+            \fill[accMint] (2.6cm,0) rectangle (3.1cm, 2.5pt);
+        \end{tikzpicture}
+        \vspace*{0.5em}\\
+        {\small\color{fgMuted}\insertauthor\par}
+    \end{minipage}
+}
+
+% Auto-sizing minimalist TikZ cards
+\tikzset{
+    pcard/.style 2 args={
+        rectangle, rounded corners=7pt,
+        fill=#1, draw=#2!55, line width=0.9pt,
+        inner xsep=10pt, inner ysep=7pt,
+        align=center, text=fgInk,
+        drop shadow={shadow xshift=0pt, shadow yshift=-2pt, opacity=0.07, fill=fgInk}
+    },
+    pnode/.style 2 args={
+        circle, fill=#1, draw=#2!75, line width=1pt,
+        minimum size=0.95cm, align=center, font=\footnotesize\bfseries, text=fgInk
+    },
+    parrow/.style={
+        -{Stealth[length=6pt,width=4.5pt]}, line width=1.1pt, color=fgMuted
+    }
+}
+
+% Metadata
+\title{Yapay Zekaya Giriş}
+\subtitle{Doğal Nörondan Perseptron'a, AI Kışından Modern Sinir Ağlarına}
+\author{Python ve Yapay Zeka Atölyesi}
+\date{2026}
+
+\begin{document}
+
+% ----------------------------------------------------------------------
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{1. Yapay Zeka, Makine Öğrenmesi ve Derin Öğrenme}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \node[pcard={fillSky}{accSky}, minimum width=5.6cm, minimum height=4.4cm, anchor=south] (ai) at (0,0) {};
+                \node[font=\footnotesize\bfseries, text=accSky!85!black] at (0,4.05) {Yapay Zeka (AI)};
+                \node[font=\scriptsize, text=fgMuted] at (0,3.68) {Kural tabanlı + Öğrenen sistemler};
+
+                \node[pcard={fillIndigo}{accIndigo}, minimum width=4.6cm, minimum height=3.0cm, anchor=south] (ml) at (0,0.25) {};
+                \node[font=\footnotesize\bfseries, text=accIndigo] at (0,2.88) {Makine Öğrenmesi (ML)};
+                \node[font=\scriptsize, text=fgMuted] at (0,2.52) {Veriden örüntü çıkaran algoritmalar};
+
+                \node[pcard={fillMint}{accMint}, minimum width=3.6cm, minimum height=1.65cm, anchor=south] (dl) at (0,0.5) {};
+                \node[font=\footnotesize\bfseries, text=accMint!85!black] at (0,1.65) {Derin Öğrenme (DL)};
+                \node[font=\scriptsize, text=fgMuted, align=center] at (0,1.08) {Çok katmanlı yapay\\sinir ağları};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \vspace{0.3em}
+            \begin{block}{Paradigma Farkı}
+                \begin{itemize}
+                    \setlength\itemsep{0.55em}
+                    \item \textbf{Klasik Programlama:}\\
+                          Kural + Veri $\rightarrow$ Sonuç
+                    \item \textbf{Makine Öğrenmesi:}\\
+                          Veri + Sonuç $\rightarrow$ \textbf{Kural (Model)}
+                \end{itemize}
+            \end{block}
+            \vspace{0.6em}
+            {\small\color{fgMuted}Her \texttt{if-else} ağacıyla yazılamayan problemleri (görüntü tanıma, doğal dil, ses) veriden öğrenen sistemlerle çözüyoruz.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{2. İlham Kaynağı: Doğal (Biyolojik) Nöron}
+    \centering
+    \vspace{0.5em}
+    \begin{tikzpicture}[node distance=0.6cm]
+        \node[pcard={fillSky}{accSky}, minimum width=2.7cm] (d)
+            {\textbf{\small\color{accSky!85!black}Dendritler}\\[2pt]\scriptsize\color{fgMuted}Komşu nöronlardan\\gelen sinyalleri alır};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.1cm, right=of d] (s)
+            {\textbf{\small\color{accIndigo}Hücre Gövdesi (Soma)}\\[2pt]\scriptsize\color{fgMuted}Sinyalleri toplar,\\eşik aşılırsa ateşler};
+        \node[pcard={fillMint}{accMint}, minimum width=2.5cm, right=of s] (a)
+            {\textbf{\small\color{accMint!85!black}Akson}\\[2pt]\scriptsize\color{fgMuted}Elektrik sinyalini\\ileri taşır};
+        \node[pcard={fillAmber}{accAmber}, minimum width=2.7cm, right=of a] (syn)
+            {\textbf{\small\color{accAmber}Sinapslar}\\[2pt]\scriptsize\color{fgMuted}Bağlantı gücü\\(öğrenmenin yeri)};
+
+        \draw[parrow] (d) -- (s);
+        \draw[parrow] (s) -- (a);
+        \draw[parrow] (a) -- (syn);
+    \end{tikzpicture}
+
+    \vspace{1.2em}
+    \begin{block}{Temel Biyolojik Fikir}
+        İnsan beyninde yaklaşık \textbf{86 milyar nöron} bulunur. Tek bir nöron oldukça basit bir işlem yapar; zekâ, bu nöronlar arasındaki \textbf{sinaptik bağlantı güçlerinin} deneyimle değişmesinden doğar.
+    \end{block}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{3. Yapay Nöron ve Perseptron Modeli (1943--1958)}
+    \begin{columns}[T]
+        \begin{column}{0.56\textwidth}
+            \centering
+            \vspace{0.2em}
+            \begin{tikzpicture}
+                % Inputs
+                \node[pnode={fillSky}{accSky}] (x1) at (0, 2.2) {$x_1$};
+                \node[pnode={fillSky}{accSky}] (x2) at (0, 1.0) {$x_2$};
+                \node[pnode={fillSky}{accSky}] (x3) at (0, -0.2) {$x_3$};
+
+                % Sum node
+                \node[pnode={fillIndigo}{accIndigo}, minimum size=1.3cm] (sum) at (3.0, 1.0) {$\sum + b$};
+                % Activation node
+                \node[pcard={fillMint}{accMint}, minimum width=1.6cm] (act) at (5.3, 1.0) {\footnotesize\bfseries $f(z)$};
+                % Output
+                \node[pnode={fillAmber}{accAmber}] (y) at (7.1, 1.0) {$\hat{y}$};
+
+                \draw[parrow] (x1) -- node[above, sloped, font=\scriptsize, text=fgMuted] {$w_1$} (sum);
+                \draw[parrow] (x2) -- node[above, font=\scriptsize, text=fgMuted] {$w_2$} (sum);
+                \draw[parrow] (x3) -- node[below, sloped, font=\scriptsize, text=fgMuted] {$w_3$} (sum);
+                \draw[parrow] (sum) -- node[above, font=\scriptsize, text=fgMuted] {$z$} (act);
+                \draw[parrow] (act) -- (y);
+            \end{tikzpicture}
+            \vspace{0.5em}
+            \[
+                z = \sum_{i=1}^{n} w_i x_i + b, \qquad \hat{y} = f(z)
+            \]
+        \end{column}
+        \begin{column}{0.41\textwidth}
+            \vspace{0.2em}
+            \begin{itemize}
+                \setlength\itemsep{0.6em}
+                \item \textbf{McCulloch--Pitts (1943):} İlk matematiksel nöron modeli.
+                \item \textbf{Rosenblatt Perseptronu (1958):} Ağırlıkları ($w_i$) veriden \textbf{öğrenebilen} ilk algoritma.
+                \item \textbf{Ağırlık ($w_i$):} Sinaptik bağlantı gücü.
+                \item \textbf{Sapma ($b$):} Ateşleme eşiği.
+                \item \textbf{Aktivasyon ($f$):} Çıktıyı karara veya olasılığa dönüştürür.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{4. Perseptronun Sınırı: Doğrusal Ayrılabilirlik ve XOR}
+    \begin{columns}[T]
+        \begin{column}{0.47\textwidth}
+            \centering
+            {\small\bfseries\color{accMint!85!black}Doğrusal Ayrılabilir (AND)}\vspace{0.4em}
+
+            \begin{tikzpicture}[scale=1.15]
+                \draw[parrow] (-0.2,0) -- (2.5,0) node[right, font=\scriptsize] {$x_1$};
+                \draw[parrow] (0,-0.2) -- (0,2.4) node[above, font=\scriptsize] {$x_2$};
+                % Points: (0,0),(1,0),(0,1) -> 0 (Rose); (1,1) -> 1 (Mint)
+                \fill[accRose] (0.4,0.4) circle (3.5pt);
+                \fill[accRose] (1.8,0.4) circle (3.5pt);
+                \fill[accRose] (0.4,1.8) circle (3.5pt);
+                \fill[accMint] (1.8,1.8) circle (4.2pt);
+                % Separating line
+                \draw[accIndigo, line width=1.4pt, dashed] (0.7,2.2) -- (2.2,0.7);
+                \node[font=\scriptsize, text=accIndigo] at (1.9,2.15) {Tek doğru yeterli};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \centering
+            {\small\bfseries\color{accRose}Doğrusal Ayrılamaz (XOR)}\vspace{0.4em}
+
+            \begin{tikzpicture}[scale=1.15]
+                \draw[parrow] (-0.2,0) -- (2.5,0) node[right, font=\scriptsize] {$x_1$};
+                \draw[parrow] (0,-0.2) -- (0,2.4) node[above, font=\scriptsize] {$x_2$};
+                % Points: (0,0),(1,1) -> 0 (Rose); (1,0),(0,1) -> 1 (Mint)
+                \fill[accRose] (0.4,0.4) circle (3.5pt);
+                \fill[accRose] (1.8,1.8) circle (3.5pt);
+                \fill[accMint] (1.8,0.4) circle (4.2pt);
+                \fill[accMint] (0.4,1.8) circle (4.2pt);
+                % Failed line
+                \draw[accRose!70, line width=1.2pt, dotted] (0.2,1.1) -- (2.2,1.1);
+                \node[font=\scriptsize, text=accRose] at (1.3,2.15) {Tek doğru ile ayrılamaz!};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.7em}
+    \begin{block}{Neden Önemli?}
+        Tek katmanlı bir perseptron uzayı yalnızca \textbf{tek bir düz çizgi (hiper-düzlem)} ile bölebilir. \textbf{XOR} gibi basit bir mantıksal problemi bile çözememesi yapay zeka tarihinde büyük bir kırılmaya yol açtı.
+    \end{block}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{5. Yapay Zeka Kışları (AI Winters) ve Yeniden Doğuş}
+    \centering
+    \vspace{0.4em}
+    \begin{tikzpicture}[node distance=0.4cm]
+        \node[pcard={fillRose}{accRose}, minimum width=2.7cm] (w1)
+            {\textbf{\footnotesize\color{accRose}1969--1980}\\[2pt]\scriptsize\textbf{1. AI Kışı}\\[1pt]\color{fgMuted}Minsky \& Papert\\XOR eleştirisi};
+        \node[pcard={fillMint}{accMint}, minimum width=2.7cm, right=of w1] (r1)
+            {\textbf{\footnotesize\color{accMint!85!black}1986}\\[2pt]\scriptsize\textbf{Geri Yayılım}\\[1pt]\color{fgMuted}Backpropagation\\ve MLP'nin yükselişi};
+        \node[pcard={fillAmber}{accAmber}, minimum width=2.7cm, right=of r1] (w2)
+            {\textbf{\footnotesize\color{accAmber}1987--1993}\\[2pt]\scriptsize\textbf{2. AI Kışı}\\[1pt]\color{fgMuted}Uzman sistemler\\ve donanım sınırı};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.0cm, right=of w2] (now)
+            {\textbf{\footnotesize\color{accIndigo}2012--Günümüz}\\[2pt]\scriptsize\textbf{Derin Öğrenme}\\[1pt]\color{fgMuted}GPU + Büyük Veri\\ve Transformer çağı};
+
+        \draw[parrow] (w1) -- (r1);
+        \draw[parrow] (r1) -- (w2);
+        \draw[parrow] (w2) -- (now);
+    \end{tikzpicture}
+
+    \vspace{1.2em}
+    \begin{itemize}
+        \setlength\itemsep{0.45em}
+        \item \textbf{AI Kışı Nedir?} Aşırı iyimser beklentilerin karşılanamaması sonucu araştırma fonlarının ve ilginin kesildiği durgunluk dönemleridir.
+        \item \textbf{Ders:} Bugünkü yapay zeka başarısı sadece yeni algoritmalardan değil; \textbf{büyük veri}, \textbf{GPU hesaplama gücü} ve \textbf{açık kaynak ekosisteminden} beslenir.
+    \end{itemize}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{6. Çözüm: Çok Katmanlı Algılayıcı (MLP)}
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.92]
+                % Input layer
+                \node[pnode={fillSky}{accSky}] (i1) at (0, 2.2) {$x_1$};
+                \node[pnode={fillSky}{accSky}] (i2) at (0, 0.8) {$x_2$};
+                \node[font=\scriptsize, text=fgMuted] at (0, -0.3) {Girdi};
+
+                % Hidden layer
+                \node[pnode={fillIndigo}{accIndigo}] (h1) at (2.4, 2.9) {$h_1$};
+                \node[pnode={fillIndigo}{accIndigo}] (h2) at (2.4, 1.5) {$h_2$};
+                \node[pnode={fillIndigo}{accIndigo}] (h3) at (2.4, 0.1) {$h_3$};
+                \node[font=\scriptsize, text=accIndigo] at (2.4, -0.8) {Gizli Katman};
+
+                % Output layer
+                \node[pnode={fillMint}{accMint}] (o1) at (4.8, 1.5) {$\hat{y}$};
+                \node[font=\scriptsize, text=fgMuted] at (4.8, -0.3) {Çıktı};
+
+                % Connections
+                \foreach \i in {i1,i2} {
+                    \foreach \h in {h1,h2,h3} {
+                        \draw[lineSoft!70!fgMuted, line width=0.8pt] (\i) -- (\h);
+                    }
+                }
+                \foreach \h in {h1,h2,h3} {
+                    \draw[lineSoft!70!fgMuted, line width=0.8pt] (\h) -- (o1);
+                }
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \vspace{0.2em}
+            \begin{itemize}
+                \setlength\itemsep{0.6em}
+                \item \textbf{Gizli Katmanlar:} Birden fazla doğruyu birleştirerek \textbf{doğrusal olmayan karar sınırları} (ör. XOR) çizer.
+                \item \textbf{Doğrusal Olmayan Aktivasyon:} \texttt{ReLU}, \texttt{Sigmoid}, \texttt{Tanh} olmadan katman eklemek tek katmana indirgenir.
+                \item \textbf{Backpropagation:} Hatayı çıktıdan geriye dağıtarak ağırlıkları günceller (Gradyan İnişi).
+                \item \textbf{Evrensel Yaklaşım Teoremi:} Yeterli nöronla her sürekli fonksiyonu öğrenebilir.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{7. Modern Yapay Sinir Ağı (ANN) Yaklaşımları}
+    \centering
+    \vspace{0.2em}
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[pcard={fillSky}{accSky}, minimum width=4.0cm, minimum height=1.75cm] (cnn) at (0, 2.3)
+            {\textbf{\small\color{accSky!85!black}CNN (Evrişimli Ağlar)}\\[3pt]
+             \scriptsize\color{fgMuted}Görüntü, video ve uzamsal\\örüntü tanıma (ResNet, YOLO)};
+
+        \node[pcard={fillMint}{accMint}, minimum width=4.0cm, minimum height=1.75cm] (rnn) at (4.45, 2.3)
+            {\textbf{\small\color{accMint!85!black}RNN / LSTM}\\[3pt]
+             \scriptsize\color{fgMuted}Zaman serisi, ses ve sıralı\\verilerde hafıza mekanizması};
+
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=4.0cm, minimum height=1.75cm] (tr) at (8.9, 2.3)
+            {\textbf{\small\color{accIndigo}Transformer}\\[3pt]
+             \scriptsize\color{fgMuted}Öz-dikkat (\textit{Self-Attention})\\modern LLM'lerin temeli};
+
+        \node[pcard={fillRose}{accRose}, minimum width=6.15cm, minimum height=1.65cm] (gen) at (2.22, 0.1)
+            {\textbf{\small\color{accRose}Üretken Modeller (Autoencoder, GAN, Diffusion)}\\[3pt]
+             \scriptsize\color{fgMuted}Yeni görüntü, metin ve ses üretimi, temsil öğrenme};
+
+        \node[pcard={fillAmber}{accAmber}, minimum width=6.15cm, minimum height=1.65cm] (gnn) at (6.72, 0.1)
+            {\textbf{\small\color{accAmber}GNN (Graf Sinir Ağları)}\\[3pt]
+             \scriptsize\color{fgMuted}Moleküller, sosyal ağlar ve 3B ağ yapıları üzerinde öğrenme};
+    \end{tikzpicture}
+
+    \vspace{0.6em}
+    {\footnotesize\color{fgMuted}Her mimari, verinin doğasına (\textit{inductive bias}: ızgara, sıra, graf, dikkat) uygun olarak tasarlanır.}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{8. Özet ve Atölye Yolculuğumuz}
+    \begin{itemize}
+        \setlength\itemsep{0.6em}
+        \item Yapay sinir ağları, biyolojik nörondaki \textbf{ağırlıklı toplama ve eşik} fikrinin matematiksel modelidir.
+        \item Tek katmanlı \textbf{Perseptron} yalnızca doğrusal ayrılabilen problemleri çözer; \textbf{XOR} sınırı ilk AI kışını tetikledi.
+        \item \textbf{MLP + Backpropagation + Doğrusal Olmayan Aktivasyon} bu sınırı aşarak modern derin öğrenmenin temelini attı.
+        \item Farklı veri tipleri için özelleşmiş mimariler (\textbf{CNN, RNN, Transformer, GNN, Diffusion}) geliştirildi.
+    \end{itemize}
+
+    \vspace{0.8em}
+    \begin{block}{Atölyede Nasıl İlerleyeceğiz?}
+        Önce \textbf{Python temelleri}, ardından \textbf{NumPy / Pandas} ile veri işleme ve \textbf{Scikit-learn} ile klasik makine öğrenmesi modellerini kurarak temeli sağlamlaştıracağız.
+    \end{block}
+\end{frame}
+
+\end{document}
