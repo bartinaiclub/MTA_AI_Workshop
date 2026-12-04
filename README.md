@@ -24,6 +24,7 @@ MTA_AI_Workshop/
 │   ├── 00_kurulum_testi.ipynb          # Ortam doğrulama defteri
 │   └── 01_hafta_python_temelleri.ipynb # 1. Hafta: Değişkenlerden sınıflara Python temelleri
 ├── slides/                     # LaTeX Beamer sunum taslakları (.tex)
+│   ├── 00_kodlamaya_giris.tex          # Kodlamaya giriş ve neden Python (TikZ diyagramlı)
 │   └── slide_structure.tex             # 1. Hafta sunum şablonu
 ├── src/                        # Ortak Python modülleri ve yardımcı betikler
 └── data/                       # Atölyede kullanılacak örnek veri setleri
