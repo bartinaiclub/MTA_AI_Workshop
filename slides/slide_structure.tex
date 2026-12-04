@@ -1,146 +1,112 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 
-% Clean frameless base (no clunky Madrid bars)
+% Ultra-minimalist frameless Beamer base
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{blocks}[rounded][shadow=false]
-\setbeamertemplate{itemize items}{\color{neonCyan}$\blacktriangleright$}
+\setbeamertemplate{itemize items}{\color{accIndigo}$\bullet$}
 \setbeamertemplate{enumerate items}[circle]
 
-% Rich Obsidian + Vibrant Pastel-Neon Palette
-\definecolor{bgDark}{RGB}{11, 14, 28}       % #0B0E1C Deep obsidian-indigo
-\definecolor{cardDark}{RGB}{22, 27, 48}     % #161B30 Elevated glass surface
-\definecolor{codeBg}{RGB}{22, 27, 48}       % #161B30 IDE code surface
-\definecolor{fgLight}{RGB}{245, 247, 255}   % #F5F7FF Crisp white
-\definecolor{fgMuted}{RGB}{156, 168, 198}   % #9CA8C6 Soft cool gray
+% Clean Light Minimalist + Soft Pastel Palette
+\definecolor{bgPage}{RGB}{250, 251, 254}    % #FAFBFE Crisp soft off-white
+\definecolor{fgInk}{RGB}{15, 23, 42}        % #0F172A Deep slate ink
+\definecolor{fgMuted}{RGB}{100, 116, 139}   % #64748B Muted slate
+\definecolor{lineSoft}{RGB}{226, 232, 240}  % #E2E8F0 Subtle divider
+\definecolor{codeBg}{RGB}{244, 246, 251}    % #F4F6FB Clean light code box
 
-\definecolor{neonCyan}{RGB}{56, 232, 255}   % #38E8FF Electric pastel cyan
-\definecolor{neonViolet}{RGB}{179, 136, 255}% #B388FF Electric pastel lavender
-\definecolor{neonMint}{RGB}{66, 245, 179}   % #42F5B3 Electric pastel mint
-\definecolor{neonPink}{RGB}{255, 110, 168}  % #FF6EA8 Electric pastel rose-pink
-\definecolor{neonAmber}{RGB}{255, 206, 92}  % #FFCE5C Electric pastel gold
-\definecolor{pCyanDark}{RGB}{14, 116, 144}
-\definecolor{pVioletDark}{RGB}{91, 53, 173}
-\definecolor{pPinkDark}{RGB}{157, 23, 77}
-\definecolor{bgDeep}{RGB}{7, 9, 19}
+\definecolor{accIndigo}{RGB}{99, 102, 241}  % #6366F1 Indigo
+\definecolor{fillIndigo}{RGB}{238, 242, 255}% #EEF2FF Soft indigo
+\definecolor{accMint}{RGB}{16, 185, 129}    % #10B981 Mint/emerald
+\definecolor{fillMint}{RGB}{236, 253, 245}  % #ECFDF5 Soft mint
+\definecolor{accSky}{RGB}{14, 165, 233}     % #0EA5E9 Sky cyan
+\definecolor{fillSky}{RGB}{240, 249, 255}   % #F0F9FF Soft sky
+\definecolor{accRose}{RGB}{244, 63, 94}     % #F43F5E Coral rose
+\definecolor{accAmber}{RGB}{217, 119, 6}    % #D97706 Warm amber
 
-% Beamer color assignments
-\setbeamercolor{background canvas}{bg=bgDark}
-\setbeamercolor{normal text}{fg=fgLight,bg=bgDark}
-\setbeamercolor{structure}{fg=neonCyan}
-\setbeamercolor{title}{fg=fgLight}
-\setbeamercolor{subtitle}{fg=neonViolet}
-\setbeamercolor{author}{fg=fgMuted}
-\setbeamercolor{date}{fg=fgMuted}
-\setbeamercolor{frametitle}{fg=fgLight,bg=bgDark}
-\setbeamercolor{block title}{bg=cardDark,fg=neonCyan}
-\setbeamercolor{block body}{bg=cardDark,fg=fgLight}
-\setbeamercolor{item projected}{bg=neonViolet,fg=bgDark}
+% Beamer colors
+\setbeamercolor{background canvas}{bg=bgPage}
+\setbeamercolor{normal text}{fg=fgInk,bg=bgPage}
+\setbeamercolor{structure}{fg=accIndigo}
+\setbeamercolor{frametitle}{fg=fgInk,bg=bgPage}
+\setbeamercolor{block title}{bg=fillIndigo,fg=accIndigo}
+\setbeamercolor{block body}{bg=fillIndigo,fg=fgInk}
+\setbeamercolor{item projected}{bg=accIndigo,fg=white}
 
 % Packages (XeLaTeX / Tectonic)
 \usepackage{fontspec}
 \usepackage{tikz}
-\usetikzlibrary{calc, shadings}
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{hyperref}
 
-% Ambient aurora background
-\setbeamertemplate{background}{
-    \begin{tikzpicture}[remember picture, overlay]
-        \fill[bgDark] (current page.south west) rectangle (current page.north east);
-        \shade[inner color=neonViolet!18!bgDark, outer color=bgDark]
-            ([xshift=-1.5cm,yshift=-0.5cm]current page.north east) circle (4.5cm);
-        \shade[inner color=neonCyan!14!bgDark, outer color=bgDark]
-            ([xshift=1.2cm,yshift=0.8cm]current page.south west) circle (3.8cm);
-    \end{tikzpicture}
-}
-
-% Custom sleek frametitle with thin neon accent rule
+% Clean minimalist frametitle
 \setbeamertemplate{frametitle}{
-    \vspace*{0.45em}
-    {\Large\bfseries\color{fgLight}\insertframetitle}
-    \vspace*{0.22em}
+    \vspace*{0.6em}
+    {\Large\bfseries\color{fgInk}\insertframetitle}
+    \vspace*{0.25em}
     \begin{tikzpicture}
-        \shade[left color=neonCyan, middle color=neonViolet, right color=neonPink, rounded corners=1pt]
-            (0,0) rectangle (\textwidth, 2.2pt);
+        \fill[lineSoft] (0,0) rectangle (\textwidth, 0.8pt);
+        \fill[accIndigo] (0,0) rectangle (2.2cm, 1.8pt);
     \end{tikzpicture}
-    \vspace*{0.1em}
+    \vspace*{0.2em}
 }
 
-% Custom minimal footline
+% Minimal footline
 \setbeamertemplate{footline}{
     \leavevmode%
     \hbox{%
-        \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
-            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{neonViolet}$\cdot$\;\color{fgMuted} Python ve Yapay Zeka Atölyesi
+        \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
+            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{lineSoft}|\;\color{fgMuted} Python ve Yapay Zeka Atölyesi
         \end{beamercolorbox}%
-        \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
-            \hfill\scriptsize\color{neonCyan}\insertframenumber\,/\,\inserttotalframenumber
+        \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
+            \hfill\scriptsize\color{fgMuted}\insertframenumber\,/\,\inserttotalframenumber
         \end{beamercolorbox}%
     }
 }
 
-% Custom 3D-accented modern title page
+% Clean minimalist Title Page
 \setbeamertemplate{title page}{
     \begin{tikzpicture}[remember picture, overlay]
-        \fill[bgDark] (current page.south west) rectangle (current page.north east);
-        \shade[inner color=neonPink!26!bgDark, outer color=bgDark]
-            ([xshift=-2.4cm,yshift=-1.4cm]current page.north east) circle (5.2cm);
-        \shade[inner color=neonCyan!22!bgDark, outer color=bgDark]
-            ([xshift=2.2cm,yshift=1.2cm]current page.south west) circle (4.5cm);
-        \begin{scope}[shift={($(current page.east)+(-3.5cm,-0.2cm)$)}, scale=0.82]
-            \fill[bgDeep, opacity=0.6] (0,-2.3) ellipse (2.1cm and 0.45cm);
-            \path[top color=neonCyan!80!white, bottom color=neonCyan!45!cardDark]
-                (0,-0.4) -- (1.8,-1.2) -- (0,-2.0) -- (-1.8,-1.2) -- cycle;
-            \path[fill=pCyanDark] (-1.8,-1.2) -- (0,-2.0) -- (0,-2.35) -- (-1.8,-1.55) -- cycle;
-            \path[fill=pCyanDark!70!bgDeep] (1.8,-1.2) -- (0,-2.0) -- (0,-2.35) -- (1.8,-1.55) -- cycle;
-            \path[top color=neonViolet!85!white, bottom color=neonViolet!50!cardDark]
-                (0,0.6) -- (1.5,-0.05) -- (0,-0.7) -- (-1.5,-0.05) -- cycle;
-            \path[fill=pVioletDark] (-1.5,-0.05) -- (0,-0.7) -- (0,-1.02) -- (-1.5,-0.37) -- cycle;
-            \path[fill=pVioletDark!70!bgDeep] (1.5,-0.05) -- (0,-0.7) -- (0,-1.02) -- (1.5,-0.37) -- cycle;
-            \path[top color=neonPink!85!white, bottom color=neonPink!55!cardDark]
-                (0,1.65) -- (1.05,1.18) -- (0,0.72) -- (-1.05,1.18) -- cycle;
-            \path[fill=pPinkDark] (-1.05,1.18) -- (0,0.72) -- (0,0.4) -- (-1.05,0.86) -- cycle;
-            \path[fill=pPinkDark!70!bgDeep] (1.05,1.18) -- (0,0.72) -- (0,0.4) -- (1.05,0.86) -- cycle;
-        \end{scope}
-        \node[rectangle, rounded corners=10pt, draw=neonCyan!70, fill=neonCyan!14!bgDark,
-              line width=0.9pt, inner xsep=10pt, inner ysep=4pt, anchor=west]
-            at ([xshift=1.2cm,yshift=-1.4cm]current page.north west)
-            {\scriptsize\bfseries\color{neonCyan}MİLLİ TEKNOLOJİ ATÖLYESİ \;\color{neonPink}$\bullet$\;\color{neonMint} 2026};
+        \fill[bgPage] (current page.south west) rectangle (current page.north east);
+        \fill[fillIndigo] ([xshift=-1.6cm,yshift=-1.2cm]current page.north east) circle (3.6cm);
+        \fill[fillMint] ([xshift=-4.2cm,yshift=1.0cm]current page.south east) circle (2.0cm);
+        \fill[fillSky] ([xshift=-0.8cm,yshift=2.2cm]current page.south east) circle (1.4cm);
     \end{tikzpicture}
-    \vspace*{2.3cm}
-    \begin{minipage}{0.62\textwidth}
-        {\fontsize{26}{30}\selectfont\bfseries\color{fgLight}\inserttitle\par}
+
+    \vspace*{2.1cm}
+    \begin{minipage}{0.72\textwidth}
+        {\scriptsize\bfseries\color{accIndigo}MİLLİ TEKNOLOJİ ATÖLYESİ \;\textbullet\; 2026\par}
+        \vspace*{0.7em}
+        {\fontsize{26}{32}\selectfont\bfseries\color{fgInk}\inserttitle\par}
         \vspace*{0.5em}
-        {\large\color{neonViolet}\insertsubtitle\par}
-        \vspace*{1.3cm}
+        {\large\color{fgMuted}\insertsubtitle\par}
+        \vspace*{1.4cm}
         \begin{tikzpicture}
-            \shade[left color=neonCyan, middle color=neonViolet, right color=neonPink, rounded corners=1.5pt]
-                (0,0) rectangle (4.5cm, 3pt);
+            \fill[accIndigo] (0,0) rectangle (1.6cm, 2.5pt);
+            \fill[accMint] (1.7cm,0) rectangle (2.5cm, 2.5pt);
+            \fill[accSky] (2.6cm,0) rectangle (3.1cm, 2.5pt);
         \end{tikzpicture}
         \vspace*{0.5em}\\
         {\small\color{fgMuted}\insertauthor\par}
     \end{minipage}
 }
 
-% Dark pastel-neon syntax highlighting for code
+% Clean light syntax highlighting
 \lstdefinestyle{pycode}{
     language=Python,
     backgroundcolor=\color{codeBg},
-    basicstyle=\ttfamily\footnotesize\color{fgLight},
-    keywordstyle=\color{neonViolet}\bfseries,
-    stringstyle=\color{neonMint},
+    basicstyle=\ttfamily\footnotesize\color{fgInk},
+    keywordstyle=\color{accIndigo}\bfseries,
+    stringstyle=\color{accMint!80!black},
     commentstyle=\color{fgMuted}\itshape,
-    identifierstyle=\color{fgLight},
     showstringspaces=false,
     frame=single,
-    rulecolor=\color{neonCyan!40},
+    rulecolor=\color{lineSoft},
     breaklines=true,
     tabsize=4,
     xleftmargin=0.4em,
     xrightmargin=0.4em,
-    framesep=5pt,
+    framesep=6pt,
     literate=
         {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
         {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
@@ -153,7 +119,7 @@
 
 \newcommand{\nbcue}[1]{%
     \vfill
-    \hfill{\scriptsize\color{neonMint}\textbf{Canlı Kodlama:} \texttt{notebooks/01\_hafta\_python\_temelleri.ipynb} $\rightarrow$ #1}
+    \hfill{\scriptsize\color{fgMuted}\texttt{notebooks/01\_hafta\_python\_temelleri.ipynb} $\rightarrow$ \color{accIndigo}#1}
 }
 
 % Metadata
@@ -173,7 +139,7 @@
 \begin{frame}{1. Hafta Akışı ve Seviye Haritası}
     \begin{columns}[T]
         \begin{column}{0.48\textwidth}
-            \begin{block}{\color{neonCyan}Temel Katman (Bölüm 1--4)}
+            \begin{block}{Temel Katman (Bölüm 1--4)}
                 \begin{enumerate}
                     \item Değişkenler, Veri Tipleri, \texttt{f-string}
                     \item Operatörler ve Koşullu İfadeler
@@ -183,7 +149,7 @@
             \end{block}
         \end{column}
         \begin{column}{0.48\textwidth}
-            \begin{block}{\color{neonViolet}İleri Katman (Bölüm 5--9)}
+            \begin{block}{İleri Katman (Bölüm 5--9)}
                 \begin{enumerate}
                     \setcounter{enumi}{4}
                     \item Fonksiyonlar (\texttt{*args}, \texttt{**kwargs})
@@ -201,9 +167,9 @@
 % ----------------------------------------------------------------------
 \begin{frame}[fragile]{Ortam Kurulumu: \texttt{uv} ile Tek Adımda Hazırlık}
     \begin{itemize}
-        \item Tüm sınıfta aynı Python (\texttt{3.12}) ve kütüphane sürümleri için \textbf{\color{neonCyan}\texttt{uv}} kullanıyoruz.
-        \item \textbf{\color{neonMint}Windows:} Klasördeki \texttt{setup.cmd} dosyasına çift tıklayın.
-        \item \textbf{\color{neonViolet}macOS / Linux:} \texttt{chmod +x setup.sh \&\& ./setup.sh}
+        \item Tüm sınıfta aynı Python (\texttt{3.12}) ve kütüphane sürümleri için \textbf{\texttt{uv}} kullanıyoruz.
+        \item \textbf{Windows:} Klasördeki \texttt{setup.cmd} dosyasına çift tıklayın.
+        \item \textbf{macOS / Linux:} \texttt{chmod +x setup.sh \&\& ./setup.sh}
     \end{itemize}
     \vspace{0.4em}
     \begin{lstlisting}[language=bash]
@@ -267,12 +233,12 @@ durum = "Gecti" if puan >= 50 else "Kaldi"  # Ternary
     \centering
     \begin{tabular}{llccc}
         \toprule
-        \color{neonCyan}\textbf{Yapı} & \color{neonCyan}\textbf{Örnek} & \color{neonCyan}\textbf{Sıralı} & \color{neonCyan}\textbf{Değiştirilebilir} & \color{neonCyan}\textbf{Tekrarlı} \\
+        \textbf{Yapı} & \textbf{Örnek} & \textbf{Sıralı} & \textbf{Değiştirilebilir} & \textbf{Tekrarlı} \\
         \midrule
-        \color{neonMint}\texttt{list}  & \texttt{[1, 2, 3]}  & Evet  & Evet  & Evet \\
-        \color{neonViolet}\texttt{tuple} & \texttt{(1, 2, 3)}  & Evet  & Hayır & Evet \\
-        \color{neonAmber}\texttt{dict}  & \texttt{\{"a": 1\}} & Evet  & Evet  & Anahtar benzersiz \\
-        \color{neonPink}\texttt{set}   & \texttt{\{1, 2, 3\}} & Hayır & Evet  & Hayır \\
+        \color{accMint!85!black}\texttt{list}  & \texttt{[1, 2, 3]}  & Evet  & Evet  & Evet \\
+        \color{accIndigo}\texttt{tuple} & \texttt{(1, 2, 3)}  & Evet  & Hayır & Evet \\
+        \color{accAmber}\texttt{dict}  & \texttt{\{"a": 1\}} & Evet  & Evet  & Anahtar benzersiz \\
+        \color{accRose}\texttt{set}   & \texttt{\{1, 2, 3\}} & Hayır & Evet  & Hayır \\
         \bottomrule
     \end{tabular}
     \vspace{0.9em}
@@ -297,7 +263,7 @@ for i, (ders, kredi) in enumerate(zip(dersler, krediler), start=1):
 cift_kareler = [x**2 for x in range(1, 9) if x % 2 == 0]
 kare_sozlugu = {x: x**2 for x in range(1, 6)}
 \end{lstlisting}
-    \begin{block}{\color{neonAmber}Sınıf İçi Kontrol}
+    \begin{block}{Sınıf İçi Kontrol}
         Verilen kelime listesinden uzunluğu $\ge 5$ olanları büyük harfe çeviren tek satırlık list comprehension yazalım.
     \end{block}
     \nbcue{Bölüm 4}
@@ -385,14 +351,14 @@ class DeneySonucu:
             \small
             \begin{tabular}{ll}
                 \toprule
-                \color{neonCyan}\textbf{Metot} & \color{neonCyan}\textbf{İfade} \\
+                \textbf{Metot} & \textbf{İfade} \\
                 \midrule
-                \color{neonViolet}\texttt{\_\_str\_\_} & \texttt{print(v)} \\
-                \color{neonMint}\texttt{\_\_add\_\_} & \texttt{v1 + v2} \\
-                \color{neonMint}\texttt{\_\_mul\_\_} & \texttt{v1 * 2} \\
-                \color{neonAmber}\texttt{\_\_eq\_\_}  & \texttt{v1 == v2} \\
-                \color{neonPink}\texttt{\_\_getitem\_\_} & \texttt{v[0]} \\
-                \color{neonPink}\texttt{\_\_call\_\_} & \texttt{v1(v2)} \\
+                \color{accIndigo}\texttt{\_\_str\_\_} & \texttt{print(v)} \\
+                \color{accMint!85!black}\texttt{\_\_add\_\_} & \texttt{v1 + v2} \\
+                \color{accMint!85!black}\texttt{\_\_mul\_\_} & \texttt{v1 * 2} \\
+                \color{accAmber}\texttt{\_\_eq\_\_}  & \texttt{v1 == v2} \\
+                \color{accRose}\texttt{\_\_getitem\_\_} & \texttt{v[0]} \\
+                \color{accRose}\texttt{\_\_call\_\_} & \texttt{v1(v2)} \\
                 \bottomrule
             \end{tabular}
             \vspace{0.5em}
@@ -419,17 +385,17 @@ class Vektor2D:
 
 % ----------------------------------------------------------------------
 \begin{frame}{9. Hafta Sonu Mini Uygulaması}
-    \begin{block}{\color{neonMint}Görev: \texttt{SinifDefteri} Sınıfı}
+    \begin{block}{Görev: \texttt{SinifDefteri} Sınıfı}
         \begin{itemize}
             \item Öğrenci ekleme (\texttt{0 <= puan <= 100} doğrulaması ile)
             \item \texttt{@property} ile sınıf ortalaması hesaplama
             \item \texttt{lambda} kullanarak öğrencileri puana göre sıralama
-            \item \textbf{\color{neonAmber}Sınıf İçi Ek Görev:} \texttt{gecen\_ogrenciler(esik=60)} metodunu ekleme
+            \item \textbf{Sınıf İçi Ek Görev:} \texttt{gecen\_ogrenciler(esik=60)} metodunu ekleme
         \end{itemize}
     \end{block}
     \vspace{0.6em}
     \centering
-    {\large\bfseries\color{neonCyan}Sorular ve Canlı Kodlama}
+    {\large\bfseries\color{accIndigo}Sorular ve Canlı Kodlama}
     \nbcue{Bölüm 9}
 \end{frame}
 

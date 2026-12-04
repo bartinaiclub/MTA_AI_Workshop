@@ -1,154 +1,113 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 
-% Frameless modern canvas
+% Ultra-minimalist frameless Beamer base
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{blocks}[rounded][shadow=false]
-\setbeamertemplate{itemize items}{\color{pCyan}$\blacktriangleright$}
+\setbeamertemplate{itemize items}{\color{accIndigo}$\bullet$}
 
-% Rich Obsidian + Vibrant Pastel-Neon Palette
-\definecolor{bgBase}{RGB}{11, 14, 28}       % #0B0E1C Deep obsidian-indigo
-\definecolor{bgElev}{RGB}{22, 27, 48}       % #161B30 Elevated glass surface
-\definecolor{bgDeep}{RGB}{7, 9, 19}         % #070913 Deep shadow/extrusion
-\definecolor{fgMain}{RGB}{245, 247, 255}    % #F5F7FF Crisp white
-\definecolor{fgSoft}{RGB}{156, 168, 198}    % #9CA8C6 Soft cool gray
+% Clean Light Minimalist + Soft Pastel Palette (high projector readability)
+\definecolor{bgPage}{RGB}{250, 251, 254}    % #FAFBFE Crisp soft off-white
+\definecolor{fgInk}{RGB}{15, 23, 42}        % #0F172A Deep slate ink
+\definecolor{fgMuted}{RGB}{100, 116, 139}   % #64748B Muted slate
+\definecolor{lineSoft}{RGB}{226, 232, 240}  % #E2E8F0 Subtle divider
+\definecolor{codeBg}{RGB}{244, 246, 251}    % #F4F6FB Clean light code box
 
-% Vibrant Pastel-Neon Accents (high appeal, rich saturation)
-\definecolor{pCyan}{RGB}{56, 232, 255}      % #38E8FF Electric pastel cyan
-\definecolor{pCyanDark}{RGB}{14, 116, 144}  % #0E7490 3D side/extrusion
-\definecolor{pViolet}{RGB}{179, 136, 255}   % #B388FF Electric pastel lavender
-\definecolor{pVioletDark}{RGB}{91, 53, 173} % #5B35AD 3D side/extrusion
-\definecolor{pPink}{RGB}{255, 110, 168}     % #FF6EA8 Electric pastel rose-pink
-\definecolor{pPinkDark}{RGB}{157, 23, 77}   % #9D174D 3D side/extrusion
-\definecolor{pMint}{RGB}{66, 245, 179}      % #42F5B3 Electric pastel mint
-\definecolor{pMintDark}{RGB}{15, 118, 86}   % #0F7656 3D side/extrusion
-\definecolor{pAmber}{RGB}{255, 206, 92}     % #FFCE5C Electric pastel gold
-\definecolor{pAmberDark}{RGB}{161, 98, 7}   % #A16207 3D side/extrusion
+% Soft pastel fills + crisp modern accents
+\definecolor{accIndigo}{RGB}{99, 102, 241}  % #6366F1 Indigo
+\definecolor{fillIndigo}{RGB}{238, 242, 255}% #EEF2FF Soft indigo
+\definecolor{accMint}{RGB}{16, 185, 129}    % #10B981 Mint/emerald
+\definecolor{fillMint}{RGB}{236, 253, 245}  % #ECFDF5 Soft mint
+\definecolor{accSky}{RGB}{14, 165, 233}     % #0EA5E9 Sky cyan
+\definecolor{fillSky}{RGB}{240, 249, 255}   % #F0F9FF Soft sky
+\definecolor{accRose}{RGB}{244, 63, 94}     % #F43F5E Coral rose
+\definecolor{fillRose}{RGB}{255, 241, 242}  % #FFF1F2 Soft rose
+\definecolor{accAmber}{RGB}{217, 119, 6}    % #D97706 Warm amber
+\definecolor{fillAmber}{RGB}{255, 251, 235} % #FFFBEB Soft amber
 
 % Beamer colors
-\setbeamercolor{background canvas}{bg=bgBase}
-\setbeamercolor{normal text}{fg=fgMain,bg=bgBase}
-\setbeamercolor{structure}{fg=pCyan}
-\setbeamercolor{frametitle}{fg=fgMain,bg=bgBase}
+\setbeamercolor{background canvas}{bg=bgPage}
+\setbeamercolor{normal text}{fg=fgInk,bg=bgPage}
+\setbeamercolor{structure}{fg=accIndigo}
+\setbeamercolor{frametitle}{fg=fgInk,bg=bgPage}
+\setbeamercolor{block title}{bg=fillIndigo,fg=accIndigo}
+\setbeamercolor{block body}{bg=fillIndigo,fg=fgInk}
 
 % Packages (XeLaTeX / Tectonic)
 \usepackage{fontspec}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shadings, calc}
+\usetikzlibrary{arrows.meta, positioning, shadows}
 \usepackage{listings}
 
-% Subtle ambient aurora background on every content slide
-\setbeamertemplate{background}{
-    \begin{tikzpicture}[remember picture, overlay]
-        \fill[bgBase] (current page.south west) rectangle (current page.north east);
-        \shade[inner color=pViolet!18!bgBase, outer color=bgBase]
-            ([xshift=-1.5cm,yshift=-0.5cm]current page.north east) circle (4.5cm);
-        \shade[inner color=pCyan!14!bgBase, outer color=bgBase]
-            ([xshift=1.2cm,yshift=0.8cm]current page.south west) circle (3.8cm);
-    \end{tikzpicture}
-}
-
-% Sleek frametitle with glowing neon bar
+% Clean minimalist frametitle (generous spacing, single subtle accent line)
 \setbeamertemplate{frametitle}{
-    \vspace*{0.45em}
-    {\Large\bfseries\color{fgMain}\insertframetitle}
-    \vspace*{0.22em}
+    \vspace*{0.6em}
+    {\Large\bfseries\color{fgInk}\insertframetitle}
+    \vspace*{0.25em}
     \begin{tikzpicture}
-        \shade[left color=pCyan, middle color=pViolet, right color=pPink, rounded corners=1pt]
-            (0,0) rectangle (\textwidth, 2.2pt);
+        \fill[lineSoft] (0,0) rectangle (\textwidth, 0.8pt);
+        \fill[accIndigo] (0,0) rectangle (2.2cm, 1.8pt);
     \end{tikzpicture}
-    \vspace*{0.1em}
+    \vspace*{0.2em}
 }
 
-% Clean minimal footline
+% Minimal footline
 \setbeamertemplate{footline}{
     \leavevmode%
     \hbox{%
         \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
-            \scriptsize\color{fgSoft}Milli Teknoloji Atölyesi \;\color{pPink}$\bullet$\;\color{fgSoft} Python ve Yapay Zeka Atölyesi
+            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{lineSoft}|\;\color{fgMuted} Python ve Yapay Zeka Atölyesi
         \end{beamercolorbox}%
         \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
-            \hfill\scriptsize\bfseries\color{pCyan}\insertframenumber\color{fgSoft}\,/\,\inserttotalframenumber
+            \hfill\scriptsize\color{fgMuted}\insertframenumber\,/\,\inserttotalframenumber
         \end{beamercolorbox}%
     }
 }
 
-% Custom 3D-accented Title Page
+% Clean minimalist Title Page
 \setbeamertemplate{title page}{
     \begin{tikzpicture}[remember picture, overlay]
-        \fill[bgBase] (current page.south west) rectangle (current page.north east);
-        % Aurora glows
-        \shade[inner color=pPink!28!bgBase, outer color=bgBase]
-            ([xshift=-2.4cm,yshift=-1.4cm]current page.north east) circle (5.2cm);
-        \shade[inner color=pCyan!24!bgBase, outer color=bgBase]
-            ([xshift=2.2cm,yshift=1.2cm]current page.south west) circle (4.5cm);
-
-        % Decorative 3D Isometric floating cube cluster on the right
-        \begin{scope}[shift={($(current page.east)+(-3.6cm,-0.2cm)$)}, scale=0.85]
-            % Shadow
-            \fill[bgDeep, opacity=0.6] (0,-2.3) ellipse (2.1cm and 0.45cm);
-            % Bottom slab (Cyan)
-            \path[top color=pCyan!80!white, bottom color=pCyan!45!bgElev]
-                (0,-0.4) -- (1.8,-1.2) -- (0,-2.0) -- (-1.8,-1.2) -- cycle;
-            \path[fill=pCyanDark]
-                (-1.8,-1.2) -- (0,-2.0) -- (0,-2.35) -- (-1.8,-1.55) -- cycle;
-            \path[fill=pCyanDark!70!bgDeep]
-                (1.8,-1.2) -- (0,-2.0) -- (0,-2.35) -- (1.8,-1.55) -- cycle;
-            % Middle slab (Violet)
-            \path[top color=pViolet!85!white, bottom color=pViolet!50!bgElev]
-                (0,0.6) -- (1.5,-0.05) -- (0,-0.7) -- (-1.5,-0.05) -- cycle;
-            \path[fill=pVioletDark]
-                (-1.5,-0.05) -- (0,-0.7) -- (0,-1.02) -- (-1.5,-0.37) -- cycle;
-            \path[fill=pVioletDark!70!bgDeep]
-                (1.5,-0.05) -- (0,-0.7) -- (0,-1.02) -- (1.5,-0.37) -- cycle;
-            % Top cube (Pink/Mint)
-            \path[top color=pPink!85!white, bottom color=pPink!55!bgElev]
-                (0,1.65) -- (1.05,1.18) -- (0,0.72) -- (-1.05,1.18) -- cycle;
-            \path[fill=pPinkDark]
-                (-1.05,1.18) -- (0,0.72) -- (0,0.4) -- (-1.05,0.86) -- cycle;
-            \path[fill=pPinkDark!70!bgDeep]
-                (1.05,1.18) -- (0,0.72) -- (0,0.4) -- (1.05,0.86) -- cycle;
-            % Top highlight edges
-            \draw[white, opacity=0.55, line width=0.8pt] (-1.05,1.18) -- (0,1.65) -- (1.05,1.18);
-            \draw[white, opacity=0.45, line width=0.7pt] (-1.5,-0.05) -- (0,0.6) -- (1.5,-0.05);
-            \draw[white, opacity=0.35, line width=0.7pt] (-1.8,-1.2) -- (0,-0.4) -- (1.8,-1.2);
-        \end{scope}
-
-        % Glowing pill badge top-left
-        \node[rectangle, rounded corners=10pt, draw=pCyan!70, fill=pCyan!14!bgBase,
-              line width=0.9pt, inner xsep=10pt, inner ysep=4pt, anchor=west]
-            at ([xshift=1.2cm,yshift=-1.4cm]current page.north west)
-            {\scriptsize\bfseries\color{pCyan}MİLLİ TEKNOLOJİ ATÖLYESİ \;\color{pPink}$\bullet$\;\color{pMint} 2026};
+        \fill[bgPage] (current page.south west) rectangle (current page.north east);
+        % Subtle geometric pastel accent circles (clean, unobtrusive)
+        \fill[fillIndigo] ([xshift=-1.6cm,yshift=-1.2cm]current page.north east) circle (3.6cm);
+        \fill[fillMint] ([xshift=-4.2cm,yshift=1.0cm]current page.south east) circle (2.0cm);
+        \fill[fillSky] ([xshift=-0.8cm,yshift=2.2cm]current page.south east) circle (1.4cm);
     \end{tikzpicture}
 
-    \vspace*{2.3cm}
-    \begin{minipage}{0.62\textwidth}
-        {\fontsize{28}{32}\selectfont\bfseries\color{fgMain}\inserttitle\par}
-        \vspace*{0.55em}
-        {\large\color{pViolet}\insertsubtitle\par}
-        \vspace*{1.3cm}
+    \vspace*{2.1cm}
+    \begin{minipage}{0.72\textwidth}
+        {\scriptsize\bfseries\color{accIndigo}MİLLİ TEKNOLOJİ ATÖLYESİ \;\textbullet\; 2026\par}
+        \vspace*{0.7em}
+        {\fontsize{28}{34}\selectfont\bfseries\color{fgInk}\inserttitle\par}
+        \vspace*{0.5em}
+        {\large\color{fgMuted}\insertsubtitle\par}
+        \vspace*{1.4cm}
         \begin{tikzpicture}
-            \shade[left color=pCyan, middle color=pViolet, right color=pPink, rounded corners=1.5pt]
-                (0,0) rectangle (4.5cm, 3pt);
+            \fill[accIndigo] (0,0) rectangle (1.6cm, 2.5pt);
+            \fill[accMint] (1.7cm,0) rectangle (2.5cm, 2.5pt);
+            \fill[accSky] (2.6cm,0) rectangle (3.1cm, 2.5pt);
         \end{tikzpicture}
         \vspace*{0.5em}\\
-        {\small\color{fgSoft}\insertauthor\par}
+        {\small\color{fgMuted}\insertauthor\par}
     \end{minipage}
 }
 
-% Dark vibrant code listing
+% Clean light syntax highlighting
 \lstdefinestyle{pycode}{
     language=Python,
-    backgroundcolor=\color{bgElev},
-    basicstyle=\ttfamily\footnotesize\color{fgMain},
-    keywordstyle=\color{pPink}\bfseries,
-    stringstyle=\color{pMint},
-    commentstyle=\color{fgSoft}\itshape,
-    identifierstyle=\color{fgMain},
+    backgroundcolor=\color{codeBg},
+    basicstyle=\ttfamily\footnotesize\color{fgInk},
+    keywordstyle=\color{accIndigo}\bfseries,
+    stringstyle=\color{accMint!80!black},
+    commentstyle=\color{fgMuted}\itshape,
     showstringspaces=false,
-    frame=none,
+    frame=single,
+    rulecolor=\color{lineSoft},
     breaklines=true,
     tabsize=4,
+    xleftmargin=0.4em,
+    xrightmargin=0.4em,
+    framesep=6pt,
     literate=
         {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
         {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
@@ -159,37 +118,23 @@
 }
 \lstset{style=pycode}
 
-% 3D Beveled Card Macro: \cardThreeD{x}{y}{w}{h}{accentColor}{darkColor}{title}{subtitle}
-\newcommand{\cardThreeD}[8]{%
-    % Soft ambient drop shadow
-    \path[fill=bgDeep, opacity=0.45, rounded corners=10pt]
-        (#1+0.06,#2-0.28) rectangle (#1+#3+0.06,#2+#4-0.18);
-    % 3D extruded bottom bevel
-    \path[fill=#6, rounded corners=9pt]
-        (#1,#2-0.15) rectangle (#1+#3,#2+#4-0.10);
-    % Glossy top face gradient
-    \path[top color=#5!28!bgElev, bottom color=bgElev, draw=#5!85, line width=1pt, rounded corners=9pt]
-        (#1,#2) rectangle (#1+#3,#2+#4);
-    % Specular top glass highlight
-    \draw[white, opacity=0.45, line width=0.9pt, line cap=round]
-        (#1+0.25,#2+#4-0.05) -- (#1+#3-0.25,#2+#4-0.05);
-    % Text content
-    \node[align=center, text width=\dimexpr#3cm-0.35cm\relax] at (#1+#3/2, #2+#4/2) {
-        {\small\bfseries\color{#5}#7}\\[2pt]
-        {\scriptsize\color{fgSoft}#8}
-    };
-}
-
-% Glowing 3D Arrow
+% Auto-sizing minimalist TikZ cards (NEVER clips text!)
 \tikzset{
-    glowarrow/.style={
-        -{Stealth[length=8pt,width=6pt]}, line width=1.6pt, color=#1
+    pcard/.style 2 args={
+        rectangle, rounded corners=7pt,
+        fill=#1, draw=#2!55, line width=0.9pt,
+        inner xsep=10pt, inner ysep=8pt,
+        align=center, text=fgInk,
+        drop shadow={shadow xshift=0pt, shadow yshift=-2pt, opacity=0.08, fill=fgInk}
+    },
+    parrow/.style={
+        -{Stealth[length=6pt,width=4.5pt]}, line width=1.1pt, color=fgMuted
     }
 }
 
 \newcommand{\nbcue}[1]{%
     \vfill
-    \hfill{\scriptsize\color{pMint}\textbf{Canlı Defter:} \texttt{notebooks/00\_kodlamaya\_giris.ipynb} $\rightarrow$ #1}
+    \hfill{\scriptsize\color{fgMuted}\texttt{notebooks/00\_kodlamaya\_giris.ipynb} $\rightarrow$ \color{accIndigo}#1}
 }
 
 % Metadata
@@ -208,48 +153,36 @@
 % ----------------------------------------------------------------------
 \begin{frame}{1. Kodlama Nedir?}
     \centering
-    \vspace{0.5em}
-    \begin{tikzpicture}
-        \cardThreeD{0.0}{0}{2.95}{1.65}{pCyan}{pCyanDark}{İnsan Düşüncesi}{Algoritma \& Adımlar}
-        \cardThreeD{3.55}{0}{2.95}{1.65}{pViolet}{pVioletDark}{Programlama Dili}{Python, C, Java}
-        \cardThreeD{7.10}{0}{2.95}{1.65}{pAmber}{pAmberDark}{Makine Dili}{\texttt{01001010 1101...}}
-        \cardThreeD{10.65}{0}{2.65}{1.65}{pPink}{pPinkDark}{Donanım}{CPU / GPU}
+    \vspace{0.8em}
+    \begin{tikzpicture}[node distance=0.55cm]
+        \node[pcard={fillSky}{accSky}, minimum width=2.7cm] (n1)
+            {\textbf{\small\color{accSky!85!black}İnsan Düşüncesi}\\[2pt]{\scriptsize\color{fgMuted}Algoritma \& Adımlar}};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=2.7cm, right=of n1] (n2)
+            {\textbf{\small\color{accIndigo}Programlama Dili}\\[2pt]{\scriptsize\color{fgMuted}Python, C, Java}};
+        \node[pcard={fillAmber}{accAmber}, minimum width=2.7cm, right=of n2] (n3)
+            {\textbf{\small\color{accAmber}Makine Dili}\\[2pt]{\scriptsize\color{fgMuted}\texttt{01001010...}}};
+        \node[pcard={fillRose}{accRose}, minimum width=2.3cm, right=of n3] (n4)
+            {\textbf{\small\color{accRose}Donanım}\\[2pt]{\scriptsize\color{fgMuted}CPU / GPU}};
 
-        \draw[glowarrow=pCyan] (3.02,0.82) -- (3.48,0.82);
-        \draw[glowarrow=pViolet] (6.57,0.82) -- (7.03,0.82);
-        \draw[glowarrow=pAmber] (10.12,0.82) -- (10.58,0.82);
-
-        % 3D Summary glass banner below
-        \path[fill=bgDeep, opacity=0.45, rounded corners=10pt] (0.06,-2.18) rectangle (13.36,-0.72);
-        \path[fill=pCyanDark!70!bgDeep, rounded corners=9pt] (0.0,-2.05) rectangle (13.3,-0.65);
-        \path[top color=pCyan!14!bgElev, bottom color=bgElev, draw=pCyan!55, line width=0.9pt, rounded corners=9pt]
-            (0.0,-1.95) rectangle (13.3,-0.58);
-        \draw[white, opacity=0.35, line width=0.8pt] (0.3,-0.62) -- (13.0,-0.62);
-        \node[align=left, text width=12.6cm, font=\small, text=fgMain] at (6.65,-1.26) {
-            \textbf{\color{pCyan}Temel Fikir:} Bilgisayarlar yalnızca \textbf{\color{pAmber}0 ve 1}'lerden (elektrik var / yok) anlar.
-            \textbf{\color{pMint}Kodlama}, bir problemi çözmek için izlenecek adımları hem insanların hem de bilgisayarın anlayabileceği kurallı bir dille yazmaktır.
-        };
+        \draw[parrow] (n1) -- (n2);
+        \draw[parrow] (n2) -- (n3);
+        \draw[parrow] (n3) -- (n4);
     \end{tikzpicture}
+
+    \vspace{1.4em}
+    \begin{block}{Özet}
+        Bilgisayarlar yalnızca \textbf{0 ve 1}'lerden anlar. \textbf{Kodlama}, bir problemi çözmek için izlenecek adımları hem insanların hem bilgisayarın anlayabileceği kurallı bir dille yazmaktır.
+    \end{block}
     \nbcue{Bölüm 1}
 \end{frame}
 
 % ----------------------------------------------------------------------
 \begin{frame}[fragile]{2. Aynı İş, Üç Farklı Dil: \texttt{Hello, World!}}
-    \vspace{0.2em}
+    \vspace{0.3em}
     \begin{columns}[T]
         \begin{column}{0.32\textwidth}
-            \begin{tikzpicture}
-                \path[fill=bgDeep, opacity=0.45, rounded corners=9pt] (0.06,-0.24) rectangle (4.31,3.48);
-                \path[fill=pPinkDark, rounded corners=8pt] (0,-0.12) rectangle (4.25,3.55);
-                \path[fill=bgElev, draw=pPink!75, line width=1pt, rounded corners=8pt]
-                    (0,0) rectangle (4.25,3.65);
-                \path[fill=pPink!20!bgElev, rounded corners=7pt] (0.04,3.10) rectangle (4.21,3.61);
-                \fill[pPink] (0.32,3.36) circle (2.8pt);
-                \fill[pAmber] (0.58,3.36) circle (2.8pt);
-                \fill[pMint] (0.84,3.36) circle (2.8pt);
-                \node[anchor=east, font=\scriptsize\bfseries, text=pPink] at (4.05,3.36) {main.c};
-                \node[anchor=north west, text width=4.0cm] at (0.08,3.02) {
-\begin{lstlisting}[language=C,basicstyle=\ttfamily\scriptsize\color{fgMain}]
+            {\small\bfseries\color{accRose}C Dili}\vspace{0.3em}
+\begin{lstlisting}[language=C,basicstyle=\ttfamily\scriptsize\color{fgInk}]
 #include <stdio.h>
 
 int main() {
@@ -257,22 +190,10 @@ int main() {
     return 0;
 }
 \end{lstlisting}
-                };
-            \end{tikzpicture}
         \end{column}
         \begin{column}{0.34\textwidth}
-            \begin{tikzpicture}
-                \path[fill=bgDeep, opacity=0.45, rounded corners=9pt] (0.06,-0.24) rectangle (4.61,3.48);
-                \path[fill=pAmberDark, rounded corners=8pt] (0,-0.12) rectangle (4.55,3.55);
-                \path[fill=bgElev, draw=pAmber!75, line width=1pt, rounded corners=8pt]
-                    (0,0) rectangle (4.55,3.65);
-                \path[fill=pAmber!18!bgElev, rounded corners=7pt] (0.04,3.10) rectangle (4.51,3.61);
-                \fill[pPink] (0.32,3.36) circle (2.8pt);
-                \fill[pAmber] (0.58,3.36) circle (2.8pt);
-                \fill[pMint] (0.84,3.36) circle (2.8pt);
-                \node[anchor=east, font=\scriptsize\bfseries, text=pAmber] at (4.35,3.36) {Main.java};
-                \node[anchor=north west, text width=4.3cm] at (0.08,3.02) {
-\begin{lstlisting}[language=Java,basicstyle=\ttfamily\scriptsize\color{fgMain}]
+            {\small\bfseries\color{accAmber}Java Dili}\vspace{0.3em}
+\begin{lstlisting}[language=Java,basicstyle=\ttfamily\scriptsize\color{fgInk}]
 public class Main {
   public static void main(
       String[] args) {
@@ -281,170 +202,128 @@ public class Main {
   }
 }
 \end{lstlisting}
-                };
-            \end{tikzpicture}
         \end{column}
         \begin{column}{0.30\textwidth}
-            \begin{tikzpicture}
-                \path[fill=bgDeep, opacity=0.45, rounded corners=9pt] (0.06,-0.24) rectangle (4.11,3.48);
-                \path[fill=pMintDark, rounded corners=8pt] (0,-0.12) rectangle (4.05,3.55);
-                \path[top color=pMint!18!bgElev, bottom color=bgElev, draw=pMint!90, line width=1.2pt, rounded corners=8pt]
-                    (0,0) rectangle (4.05,3.65);
-                \path[fill=pMint!22!bgElev, rounded corners=7pt] (0.04,3.10) rectangle (4.01,3.61);
-                \fill[pPink] (0.32,3.36) circle (2.8pt);
-                \fill[pAmber] (0.58,3.36) circle (2.8pt);
-                \fill[pMint] (0.84,3.36) circle (2.8pt);
-                \node[anchor=east, font=\scriptsize\bfseries, text=pMint] at (3.85,3.36) {app.py};
-                \node[anchor=north west, text width=3.8cm] at (0.08,2.95) {
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize\color{fgMain}]
+            {\small\bfseries\color{accMint!85!black}Python}\vspace{0.3em}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize\color{fgInk},backgroundcolor=\color{fillMint},rulecolor=\color{accMint!50}]
 print("Merhaba Dünya!")
 \end{lstlisting}
-                };
-                \node[rectangle, rounded corners=6pt, fill=pMint!18!bgBase, draw=pMint!70,
-                      font=\scriptsize\bfseries, text=pMint, inner sep=5pt] at (2.02,1.05) {Tek satır, sıfır şablon!};
-            \end{tikzpicture}
+            \vspace{0.4em}
+            {\scriptsize\color{accMint!85!black}\textbf{Tek satır, sıfır şablon.}}
         \end{column}
     \end{columns}
-    \vspace{0.6em}
+
+    \vspace{1.2em}
     \centering
-    {\small\color{fgSoft}Her üç kod da aynı işi yapar; fark \textbf{\color{fgMain}yazım yükü} ve \textbf{\color{pMint}soyutlama seviyesidir}.}
+    {\small\color{fgMuted}Her üç kod da aynı çıktıyı üretir; fark \textbf{\color{fgInk}yazım yükü} ve \textbf{\color{fgInk}soyutlama seviyesidir}.}
     \nbcue{Bölüm 2}
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}{3. Neden Python? (3D Katmanlı \textit{Wrapper} Mimarisi)}
+\begin{frame}{3. Neden Python? (Katmanlı \textit{Wrapper} Mimarisi)}
     \centering
-    \begin{tikzpicture}[scale=0.95]
-        % Ground shadow
-        \fill[bgDeep, opacity=0.65] (0,-2.35) ellipse (5.6cm and 0.55cm);
+    \vspace{0.2em}
+    \begin{tikzpicture}[node distance=0.55cm]
+        % Top layer: Python
+        \node[pcard={fillMint}{accMint}, minimum width=11.4cm] (py)
+            {\textbf{\small\color{accMint!85!black}Python — Kolay Arayüz / Sarmalayıcı (\textit{Wrapper})}\\[2pt]
+             {\scriptsize\color{fgMuted}\texttt{import numpy as np} \quad\textbar\quad \texttt{sayilar.sum()} \quad\textbar\quad \texttt{model.fit(X, y)}}};
 
-        % --- LAYER 3 (Bottom): 3D Hardware Slab (Amber) ---
-        \path[top color=pAmber!45!bgElev, bottom color=pAmber!20!bgElev, draw=pAmber!85, line width=1pt]
-            (0,-1.0) -- (5.2,-1.65) -- (0,-2.3) -- (-5.2,-1.65) -- cycle;
-        \path[fill=pAmberDark!85!bgDeep]
-            (-5.2,-1.65) -- (0,-2.3) -- (0,-2.58) -- (-5.2,-1.93) -- cycle;
-        \path[fill=pAmberDark!55!bgDeep]
-            (5.2,-1.65) -- (0,-2.3) -- (0,-2.58) -- (5.2,-1.93) -- cycle;
-        \node[font=\small\bfseries, text=pAmber] at (0,-1.68) {CPU \& GPU Donanımı \;\scriptsize\normalfont\color{fgMain}(Asıl Yüksek Hızlı Hesaplama)};
+        % Middle layer: 3 equal native cards
+        \node[pcard={fillSky}{accSky}, minimum width=3.55cm, below=0.7cm of py, xshift=-3.92cm] (c)
+            {\textbf{\small\color{accSky!85!black}C / C++}\\[2pt]{\scriptsize\color{fgMuted}NumPy, SciPy, Scikit-learn}};
+        \node[pcard={fillRose}{accRose}, minimum width=3.55cm, below=0.7cm of py] (cuda)
+            {\textbf{\small\color{accRose}CUDA / C++}\\[2pt]{\scriptsize\color{fgMuted}PyTorch, TensorFlow}};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.55cm, below=0.7cm of py, xshift=3.92cm] (blas)
+            {\textbf{\small\color{accIndigo}BLAS / Fortran}\\[2pt]{\scriptsize\color{fgMuted}Lineer Cebir Çekirdeği}};
 
-        % --- LAYER 2 (Middle): 3 Floating 3D Native Engine Blocks ---
-        % Left block: C/C++ (Cyan)
-        \path[top color=pCyan!45!bgElev, bottom color=pCyan!20!bgElev, draw=pCyan!85, line width=0.9pt]
-            (-3.2,0.55) -- (-1.65,0.18) -- (-3.2,-0.19) -- (-4.75,0.18) -- cycle;
-        \path[fill=pCyanDark] (-4.75,0.18) -- (-3.2,-0.19) -- (-3.2,-0.48) -- (-4.75,-0.11) -- cycle;
-        \path[fill=pCyanDark!65!bgDeep] (-1.65,0.18) -- (-3.2,-0.19) -- (-3.2,-0.48) -- (-1.65,-0.11) -- cycle;
-        \node[font=\scriptsize\bfseries, text=fgMain, align=center] at (-3.2,0.18) {C / C++\\{\tiny\color{pCyan}NumPy, SciPy}};
+        % Bottom layer: Hardware
+        \node[pcard={fillAmber}{accAmber}, minimum width=11.4cm, below=0.7cm of cuda] (hw)
+            {\textbf{\small\color{accAmber}CPU \& GPU Donanımı} \quad{\scriptsize\color{fgMuted}(Asıl yüksek hızlı hesaplama)}};
 
-        % Center block: CUDA (Pink)
-        \path[top color=pPink!48!bgElev, bottom color=pPink!20!bgElev, draw=pPink!85, line width=0.9pt]
-            (0,0.55) -- (1.55,0.18) -- (0,-0.19) -- (-1.55,0.18) -- cycle;
-        \path[fill=pPinkDark] (-1.55,0.18) -- (0,-0.19) -- (0,-0.48) -- (-1.55,-0.11) -- cycle;
-        \path[fill=pPinkDark!65!bgDeep] (1.55,0.18) -- (0,-0.19) -- (0,-0.48) -- (1.55,-0.11) -- cycle;
-        \node[font=\scriptsize\bfseries, text=fgMain, align=center] at (0,0.18) {CUDA / C++\\{\tiny\color{pPink}PyTorch, TF}};
+        % Clean vertical arrows
+        \draw[parrow] (py.south -| c.north) -- (c.north);
+        \draw[parrow] (py.south) -- (cuda.north);
+        \draw[parrow] (py.south -| blas.north) -- (blas.north);
 
-        % Right block: BLAS (Violet)
-        \path[top color=pViolet!48!bgElev, bottom color=pViolet!20!bgElev, draw=pViolet!85, line width=0.9pt]
-            (3.2,0.55) -- (4.75,0.18) -- (3.2,-0.19) -- (1.65,0.18) -- cycle;
-        \path[fill=pVioletDark] (1.65,0.18) -- (3.2,-0.19) -- (3.2,-0.48) -- (1.65,-0.11) -- cycle;
-        \path[fill=pVioletDark!65!bgDeep] (4.75,0.18) -- (3.2,-0.19) -- (3.2,-0.48) -- (4.75,-0.11) -- cycle;
-        \node[font=\scriptsize\bfseries, text=fgMain, align=center] at (3.2,0.18) {BLAS / Fortran\\{\tiny\color{pViolet}Lineer Cebir}};
-
-        % --- LAYER 1 (Top): 3D Python Wrapper Slab (Mint) ---
-        \path[top color=pMint!50!bgElev, bottom color=pMint!22!bgElev, draw=pMint!95, line width=1.1pt]
-            (0,2.45) -- (4.6,1.88) -- (0,1.32) -- (-4.6,1.88) -- cycle;
-        \path[fill=pMintDark] (-4.6,1.88) -- (0,1.32) -- (0,1.05) -- (-4.6,1.61) -- cycle;
-        \path[fill=pMintDark!65!bgDeep] (4.6,1.88) -- (0,1.32) -- (0,1.05) -- (4.6,1.61) -- cycle;
-        \draw[white, opacity=0.55, line width=0.8pt] (-4.6,1.88) -- (0,2.45) -- (4.6,1.88);
-        \node[font=\small\bfseries, text=fgMain, align=center] at (0,1.88)
-            {\color{pMint}Python — Kolay Arayüz (\textit{Wrapper})\\{\scriptsize\normalfont\texttt{np.sum()} \;|\; \texttt{model.fit(X, y)}}};
-
-        % Vertical luminous connectors
-        \draw[glowarrow=pMint, line width=1.2pt] (-2.6,1.38) -- (-3.1,0.58);
-        \draw[glowarrow=pMint, line width=1.2pt] (0,1.05) -- (0,0.58);
-        \draw[glowarrow=pMint, line width=1.2pt] (2.6,1.38) -- (3.1,0.58);
-
-        \draw[glowarrow=pViolet, line width=1.1pt] (-3.2,-0.50) -- (-2.8,-1.25);
-        \draw[glowarrow=pPink, line width=1.1pt] (0,-0.50) -- (0,-1.05);
-        \draw[glowarrow=pCyan, line width=1.1pt] (3.2,-0.50) -- (2.8,-1.25);
+        \draw[parrow] (c.south) -- (hw.north -| c.south);
+        \draw[parrow] (cuda.south) -- (hw.north);
+        \draw[parrow] (blas.south) -- (hw.north -| blas.south);
     \end{tikzpicture}
 
-    \vspace{0.15em}
-    {\footnotesize\color{fgSoft}Python en hızlı dil değildir; ağır işi yapan C/C++/CUDA motorlarını tek satırda çağırmak için kullanılır.}
+    \vspace{0.5em}
+    {\footnotesize\color{fgMuted}Python en hızlı dil değildir; ağır işi yapan C/C++/CUDA motorlarını tek satırda çağırmak için kullanılır.}
     \nbcue{Bölüm 3}
 \end{frame}
 
 % ----------------------------------------------------------------------
 \begin{frame}{4. Derlenen (\textit{Compiled}) vs. Yorumlanan (\textit{Interpreted})}
     \centering
-    \vspace{0.2em}
-    \begin{tikzpicture}[scale=0.92, transform shape]
+    \vspace{0.3em}
+    \begin{tikzpicture}[node distance=0.45cm]
         % Compiled row
-        \node[anchor=east, align=right, font=\small\bfseries, text=pPink] at (-0.15, 2.35)
-            {Compiled\\{\scriptsize\color{fgSoft}C, C++, Rust}};
-        \cardThreeD{0.1}{1.75}{2.35}{1.20}{pPink}{pPinkDark}{Kaynak Kod}{Tamamı okunur}
-        \cardThreeD{2.95}{1.75}{2.35}{1.20}{pAmber}{pAmberDark}{Derleyici}{Makine diline çevir}
-        \cardThreeD{5.80}{1.75}{2.55}{1.20}{pViolet}{pVioletDark}{Makine Kodu}{\texttt{.exe / binary}}
-        \cardThreeD{8.85}{1.75}{2.45}{1.20}{pPink}{pPinkDark}{Çok Hızlı!}{Doğrudan CPU}
-        \draw[glowarrow=pPink] (2.52,2.35) -- (2.88,2.35);
-        \draw[glowarrow=pAmber] (5.37,2.35) -- (5.73,2.35);
-        \draw[glowarrow=pViolet] (8.42,2.35) -- (8.78,2.35);
+        \node[font=\footnotesize\bfseries, text=accRose, anchor=east, align=right] (lc) at (-0.2, 1.65)
+            {Compiled\\{\scriptsize\normalfont\color{fgMuted}C, C++, Rust}};
+        \node[pcard={fillRose}{accRose}, minimum width=2.2cm, anchor=west] (c1) at (0.1, 1.65)
+            {\textbf{\footnotesize Kaynak Kod}};
+        \node[pcard={fillAmber}{accAmber}, minimum width=2.1cm, right=of c1] (c2)
+            {\textbf{\footnotesize Derleyici}};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=2.4cm, right=of c2] (c3)
+            {\textbf{\footnotesize Makine Kodu}\\[-1pt]{\scriptsize\color{fgMuted}\texttt{.exe / binary}}};
+        \node[pcard={fillRose}{accRose}, minimum width=2.2cm, right=of c3] (c4)
+            {\textbf{\footnotesize\color{accRose}Çok Hızlı}};
+
+        \draw[parrow] (c1) -- (c2);
+        \draw[parrow] (c2) -- (c3);
+        \draw[parrow] (c3) -- (c4);
 
         % Interpreted row
-        \node[anchor=east, align=right, font=\small\bfseries, text=pMint] at (-0.15, 0.35)
-            {Interpreted\\{\scriptsize\color{fgSoft}Python}};
-        \cardThreeD{0.1}{-0.25}{2.35}{1.20}{pMint}{pMintDark}{Kaynak Kod}{Anında düzenle}
-        \cardThreeD{2.95}{-0.25}{4.25}{1.20}{pCyan}{pCyanDark}{Yorumlayıcı (Interpreter)}{Satır satır okur ve çalıştırır}
-        \cardThreeD{7.70}{-0.25}{3.60}{1.20}{pMint}{pMintDark}{Anında Çıktı!}{Jupyter ile canlı deney}
-        \draw[glowarrow=pMint] (2.52,0.35) -- (2.88,0.35);
-        \draw[glowarrow=pCyan] (7.27,0.35) -- (7.63,0.35);
+        \node[font=\footnotesize\bfseries, text=accMint!85!black, anchor=east, align=right] (li) at (-0.2, 0.0)
+            {Interpreted\\{\scriptsize\normalfont\color{fgMuted}Python}};
+        \node[pcard={fillMint}{accMint}, minimum width=2.2cm, anchor=west] (i1) at (0.1, 0.0)
+            {\textbf{\footnotesize Kaynak Kod}};
+        \node[pcard={fillSky}{accSky}, minimum width=4.0cm, right=of i1] (i2)
+            {\textbf{\footnotesize Yorumlayıcı (Interpreter)}\\[-1pt]{\scriptsize\color{fgMuted}Satır satır okur ve çalıştırır}};
+        \node[pcard={fillMint}{accMint}, minimum width=3.15cm, right=of i2] (i3)
+            {\textbf{\footnotesize\color{accMint!85!black}Anında Çıktı}\\[-1pt]{\scriptsize\color{fgMuted}Jupyter ile deney}};
 
-        % Bottom note banner
-        \path[fill=pVioletDark!60!bgDeep, rounded corners=8pt] (-1.5,-1.55) rectangle (11.3,-0.75);
-        \path[top color=pViolet!15!bgElev, bottom color=bgElev, draw=pViolet!60, rounded corners=8pt]
-            (-1.5,-1.47) rectangle (11.3,-0.68);
-        \node[font=\footnotesize, text=fgMain] at (4.9,-1.08) {
-            \textbf{\color{pPink}Derlenen:} Maksimum hız, hatalar derlemede yakalanır. \quad
-            \textbf{\color{pMint}Yorumlanan:} Hızlı prototipleme. \quad
-            \color{fgSoft}\textit{(Java: Bytecode + JVM)}
-        };
+        \draw[parrow] (i1) -- (i2);
+        \draw[parrow] (i2) -- (i3);
     \end{tikzpicture}
+
+    \vspace{1.1em}
+    \begin{block}{Kısa Özet}
+        \textbf{Derlenen:} Çalışma hızı çok yüksek, hatalar derlemede yakalanır. \quad
+        \textbf{Yorumlanan:} Hızlı prototipleme, satır satır deney imkânı. \quad
+        \color{fgMuted}\textit{(Java: Bytecode + JVM)}
+    \end{block}
     \nbcue{Bölüm 4}
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}[fragile]{5. Python'a Giriş: Sade Sözdizimi ve Gevşek Tipleme}
+\begin{frame}[fragile]{5. Python'a Giriş: Temel Kurallar ve Gevşek Tipleme}
+    \vspace{0.3em}
     \begin{columns}[T]
         \begin{column}{0.46\textwidth}
-            \begin{tikzpicture}
-                \cardThreeD{0}{2.6}{5.9}{1.15}{pCyan}{pCyanDark}{Noktalı Virgül (;) Yok}{Satır sonu ifadenin bittiğini gösterir}
-                \cardThreeD{0}{1.2}{5.9}{1.15}{pMint}{pMintDark}{Süslü Parantez (\{\}) Yok}{Bloklar 4 boşluk girinti ile belirlenir}
-                \cardThreeD{0}{-0.2}{5.9}{1.15}{pAmber}{pAmberDark}{Gevşek Tip İpuçları (a: int)}{Okunabilirlik içindir, çalışma zamanında zorlamaz}
-            \end{tikzpicture}
+            \begin{itemize}
+                \setlength\itemsep{0.9em}
+                \item \textbf{Noktalı virgül (\texttt{;}) yok:} Satır sonu ifadenin bittiğini gösterir.
+                \item \textbf{Süslü parantez (\texttt{\{\}}) yok:} Kod blokları \textbf{girinti (4 boşluk)} ile belirlenir.
+                \item \textbf{Tip ipuçları (\texttt{a: int}) gevşektir:} Okunabilirlik sağlar; çalışma zamanında zorlamaz.
+            \end{itemize}
         \end{column}
-        \begin{column}{0.50\textwidth}
-            \begin{tikzpicture}
-                \path[fill=bgDeep, opacity=0.45, rounded corners=10pt] (0.06,-0.26) rectangle (6.66,3.78);
-                \path[fill=pVioletDark, rounded corners=9pt] (0,-0.14) rectangle (6.6,3.85);
-                \path[fill=bgElev, draw=pViolet!80, line width=1pt, rounded corners=9pt]
-                    (0,0) rectangle (6.6,3.95);
-                \path[fill=pViolet!20!bgElev, rounded corners=8pt] (0.04,3.38) rectangle (6.56,3.91);
-                \fill[pPink] (0.34,3.64) circle (3pt);
-                \fill[pAmber] (0.62,3.64) circle (3pt);
-                \fill[pMint] (0.90,3.64) circle (3pt);
-                \node[anchor=east, font=\scriptsize\bfseries, text=pViolet] at (6.35,3.64) {tip\_ipucu.py};
-                \node[anchor=north west, text width=6.2cm] at (0.14,3.26) {
-\begin{lstlisting}[basicstyle=\ttfamily\footnotesize\color{fgMain}]
+        \begin{column}{0.51\textwidth}
+\begin{lstlisting}
 # Noktali virgul yok, tip ipucu var:
 a: int = 10
 mesaj: str = "Yapay Zeka"
+
 print(a, type(a))  # <class 'int'>
 
 # Gevsek tipleme: hata vermez!
 a = "artık bir metin!"
 print(a, type(a))  # <class 'str'>
 \end{lstlisting}
-                };
-            \end{tikzpicture}
         \end{column}
     \end{columns}
     \nbcue{Bölüm 5}
@@ -453,53 +332,48 @@ print(a, type(a))  # <class 'str'>
 % ----------------------------------------------------------------------
 \begin{frame}[fragile]{6. İlk Basit Fonksiyonumuz}
     \centering
-    \begin{tikzpicture}
-        \cardThreeD{0.0}{0}{3.1}{1.25}{pAmber}{pAmberDark}{Girdi (Parametre)}{\texttt{isim = "Ayşe"}}
-        \cardThreeD{3.9}{0}{4.2}{1.25}{pViolet}{pVioletDark}{\texttt{def selamla(isim)}}{İşlem Bloğu (Girinti)}
-        \cardThreeD{8.9}{0}{3.9}{1.25}{pMint}{pMintDark}{Çıktı (\texttt{return})}{\texttt{"Merhaba Ayşe..."}}
+    \vspace{0.2em}
+    \begin{tikzpicture}[node distance=0.6cm]
+        \node[pcard={fillAmber}{accAmber}, minimum width=3.0cm] (in)
+            {\textbf{\footnotesize\color{accAmber}Girdi (Parametre)}\\[2pt]{\scriptsize\color{fgMuted}\texttt{isim = "Ayşe"}}};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.8cm, right=of in] (fn)
+            {\textbf{\footnotesize\color{accIndigo}\texttt{def selamla(isim)}}\\[2pt]{\scriptsize\color{fgMuted}İşlem Bloğu}};
+        \node[pcard={fillMint}{accMint}, minimum width=3.5cm, right=of fn] (out)
+            {\textbf{\footnotesize\color{accMint!85!black}Çıktı (\texttt{return})}\\[2pt]{\scriptsize\color{fgMuted}\texttt{"Merhaba Ayşe..."}}};
 
-        \draw[glowarrow=pAmber] (3.18,0.62) -- (3.82,0.62);
-        \draw[glowarrow=pViolet] (8.18,0.62) -- (8.82,0.62);
+        \draw[parrow] (in) -- (fn);
+        \draw[parrow] (fn) -- (out);
     \end{tikzpicture}
 
-    \vspace{0.55em}
-    \begin{tikzpicture}
-        \path[fill=bgDeep, opacity=0.45, rounded corners=10pt] (0.06,-0.24) rectangle (12.86,2.28);
-        \path[fill=pCyanDark, rounded corners=9pt] (0,-0.12) rectangle (12.8,2.35);
-        \path[fill=bgElev, draw=pCyan!75, line width=1pt, rounded corners=9pt]
-            (0,0) rectangle (12.8,2.45);
-        \path[fill=pCyan!18!bgElev, rounded corners=8pt] (0.04,1.95) rectangle (12.76,2.41);
-        \fill[pPink] (0.34,2.18) circle (2.8pt);
-        \fill[pAmber] (0.60,2.18) circle (2.8pt);
-        \fill[pMint] (0.86,2.18) circle (2.8pt);
-        \node[anchor=east, font=\scriptsize\bfseries, text=pCyan] at (12.55,2.18) {ilk\_fonksiyon.py};
-        \node[anchor=north west, text width=12.4cm] at (0.14,1.88) {
-\begin{lstlisting}[basicstyle=\ttfamily\footnotesize\color{fgMain}]
+    \vspace{0.9em}
+\begin{lstlisting}
 def selamla(isim: str, atolye: str = "Milli Teknoloji Atölyesi") -> str:
     return f"Merhaba {isim}, {atolye} eğitimine hoş geldin!"
 
 print(selamla("Ayşe"))
+print(selamla("Kerem", "Python ve Yapay Zeka"))
 \end{lstlisting}
-        };
-    \end{tikzpicture}
     \nbcue{Bölüm 6}
 \end{frame}
 
 % ----------------------------------------------------------------------
 \begin{frame}{7. Kapanış ve Sonraki Adım}
     \begin{itemize}
-        \item \textbf{\color{pCyan}Kodlama}, bilgisayara adım adım talimat verme sanatıdır.
-        \item \textbf{\color{pMint}Python}, en hızlı dil olduğu için değil; C/C++/CUDA motorlarını zahmetsizce çağıran bir \textbf{\textit{wrapper}} olduğu için yapay zekada standarttır.
-        \item \textbf{\color{pViolet}Yorumlanan yapısı} sayesinde Jupyter üzerinde satır satır deney yapabiliyoruz.
-        \item \textbf{\color{pAmber}Sade sözdizimi:} Noktalı virgül yok, girinti var, tip ipuçları gevşek.
+        \setlength\itemsep{0.55em}
+        \item \textbf{Kodlama}, bilgisayara adım adım talimat verme yöntemidir.
+        \item \textbf{Python}, en hızlı dil olduğu için değil; C/C++/CUDA motorlarını zahmetsizce çağıran bir \textbf{\textit{wrapper}} olduğu için yapay zekada standarttır.
+        \item \textbf{Yorumlanan yapısı} sayesinde Jupyter üzerinde satır satır deney yapabiliyoruz.
+        \item \textbf{Sade sözdizimi:} Noktalı virgül yok, girinti var, tip ipuçları esnek.
     \end{itemize}
 
-    \vspace{0.9em}
+    \vspace{1.0em}
     \centering
-    \begin{tikzpicture}
-        \cardThreeD{0.0}{0}{5.1}{1.35}{pMint}{pMintDark}{\texttt{00\_kodlamaya\_giris.ipynb}}{Tamamlandı}
-        \cardThreeD{6.1}{0}{6.1}{1.35}{pCyan}{pCyanDark}{\texttt{01\_hafta\_python\_temelleri.ipynb}}{Sıradaki Adım: Değişkenlerden Sınıflara}
-        \draw[glowarrow=pMint, line width=1.8pt] (5.2,0.68) -- (6.0,0.68);
+    \begin{tikzpicture}[node distance=0.8cm]
+        \node[pcard={fillMint}{accMint}, minimum width=4.6cm] (n0)
+            {\textbf{\footnotesize\color{accMint!85!black}\texttt{00\_kodlamaya\_giris.ipynb}}\\[2pt]{\scriptsize\color{fgMuted}Tamamlandı}};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=5.4cm, right=of n0] (n1)
+            {\textbf{\footnotesize\color{accIndigo}\texttt{01\_hafta\_python\_temelleri.ipynb}}\\[2pt]{\scriptsize\color{fgMuted}Sıradaki Adım: Değişkenlerden Sınıflara}};
+        \draw[parrow] (n0) -- (n1);
     \end{tikzpicture}
     \nbcue{Bölüm 7}
 \end{frame}
