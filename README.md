@@ -20,7 +20,8 @@ MTA_AI_Workshop/
 ├── setup.sh                    # macOS/Linux için otomatik kurulum betiği
 ├── uv.lock                     # Birebir aynı paket sürümlerini kuran kilit dosyası
 ├── notebooks/                  # Ders ve uygulama defterleri (.ipynb)
-│   └── 00_kurulum_testi.ipynb  # Ortam doğrulama defteri
+│   ├── 00_kurulum_testi.ipynb          # Ortam doğrulama defteri
+│   └── 01_hafta_python_temelleri.ipynb # 1. Hafta: Değişkenlerden sınıflara Python temelleri
 ├── src/                        # Ortak Python modülleri ve yardımcı betikler
 └── data/                       # Atölyede kullanılacak örnek veri setleri
 ```
