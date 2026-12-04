@@ -271,29 +271,30 @@
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}{5. Yapay Zeka Kışları (AI Winters) ve Yeniden Doğuş}
+\begin{frame}{5. Yapay Zeka Kışları (AI Winters) ve Kilit İsimler}
     \centering
-    \vspace{0.4em}
-    \begin{tikzpicture}[node distance=0.35cm, scale=0.87, transform shape]
-        \node[pcard={fillRose}{accRose}, minimum width=2.7cm] (w1)
-            {\textbf{\footnotesize\color{accRose}1969--1980}\\[2pt]\scriptsize\textbf{1. AI Kışı}\\[1pt]\color{fgMuted}Minsky \& Papert\\XOR eleştirisi};
-        \node[pcard={fillMint}{accMint}, minimum width=2.7cm, right=of w1] (r1)
-            {\textbf{\footnotesize\color{accMint!85!black}1986}\\[2pt]\scriptsize\textbf{Geri Yayılım}\\[1pt]\color{fgMuted}Backpropagation\\ve MLP'nin yükselişi};
-        \node[pcard={fillAmber}{accAmber}, minimum width=2.7cm, right=of r1] (w2)
-            {\textbf{\footnotesize\color{accAmber}1987--1993}\\[2pt]\scriptsize\textbf{2. AI Kışı}\\[1pt]\color{fgMuted}Uzman sistemler\\ve donanım sınırı};
-        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.0cm, right=of w2] (now)
-            {\textbf{\footnotesize\color{accIndigo}2012--Günümüz}\\[2pt]\scriptsize\textbf{Derin Öğrenme}\\[1pt]\color{fgMuted}GPU + Büyük Veri\\ve Transformer çağı};
+    \vspace{0.3em}
+    \begin{tikzpicture}[node distance=0.35cm, scale=0.86, transform shape]
+        \node[pcard={fillRose}{accRose}, minimum width=2.9cm] (w1)
+            {\textbf{\footnotesize\color{accRose}1969--1980}\\[2pt]\scriptsize\textbf{1. AI Kışı}\\[1pt]\color{fgMuted}Minsky \& Papert (XOR)\\Lighthill Raporu (1973)};
+        \node[pcard={fillMint}{accMint}, minimum width=2.9cm, right=of w1] (r1)
+            {\textbf{\footnotesize\color{accMint!85!black}1982--1986}\\[2pt]\scriptsize\textbf{Yeniden Doğuş}\\[1pt]\color{fgMuted}Hopfield (1982)\\Rumelhart, Hinton, Williams};
+        \node[pcard={fillAmber}{accAmber}, minimum width=2.8cm, right=of r1] (w2)
+            {\textbf{\footnotesize\color{accAmber}1987--1993}\\[2pt]\scriptsize\textbf{2. AI Kışı}\\[1pt]\color{fgMuted}Uzman sistemlerin çöküşü\\ve donanım sınırı};
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.1cm, right=of w2] (now)
+            {\textbf{\footnotesize\color{accIndigo}2012--Günümüz}\\[2pt]\scriptsize\textbf{Derin Öğrenme}\\[1pt]\color{fgMuted}AlexNet (Krizhevsky, Hinton)\\LeCun, Bengio (Turing 2018)};
 
         \draw[parrow] (w1) -- (r1);
         \draw[parrow] (r1) -- (w2);
         \draw[parrow] (w2) -- (now);
     \end{tikzpicture}
 
-    \vspace{1.2em}
+    \vspace{0.9em}
     \begin{itemize}
-        \setlength\itemsep{0.45em}
-        \item \textbf{AI Kışı Nedir?} Aşırı iyimser beklentilerin karşılanamaması sonucu araştırma fonlarının ve ilginin kesildiği durgunluk dönemleridir.
-        \item \textbf{Ders:} Bugünkü yapay zeka başarısı sadece yeni algoritmalardan değil; \textbf{büyük veri}, \textbf{GPU hesaplama gücü} ve \textbf{açık kaynak ekosisteminden} beslenir.
+        \setlength\itemsep{0.4em}
+        \small
+        \item \textbf{AI Kışı Nedir?} Aşırı iyimser vaatlerin karşılanamaması sonucu araştırma fonlarının ve akademik ilginin kesildiği durgunluk dönemleridir.
+        \item \textbf{Kilit Kırılma:} \textbf{Minsky \& Papert}'in eleştirisiyle duraksayan sinir ağları; \textbf{Hinton, LeCun, Bengio} ve \textbf{Hopfield}'ın (2024 Nobel Fizik) katkıları, GPU'lar ve büyük veriyle yeniden zirveye çıktı.
     \end{itemize}
 \end{frame}
 
@@ -344,7 +345,41 @@
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}{7. Modern Yapay Sinir Ağı (ANN) Yaklaşımları}
+\begin{frame}{7. Perseptron Dışı Nöron Paradigmaları (KAN, SNN, RBF, Hopfield)}
+    \centering
+    \vspace{0.15em}
+    \begin{tikzpicture}[scale=0.93, transform shape]
+        % Top comparison: MLP vs KAN
+        \node[pcard={fillSky}{accSky}, minimum width=5.8cm, minimum height=1.55cm] (mlp) at (0, 2.35)
+            {\textbf{\small\color{accSky!85!black}Klasik MLP (Perseptron Tabanlı)}\\[2pt]
+             \scriptsize\color{fgMuted}Öğrenilebilir sabit ağırlık ($w$) \textbf{kenarlarda},\\sabit aktivasyon (\texttt{ReLU}) \textbf{düğümlerde}};
+
+        \node[pcard={fillMint}{accMint}, minimum width=5.8cm, minimum height=1.55cm] (kan) at (6.4, 2.35)
+            {\textbf{\small\color{accMint!85!black}KAN (Kolmogorov--Arnold, 2024)}\\[2pt]
+             \scriptsize\color{fgMuted}Öğrenilebilir eğri/fonksiyon ($\phi$) \textbf{kenarlarda},\\yalnızca toplama ($\sum$) \textbf{düğümlerde}};
+
+        \draw[parrow, <->] (mlp) -- (kan);
+
+        % Bottom 3 alternative paradigms
+        \node[pcard={fillRose}{accRose}, minimum width=3.85cm, minimum height=1.65cm] (snn) at (-1.0, 0.2)
+            {\textbf{\small\color{accRose}SNN (Spiking NN)}\\[2pt]
+             \scriptsize\color{fgMuted}3. nesil ağlar: zaman içinde\\ateşleme dürtüleri (\textit{spike})};
+
+        \node[pcard={fillAmber}{accAmber}, minimum width=3.85cm, minimum height=1.65cm] (rbf) at (3.2, 0.2)
+            {\textbf{\small\color{accAmber}RBF Ağları}\\[2pt]
+             \scriptsize\color{fgMuted}Doğrusal kesit yerine merkeze\\uzaklık (Gauss çan eğrisi)};
+
+        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.85cm, minimum height=1.65cm] (hop) at (7.4, 0.2)
+            {\textbf{\small\color{accIndigo}Hopfield / Enerji Ağları}\\[2pt]
+             \scriptsize\color{fgMuted}Çağrışımsal hafıza ve enerji\\minimizasyonu (2024 Nobel)};
+    \end{tikzpicture}
+
+    \vspace{0.55em}
+    {\footnotesize\color{fgMuted}Yapay nöron tasarımı Perseptron'dan ibaret değildir; farklı matematiksel ve biyolojik yaklaşımlar aktif araştırma alanıdır.}
+\end{frame}
+
+% ----------------------------------------------------------------------
+\begin{frame}{8. Perseptron Tabanlı Modern Derin Öğrenme Mimarileri}
     \centering
     \vspace{0.2em}
     \begin{tikzpicture}[node distance=0.45cm, scale=0.95, transform shape]
@@ -374,7 +409,7 @@
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}{8. Özet ve Atölye Yolculuğumuz}
+\begin{frame}{9. Özet ve Atölye Yolculuğumuz}
     \begin{itemize}
         \setlength\itemsep{0.35em}
         \small
