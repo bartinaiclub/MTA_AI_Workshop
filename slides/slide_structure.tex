@@ -7,18 +7,22 @@
 \setbeamertemplate{itemize items}{\color{neonCyan}$\blacktriangleright$}
 \setbeamertemplate{enumerate items}[circle]
 
-% Midnight + Pastel-Neon Palette (Catppuccin / Modern Tech Aesthetic)
-\definecolor{bgDark}{RGB}{17, 21, 38}       % #111526 Deep velvety indigo
-\definecolor{cardDark}{RGB}{27, 33, 58}     % #1B213A Elevated card
+% Rich Obsidian + Vibrant Pastel-Neon Palette
+\definecolor{bgDark}{RGB}{11, 14, 28}       % #0B0E1C Deep obsidian-indigo
+\definecolor{cardDark}{RGB}{22, 27, 48}     % #161B30 Elevated glass surface
 \definecolor{codeBg}{RGB}{22, 27, 48}       % #161B30 IDE code surface
-\definecolor{fgLight}{RGB}{241, 245, 249}   % #F1F5F9 Crisp off-white
-\definecolor{fgMuted}{RGB}{148, 163, 184}   % #94A3B8 Muted slate
+\definecolor{fgLight}{RGB}{245, 247, 255}   % #F5F7FF Crisp white
+\definecolor{fgMuted}{RGB}{156, 168, 198}   % #9CA8C6 Soft cool gray
 
-\definecolor{neonCyan}{RGB}{103, 232, 249}  % #67E8F9 Pastel neon cyan
-\definecolor{neonViolet}{RGB}{196, 181, 253}% #C4B5FD Pastel neon violet
-\definecolor{neonMint}{RGB}{110, 231, 183}  % #6EE7B7 Pastel neon mint
-\definecolor{neonPink}{RGB}{253, 164, 175}  % #FDA4AF Pastel neon pink
-\definecolor{neonAmber}{RGB}{253, 230, 138} % #FDE68A Pastel neon amber
+\definecolor{neonCyan}{RGB}{56, 232, 255}   % #38E8FF Electric pastel cyan
+\definecolor{neonViolet}{RGB}{179, 136, 255}% #B388FF Electric pastel lavender
+\definecolor{neonMint}{RGB}{66, 245, 179}   % #42F5B3 Electric pastel mint
+\definecolor{neonPink}{RGB}{255, 110, 168}  % #FF6EA8 Electric pastel rose-pink
+\definecolor{neonAmber}{RGB}{255, 206, 92}  % #FFCE5C Electric pastel gold
+\definecolor{pCyanDark}{RGB}{14, 116, 144}
+\definecolor{pVioletDark}{RGB}{91, 53, 173}
+\definecolor{pPinkDark}{RGB}{157, 23, 77}
+\definecolor{bgDeep}{RGB}{7, 9, 19}
 
 % Beamer color assignments
 \setbeamercolor{background canvas}{bg=bgDark}
@@ -36,19 +40,32 @@
 % Packages (XeLaTeX / Tectonic)
 \usepackage{fontspec}
 \usepackage{tikz}
+\usetikzlibrary{calc, shadings}
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{hyperref}
 
+% Ambient aurora background
+\setbeamertemplate{background}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[bgDark] (current page.south west) rectangle (current page.north east);
+        \shade[inner color=neonViolet!18!bgDark, outer color=bgDark]
+            ([xshift=-1.5cm,yshift=-0.5cm]current page.north east) circle (4.5cm);
+        \shade[inner color=neonCyan!14!bgDark, outer color=bgDark]
+            ([xshift=1.2cm,yshift=0.8cm]current page.south west) circle (3.8cm);
+    \end{tikzpicture}
+}
+
 % Custom sleek frametitle with thin neon accent rule
 \setbeamertemplate{frametitle}{
-    \vspace*{0.55em}
-    \insertframetitle
-    \vspace*{0.25em}
+    \vspace*{0.45em}
+    {\Large\bfseries\color{fgLight}\insertframetitle}
+    \vspace*{0.22em}
     \begin{tikzpicture}
-        \shade[left color=neonCyan, right color=neonViolet] (0,0) rectangle (\textwidth, 1.6pt);
+        \shade[left color=neonCyan, middle color=neonViolet, right color=neonPink, rounded corners=1pt]
+            (0,0) rectangle (\textwidth, 2.2pt);
     \end{tikzpicture}
-    \vspace*{0.15em}
+    \vspace*{0.1em}
 }
 
 % Custom minimal footline
@@ -64,24 +81,47 @@
     }
 }
 
-% Custom modern title page
+% Custom 3D-accented modern title page
 \setbeamertemplate{title page}{
     \begin{tikzpicture}[remember picture, overlay]
         \fill[bgDark] (current page.south west) rectangle (current page.north east);
-        \fill[neonViolet, opacity=0.10] ([xshift=-1.2cm,yshift=-0.8cm]current page.north east) circle (4.2cm);
-        \fill[neonCyan, opacity=0.08] ([xshift=1.5cm,yshift=1.2cm]current page.south west) circle (3.5cm);
-        \shade[left color=neonCyan, right color=neonPink]
-            ([xshift=1.2cm,yshift=-0.9cm]current page.north west) rectangle
-            ([xshift=5.2cm,yshift=-0.82cm]current page.north west);
+        \shade[inner color=neonPink!26!bgDark, outer color=bgDark]
+            ([xshift=-2.4cm,yshift=-1.4cm]current page.north east) circle (5.2cm);
+        \shade[inner color=neonCyan!22!bgDark, outer color=bgDark]
+            ([xshift=2.2cm,yshift=1.2cm]current page.south west) circle (4.5cm);
+        \begin{scope}[shift={($(current page.east)+(-3.5cm,-0.2cm)$)}, scale=0.82]
+            \fill[bgDeep, opacity=0.6] (0,-2.3) ellipse (2.1cm and 0.45cm);
+            \path[top color=neonCyan!80!white, bottom color=neonCyan!45!cardDark]
+                (0,-0.4) -- (1.8,-1.2) -- (0,-2.0) -- (-1.8,-1.2) -- cycle;
+            \path[fill=pCyanDark] (-1.8,-1.2) -- (0,-2.0) -- (0,-2.35) -- (-1.8,-1.55) -- cycle;
+            \path[fill=pCyanDark!70!bgDeep] (1.8,-1.2) -- (0,-2.0) -- (0,-2.35) -- (1.8,-1.55) -- cycle;
+            \path[top color=neonViolet!85!white, bottom color=neonViolet!50!cardDark]
+                (0,0.6) -- (1.5,-0.05) -- (0,-0.7) -- (-1.5,-0.05) -- cycle;
+            \path[fill=pVioletDark] (-1.5,-0.05) -- (0,-0.7) -- (0,-1.02) -- (-1.5,-0.37) -- cycle;
+            \path[fill=pVioletDark!70!bgDeep] (1.5,-0.05) -- (0,-0.7) -- (0,-1.02) -- (1.5,-0.37) -- cycle;
+            \path[top color=neonPink!85!white, bottom color=neonPink!55!cardDark]
+                (0,1.65) -- (1.05,1.18) -- (0,0.72) -- (-1.05,1.18) -- cycle;
+            \path[fill=pPinkDark] (-1.05,1.18) -- (0,0.72) -- (0,0.4) -- (-1.05,0.86) -- cycle;
+            \path[fill=pPinkDark!70!bgDeep] (1.05,1.18) -- (0,0.72) -- (0,0.4) -- (1.05,0.86) -- cycle;
+        \end{scope}
+        \node[rectangle, rounded corners=10pt, draw=neonCyan!70, fill=neonCyan!14!bgDark,
+              line width=0.9pt, inner xsep=10pt, inner ysep=4pt, anchor=west]
+            at ([xshift=1.2cm,yshift=-1.4cm]current page.north west)
+            {\scriptsize\bfseries\color{neonCyan}MİLLİ TEKNOLOJİ ATÖLYESİ \;\color{neonPink}$\bullet$\;\color{neonMint} 2026};
     \end{tikzpicture}
-    \vspace*{2.2cm}
-    {\Huge\bfseries\color{fgLight}\inserttitle\par}
-    \vspace*{0.45em}
-    {\large\color{neonCyan}\insertsubtitle\par}
-    \vspace*{1.6cm}
-    {\normalsize\color{neonViolet}\bfseries\insertauthor\par}
-    \vspace*{0.25em}
-    {\small\color{fgMuted}\insertdate\par}
+    \vspace*{2.3cm}
+    \begin{minipage}{0.62\textwidth}
+        {\fontsize{26}{30}\selectfont\bfseries\color{fgLight}\inserttitle\par}
+        \vspace*{0.5em}
+        {\large\color{neonViolet}\insertsubtitle\par}
+        \vspace*{1.3cm}
+        \begin{tikzpicture}
+            \shade[left color=neonCyan, middle color=neonViolet, right color=neonPink, rounded corners=1.5pt]
+                (0,0) rectangle (4.5cm, 3pt);
+        \end{tikzpicture}
+        \vspace*{0.5em}\\
+        {\small\color{fgMuted}\insertauthor\par}
+    \end{minipage}
 }
 
 % Dark pastel-neon syntax highlighting for code
