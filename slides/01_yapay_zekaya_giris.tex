@@ -159,21 +159,23 @@
 % ----------------------------------------------------------------------
 \begin{frame}{2. İlham Kaynağı: Doğal (Biyolojik) Nöron}
     \centering
-    \vspace{0.5em}
-    \begin{tikzpicture}[node distance=0.45cm, scale=0.88, transform shape]
-        \node[pcard={fillSky}{accSky}, minimum width=2.7cm] (d)
-            {\textbf{\small\color{accSky!85!black}Dendritler}\\[2pt]\scriptsize\color{fgMuted}Komşu nöronlardan\\gelen sinyalleri alır};
-        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.1cm, right=of d] (s)
-            {\textbf{\small\color{accIndigo}Hücre Gövdesi (Soma)}\\[2pt]\scriptsize\color{fgMuted}Sinyalleri toplar,\\eşik aşılırsa ateşler};
-        \node[pcard={fillMint}{accMint}, minimum width=2.5cm, right=of s] (a)
-            {\textbf{\small\color{accMint!85!black}Akson}\\[2pt]\scriptsize\color{fgMuted}Elektrik sinyalini\\ileri taşır};
-        \node[pcard={fillAmber}{accAmber}, minimum width=2.7cm, right=of a] (syn)
-            {\textbf{\small\color{accAmber}Sinapslar}\\[2pt]\scriptsize\color{fgMuted}Bağlantı gücü\\(öğrenmenin yeri)};
+    \vspace{0.6em}
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[pcard={fillSky}{accSky}, text width=2.6cm, font=\scriptsize, text=fgMuted] (d)
+            {{\small\bfseries\color{accSky!85!black}Dendritler}\\[3pt]Komşu nöronlardan gelen sinyalleri alır};
+        \node[pcard={fillIndigo}{accIndigo}, text width=2.9cm, font=\scriptsize, text=fgMuted, right=of d] (s)
+            {{\small\bfseries\color{accIndigo}Hücre Gövdesi}\\[3pt]Sinyalleri toplar, eşik aşılırsa ateşler};
+        \node[pcard={fillMint}{accMint}, text width=2.5cm, font=\scriptsize, text=fgMuted, right=of s] (a)
+            {{\small\bfseries\color{accMint!85!black}Akson}\\[3pt]Elektrik sinyalini ileri taşır};
+        \node[pcard={fillAmber}{accAmber}, text width=2.6cm, font=\scriptsize, text=fgMuted, right=of a] (syn)
+            {{\small\bfseries\color{accAmber}Sinapslar}\\[3pt]Bağlantı gücü (öğrenmenin yeri)};
 
         \draw[parrow] (d) -- (s);
         \draw[parrow] (s) -- (a);
         \draw[parrow] (a) -- (syn);
-    \end{tikzpicture}
+    \end{tikzpicture}%
+    }
 
     \vspace{1.2em}
     \begin{block}{Temel Biyolojik Fikir}
@@ -275,15 +277,15 @@
     \centering
     \vspace{0.3em}
     \resizebox{\textwidth}{!}{%
-    \begin{tikzpicture}[node distance=0.35cm]
-        \node[pcard={fillRose}{accRose}, minimum width=2.9cm] (w1)
-            {\textbf{\footnotesize\color{accRose}1969--1980}\\[2pt]\scriptsize\textbf{1. AI Kışı}\\[1pt]\color{fgMuted}Minsky \& Papert (XOR)\\Lighthill Raporu (1973)};
-        \node[pcard={fillMint}{accMint}, minimum width=2.9cm, right=of w1] (r1)
-            {\textbf{\footnotesize\color{accMint!85!black}1982--1986}\\[2pt]\scriptsize\textbf{Yeniden Doğuş}\\[1pt]\color{fgMuted}Hopfield (1982)\\Rumelhart, Hinton, Williams};
-        \node[pcard={fillAmber}{accAmber}, minimum width=2.8cm, right=of r1] (w2)
-            {\textbf{\footnotesize\color{accAmber}1987--1993}\\[2pt]\scriptsize\textbf{2. AI Kışı}\\[1pt]\color{fgMuted}Uzman sistemlerin çöküşü\\ve donanım sınırı};
-        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.1cm, right=of w2] (now)
-            {\textbf{\footnotesize\color{accIndigo}2012--Günümüz}\\[2pt]\scriptsize\textbf{Derin Öğrenme}\\[1pt]\color{fgMuted}AlexNet (Krizhevsky, Hinton)\\LeCun, Bengio (Turing 2018)};
+    \begin{tikzpicture}[node distance=0.4cm]
+        \node[pcard={fillRose}{accRose}, text width=2.8cm, font=\scriptsize, text=fgMuted] (w1)
+            {{\footnotesize\bfseries\color{accRose}1969--1980}\\[2pt]{\color{fgInk}\textbf{1. AI Kışı}}\\[2pt]Minsky \& Papert (XOR), Lighthill Raporu (1973)};
+        \node[pcard={fillMint}{accMint}, text width=2.9cm, font=\scriptsize, text=fgMuted, right=of w1] (r1)
+            {{\footnotesize\bfseries\color{accMint!85!black}1982--1986}\\[2pt]{\color{fgInk}\textbf{Yeniden Doğuş}}\\[2pt]Hopfield (1982), Rumelhart, Hinton, Williams};
+        \node[pcard={fillAmber}{accAmber}, text width=2.7cm, font=\scriptsize, text=fgMuted, right=of r1] (w2)
+            {{\footnotesize\bfseries\color{accAmber}1987--1993}\\[2pt]{\color{fgInk}\textbf{2. AI Kışı}}\\[2pt]Uzman sistemlerin çöküşü ve donanım sınırı};
+        \node[pcard={fillIndigo}{accIndigo}, text width=3.0cm, font=\scriptsize, text=fgMuted, right=of w2] (now)
+            {{\footnotesize\bfseries\color{accIndigo}2012--Günümüz}\\[2pt]{\color{fgInk}\textbf{Derin Öğrenme}}\\[2pt]AlexNet (Krizhevsky, Hinton), LeCun, Bengio};
 
         \draw[parrow] (w1) -- (r1);
         \draw[parrow] (r1) -- (w2);
@@ -347,33 +349,36 @@
 \end{frame}
 
 % ----------------------------------------------------------------------
-\begin{frame}{7. Perseptron Dışı Nöron Paradigmaları (KAN, SNN, RBF, Hopfield)}
+\begin{frame}{7. Perseptron Dışı Nöron Paradigmaları}
     \centering
-    \vspace{0.15em}
-    \begin{tikzpicture}[scale=0.93, transform shape]
-        % Top comparison: MLP vs KAN
-        \node[pcard={fillSky}{accSky}, minimum width=5.8cm, minimum height=1.55cm] (mlp) at (0, 2.35)
-            {\textbf{\small\color{accSky!85!black}Klasik MLP (Perseptron Tabanlı)}\\[2pt]
-             \scriptsize\color{fgMuted}Öğrenilebilir sabit ağırlık ($w$) \textbf{kenarlarda},\\sabit aktivasyon (\texttt{ReLU}) \textbf{düğümlerde}};
+    \vspace{0.2em}
+    % Top row: MLP vs KAN
+    \begin{tikzpicture}[node distance=0.8cm]
+        \node[pcard={fillSky}{accSky}, text width=5.4cm, minimum height=1.55cm, font=\scriptsize, text=fgMuted] (mlp)
+            {{\small\bfseries\color{accSky!85!black}Klasik MLP (Perseptron Tabanlı)}\\[4pt]
+             Öğrenilebilir ağırlıklar ($w$) \textbf{\color{fgInk}kenarlarda}, sabit aktivasyon (\texttt{ReLU}) \textbf{\color{fgInk}düğümlerde}.};
 
-        \node[pcard={fillMint}{accMint}, minimum width=5.8cm, minimum height=1.55cm] (kan) at (6.4, 2.35)
-            {\textbf{\small\color{accMint!85!black}KAN (Kolmogorov--Arnold, 2024)}\\[2pt]
-             \scriptsize\color{fgMuted}Öğrenilebilir eğri/fonksiyon ($\phi$) \textbf{kenarlarda},\\yalnızca toplama ($\sum$) \textbf{düğümlerde}};
+        \node[pcard={fillMint}{accMint}, text width=5.4cm, minimum height=1.55cm, font=\scriptsize, text=fgMuted, right=of mlp] (kan)
+            {{\small\bfseries\color{accMint!85!black}KAN (Kolmogorov--Arnold, 2024)}\\[4pt]
+             Öğrenilebilir eğri/fonksiyon ($\phi$) \textbf{\color{fgInk}kenarlarda}, yalnızca toplama ($\sum$) \textbf{\color{fgInk}düğümlerde}.};
 
         \draw[parrow, <->] (mlp) -- (kan);
+    \end{tikzpicture}
 
-        % Bottom 3 alternative paradigms
-        \node[pcard={fillRose}{accRose}, minimum width=3.85cm, minimum height=1.65cm] (snn) at (-1.0, 0.2)
-            {\textbf{\small\color{accRose}SNN (Spiking NN)}\\[2pt]
-             \scriptsize\color{fgMuted}3. nesil ağlar: zaman içinde\\ateşleme dürtüleri (\textit{spike})};
+    \vspace{0.55em}
+    % Bottom row: SNN, RBF, Hopfield
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[pcard={fillRose}{accRose}, text width=3.65cm, minimum height=1.55cm, font=\scriptsize, text=fgMuted] (snn)
+            {{\small\bfseries\color{accRose}SNN (Spiking NN)}\\[4pt]
+             3. nesil ağlar: zaman içinde ateşleme dürtüleri (\textit{spike}).};
 
-        \node[pcard={fillAmber}{accAmber}, minimum width=3.85cm, minimum height=1.65cm] (rbf) at (3.2, 0.2)
-            {\textbf{\small\color{accAmber}RBF Ağları}\\[2pt]
-             \scriptsize\color{fgMuted}Doğrusal kesit yerine merkeze\\uzaklık (Gauss çan eğrisi)};
+        \node[pcard={fillAmber}{accAmber}, text width=3.65cm, minimum height=1.55cm, font=\scriptsize, text=fgMuted, right=of snn] (rbf)
+            {{\small\bfseries\color{accAmber}RBF Ağları}\\[4pt]
+             Doğrusal kesit yerine merkeze uzaklık (Gauss çan eğrisi).};
 
-        \node[pcard={fillIndigo}{accIndigo}, minimum width=3.85cm, minimum height=1.65cm] (hop) at (7.4, 0.2)
-            {\textbf{\small\color{accIndigo}Hopfield / Enerji Ağları}\\[2pt]
-             \scriptsize\color{fgMuted}Çağrışımsal hafıza ve enerji\\minimizasyonu (2024 Nobel)};
+        \node[pcard={fillIndigo}{accIndigo}, text width=3.65cm, minimum height=1.55cm, font=\scriptsize, text=fgMuted, right=of rbf] (hop)
+            {{\small\bfseries\color{accIndigo}Hopfield Ağları}\\[4pt]
+             Çağrışımsal hafıza ve enerji minimizasyonu (2024 Nobel).};
     \end{tikzpicture}
 
     \vspace{0.55em}
@@ -384,29 +389,34 @@
 \begin{frame}{8. Perseptron Tabanlı Modern Derin Öğrenme Mimarileri}
     \centering
     \vspace{0.2em}
-    \begin{tikzpicture}[node distance=0.45cm, scale=0.95, transform shape]
-        \node[pcard={fillSky}{accSky}, minimum width=4.0cm, minimum height=1.75cm] (cnn) at (0, 2.3)
-            {\textbf{\small\color{accSky!85!black}CNN (Evrişimli Ağlar)}\\[3pt]
-             \scriptsize\color{fgMuted}Görüntü, video ve uzamsal\\örüntü tanıma (ResNet, YOLO)};
+    % Top row: CNN, RNN/LSTM, Transformer
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[pcard={fillSky}{accSky}, text width=3.65cm, minimum height=1.65cm, font=\scriptsize, text=fgMuted] (cnn)
+            {{\small\bfseries\color{accSky!85!black}CNN (Evrişimli Ağlar)}\\[4pt]
+             Görüntü, video ve uzamsal örüntü tanıma (ResNet, YOLO).};
 
-        \node[pcard={fillMint}{accMint}, minimum width=4.0cm, minimum height=1.75cm] (rnn) at (4.45, 2.3)
-            {\textbf{\small\color{accMint!85!black}RNN / LSTM}\\[3pt]
-             \scriptsize\color{fgMuted}Zaman serisi, ses ve sıralı\\verilerde hafıza mekanizması};
+        \node[pcard={fillMint}{accMint}, text width=3.65cm, minimum height=1.65cm, font=\scriptsize, text=fgMuted, right=of cnn] (rnn)
+            {{\small\bfseries\color{accMint!85!black}RNN / LSTM}\\[4pt]
+             Zaman serisi, ses ve sıralı verilerde hafıza mekanizması.};
 
-        \node[pcard={fillIndigo}{accIndigo}, minimum width=4.0cm, minimum height=1.75cm] (tr) at (8.9, 2.3)
-            {\textbf{\small\color{accIndigo}Transformer}\\[3pt]
-             \scriptsize\color{fgMuted}Öz-dikkat (\textit{Self-Attention})\\modern LLM'lerin temeli};
-
-        \node[pcard={fillRose}{accRose}, minimum width=6.15cm, minimum height=1.65cm] (gen) at (2.22, 0.1)
-            {\textbf{\small\color{accRose}Üretken Modeller (Autoencoder, GAN, Diffusion)}\\[3pt]
-             \scriptsize\color{fgMuted}Yeni görüntü, metin ve ses üretimi, temsil öğrenme};
-
-        \node[pcard={fillAmber}{accAmber}, minimum width=6.15cm, minimum height=1.65cm] (gnn) at (6.72, 0.1)
-            {\textbf{\small\color{accAmber}GNN (Graf Sinir Ağları)}\\[3pt]
-             \scriptsize\color{fgMuted}Moleküller, sosyal ağlar ve 3B ağ yapıları üzerinde öğrenme};
+        \node[pcard={fillIndigo}{accIndigo}, text width=3.65cm, minimum height=1.65cm, font=\scriptsize, text=fgMuted, right=of rnn] (tr)
+            {{\small\bfseries\color{accIndigo}Transformer}\\[4pt]
+             Öz-dikkat (\textit{Self-Attention}); modern LLM'lerin temeli.};
     \end{tikzpicture}
 
-    \vspace{0.6em}
+    \vspace{0.55em}
+    % Bottom row: Generative, GNN
+    \begin{tikzpicture}[node distance=0.5cm]
+        \node[pcard={fillRose}{accRose}, text width=5.75cm, minimum height=1.55cm, font=\scriptsize, text=fgMuted] (gen)
+            {{\small\bfseries\color{accRose}Üretken Modeller (Autoencoder, GAN, Diffusion)}\\[4pt]
+             Yeni görüntü, metin ve ses üretimi; sıkıştırılmış temsil öğrenme.};
+
+        \node[pcard={fillAmber}{accAmber}, text width=5.75cm, minimum height=1.55cm, font=\scriptsize, text=fgMuted, right=of gen] (gnn)
+            {{\small\bfseries\color{accAmber}GNN (Graf Sinir Ağları)}\\[4pt]
+             Moleküller, sosyal ağlar ve 3B ağ yapıları üzerinde öğrenme.};
+    \end{tikzpicture}
+
+    \vspace{0.55em}
     {\footnotesize\color{fgMuted}Her mimari, verinin doğasına (\textit{inductive bias}: ızgara, sıra, graf, dikkat) uygun olarak tasarlanır.}
 \end{frame}
 
