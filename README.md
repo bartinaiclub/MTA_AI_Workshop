@@ -16,6 +16,8 @@ MTA_AI_Workshop/
 ├── LICENSE                     # MIT Lisansı
 ├── README.md                   # Atölye rehberi ve kurulum talimatları
 ├── pyproject.toml              # Proje yapılandırması ve kütüphane bağımlılıkları
+├── setup.cmd                   # Windows için tek tık otomatik kurulum betiği
+├── setup.sh                    # macOS/Linux için otomatik kurulum betiği
 ├── uv.lock                     # Birebir aynı paket sürümlerini kuran kilit dosyası
 ├── notebooks/                  # Ders ve uygulama defterleri (.ipynb)
 │   └── 00_kurulum_testi.ipynb  # Ortam doğrulama defteri
@@ -36,22 +38,33 @@ git clone https://github.com/<kullanici-adi>/MTA_AI_Workshop.git
 cd MTA_AI_Workshop
 ```
 
-### 2. `uv` Kurulumu (Sadece İlk Sefer)
+### 2. Tek Adımda Otomatik Kurulum (Önerilen)
 
-**Windows (PowerShell):**
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
+* **Windows:** Proje klasöründeki `setup.cmd` dosyasına çift tıklayın (veya terminalde `.\setup.cmd` çalıştırın).
+* **macOS / Linux:** Terminalde aşağıdaki komutu çalıştırın:
+  ```bash
+  chmod +x setup.sh && ./setup.sh
+  ```
 
-**macOS / Linux:**
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
+Bu betikler `uv` kurulu değilse otomatik olarak kurar ve ardından `uv sync` ile Python `3.12` ortamını ve tüm kütüphaneleri hazırlar.
+
+### 3. Manuel Kurulum (Alternatif)
+
+Betik kullanmak istemiyorsanız aynı adımları doğrudan terminalden de yapabilirsiniz:
+
+**`uv` Kurulumu (Sadece İlk Sefer):**
+* **Windows (PowerShell):**
+  ```powershell
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  ```
+* **macOS / Linux:**
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
 
 > Kurulumdan sonra terminal penceresini kapatıp yeniden açmanız gerekebilir.
 
-### 3. Ortamı ve Kütüphaneleri Kurun
-
+**Ortamı ve Kütüphaneleri Kurun:**
 ```bash
 uv sync
 ```
