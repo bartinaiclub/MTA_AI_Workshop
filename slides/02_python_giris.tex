@@ -1,0 +1,415 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Ultra-minimalist frameless Beamer base
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}{\color{accIndigo}$\bullet$}
+\setbeamertemplate{enumerate items}[circle]
+
+% Clean Light Minimalist + Soft Pastel Palette (high projector readability)
+\definecolor{bgPage}{RGB}{250, 251, 254}    % #FAFBFE Crisp soft off-white
+\definecolor{fgInk}{RGB}{15, 23, 42}        % #0F172A Deep slate ink
+\definecolor{fgMuted}{RGB}{100, 116, 139}   % #64748B Muted slate
+\definecolor{lineSoft}{RGB}{226, 232, 240}  % #E2E8F0 Subtle divider
+\definecolor{codeBg}{RGB}{244, 246, 251}    % #F4F6FB Clean light code box
+
+% Soft pastel fills + crisp modern accents
+\definecolor{accIndigo}{RGB}{99, 102, 241}  % #6366F1 Indigo
+\definecolor{fillIndigo}{RGB}{238, 242, 255}% #EEF2FF Soft indigo
+\definecolor{accMint}{RGB}{16, 185, 129}    % #10B981 Mint/emerald
+\definecolor{fillMint}{RGB}{236, 253, 245}  % #ECFDF5 Soft mint
+\definecolor{accSky}{RGB}{14, 165, 233}     % #0EA5E9 Sky cyan
+\definecolor{fillSky}{RGB}{240, 249, 255}   % #F0F9FF Soft sky
+\definecolor{accRose}{RGB}{244, 63, 94}     % #F43F5E Coral rose
+\definecolor{fillRose}{RGB}{255, 241, 242}  % #FFF1F2 Soft rose
+\definecolor{accAmber}{RGB}{217, 119, 6}    % #D97706 Warm amber
+\definecolor{fillAmber}{RGB}{255, 251, 235} % #FFFBEB Soft amber
+
+% Beamer colors
+\setbeamercolor{background canvas}{bg=bgPage}
+\setbeamercolor{normal text}{fg=fgInk,bg=bgPage}
+\setbeamercolor{structure}{fg=accIndigo}
+\setbeamercolor{frametitle}{fg=fgInk,bg=bgPage}
+\setbeamercolor{block title}{bg=fillIndigo,fg=accIndigo}
+\setbeamercolor{block body}{bg=fillIndigo,fg=fgInk}
+\setbeamercolor{item projected}{bg=accIndigo,fg=white}
+
+% Packages (XeLaTeX / Tectonic)
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shadows}
+\usepackage{booktabs}
+\usepackage{listings}
+
+% Clean minimalist frametitle
+\setbeamertemplate{frametitle}{
+    \vspace*{0.6em}
+    {\Large\bfseries\color{fgInk}\insertframetitle}
+    \vspace*{0.25em}
+    \begin{tikzpicture}
+        \fill[lineSoft] (0,0) rectangle (\textwidth, 0.8pt);
+        \fill[accIndigo] (0,0) rectangle (2.2cm, 1.8pt);
+    \end{tikzpicture}
+    \vspace*{0.2em}
+}
+
+% Minimal footline
+\setbeamertemplate{footline}{
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
+            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{lineSoft}|\;\color{fgMuted} Python'a Giriş
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
+            \hfill\scriptsize\color{fgMuted}\insertframenumber\,/\,\inserttotalframenumber
+        \end{beamercolorbox}%
+    }
+}
+
+% Clean minimalist Title Page
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[bgPage] (current page.south west) rectangle (current page.north east);
+        \fill[fillIndigo] ([xshift=-1.6cm,yshift=-1.2cm]current page.north east) circle (3.6cm);
+        \fill[fillMint] ([xshift=-4.2cm,yshift=1.0cm]current page.south east) circle (2.0cm);
+        \fill[fillSky] ([xshift=-0.8cm,yshift=2.2cm]current page.south east) circle (1.4cm);
+    \end{tikzpicture}
+
+    \vspace*{2.1cm}
+    \begin{minipage}{0.74\textwidth}
+        {\scriptsize\bfseries\color{accIndigo}MİLLİ TEKNOLOJİ ATÖLYESİ \;\textbullet\; 2026\par}
+        \vspace*{0.7em}
+        {\fontsize{28}{34}\selectfont\bfseries\color{fgInk}\inserttitle\par}
+        \vspace*{0.5em}
+        {\large\color{fgMuted}\insertsubtitle\par}
+        \vspace*{1.4cm}
+        \begin{tikzpicture}
+            \fill[accIndigo] (0,0) rectangle (1.6cm, 2.5pt);
+            \fill[accMint] (1.7cm,0) rectangle (2.5cm, 2.5pt);
+            \fill[accSky] (2.6cm,0) rectangle (3.1cm, 2.5pt);
+        \end{tikzpicture}
+        \vspace*{0.5em}\\
+        {\small\color{fgMuted}\insertauthor\par}
+    \end{minipage}
+}
+
+% Auto-sizing minimalist TikZ cards
+\tikzset{
+    pcard/.style 2 args={
+        rectangle, rounded corners=7pt,
+        fill=#1, draw=#2!55, line width=0.9pt,
+        inner xsep=10pt, inner ysep=7pt,
+        align=center, text=fgInk,
+        drop shadow={shadow xshift=0pt, shadow yshift=-2pt, opacity=0.07, fill=fgInk}
+    },
+    parrow/.style={
+        -{Stealth[length=6pt,width=4.5pt]}, line width=1.1pt, color=fgMuted
+    }
+}
+
+% Clean light syntax highlighting
+\lstdefinestyle{pycode}{
+    language=Python,
+    backgroundcolor=\color{codeBg},
+    basicstyle=\ttfamily\footnotesize\color{fgInk},
+    keywordstyle=\color{accIndigo}\bfseries,
+    stringstyle=\color{accMint!80!black},
+    commentstyle=\color{fgMuted}\itshape,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{lineSoft},
+    breaklines=true,
+    tabsize=4,
+    xleftmargin=0.4em,
+    xrightmargin=0.4em,
+    framesep=6pt,
+    literate=
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+        {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
+        {ı}{{\i}}1    {İ}{{\.{I}}}1
+        {ö}{{\"o}}1   {Ö}{{\"O}}1
+        {ş}{{\c{s}}}1 {Ş}{{\c{S}}}1
+        {ü}{{\"u}}1   {Ü}{{\"U}}1
+}
+\lstset{style=pycode}
+
+\newcommand{\nbcue}[1]{%
+    \vfill
+    \hfill{\scriptsize\color{fgMuted}\texttt{notebooks/02\_python\_giris.ipynb} $\rightarrow$ \color{accIndigo}\textbf{#1}}
+}
+
+% Metadata
+\title{Python'a Giriş}
+\subtitle{Makine Öğrenmesi ve Veri Bilimi İçin Temel Python}
+\author{Python ve Yapay Zeka Atölyesi}
+\date{2026}
+
+\begin{document}
+
+% ======================================================================
+% SLAYT 1 — KAPAK
+% ======================================================================
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% ======================================================================
+% SLAYT 2 — KONU 1
+% ======================================================================
+\begin{frame}[fragile]{Konu 1: Değişkenler, Veri Tipleri ve \texttt{f-string}}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.55em}
+                \item Python'da değişken tanımlarken tip yazmak zorunlu değildir (\textbf{dinamik tip}).
+                \item 4 temel tip: \texttt{int} (tam sayı), \texttt{float} (ondalıklı), \texttt{str} (metin), \texttt{bool} (\texttt{True}/\texttt{False}).
+                \item Değişkenin tipini görmek için \texttt{type(x)} kullanılır.
+                \item Metin içine değişken yerleştirmek için \textbf{\texttt{f"..."}} en temiz yoldur.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+\begin{lstlisting}
+ad = "Deniz"          # str
+yas = 20              # int
+ortalama = 3.65       # float
+mezun_mu = False      # bool
+
+# Tip donusumu ve f-string
+metin_yas = str(yas)
+print(f"{ad}, {yas} yasinda")
+print(f"Ortalama: {ortalama:.1f}")
+print(type(ortalama)) # <class 'float'>
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 2 — Konu 1}
+\end{frame}
+
+% ======================================================================
+% SLAYT 3 — KONU 2
+% ======================================================================
+\begin{frame}[fragile]{Konu 2: Operatörler ve Koşullu İfadeler (\texttt{if / elif / else})}
+    \begin{columns}[T]
+        \begin{column}{0.44\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.5em}
+                \item \textbf{Aritmetik:} \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{//} (tam bölme), \texttt{\%} (kalan), \texttt{**} (üs).
+                \item \textbf{Karşılaştırma:} \texttt{==}, \texttt{!=}, \texttt{<}, \texttt{<=}, \texttt{>}, \texttt{>=}.
+                \item \textbf{Mantıksal:} \texttt{and}, \texttt{or}, \texttt{not}.
+                \item Python'da süslü parantez yoktur; bloklar \textbf{4 boşluk girinti} ile belirlenir.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+puan = 82
+devam_orani = 0.90
+
+if puan >= 85 and devam_orani >= 0.80:
+    sonuc = "Pekiyi"
+elif puan >= 70:
+    sonuc = "Iyi"
+elif puan >= 50:
+    sonuc = "Gecti"
+else:
+    sonuc = "Kaldi"
+
+print(f"Puan: {puan} -> {sonuc}")
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 3 — Konu 2}
+\end{frame}
+
+% ======================================================================
+% SLAYT 4 — KONU 3
+% ======================================================================
+\begin{frame}[fragile]{Konu 3: Listeler (\texttt{list}) ve Dilimleme (\textit{Slicing})}
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.5em}
+                \item \texttt{list}: Birden fazla veriyi sıralı biçimde tutan değiştirilebilir yapı.
+                \item İndeksleme \textbf{\texttt{0}}'dan başlar; \texttt{-1} son elemanı verir.
+                \item Dilimleme: \texttt{liste[baslangic:bitis]} (\texttt{bitis} dahil değildir).
+                \item Veri biliminde satırları veya özellikleri kesip almak için çok sık kullanılır.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.53\textwidth}
+\begin{lstlisting}
+notlar = [65, 80, 92, 74, 88]
+
+print(notlar[0])     # 65 (ilk eleman)
+print(notlar[-1])    # 88 (son eleman)
+print(notlar[1:4])   # [80, 92, 74]
+
+notlar.append(95)    # Sona ekle
+print(len(notlar))   # 6
+print(sum(notlar) / len(notlar))
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 4 — Konu 3}
+\end{frame}
+
+% ======================================================================
+% SLAYT 5 — KONU 4
+% ======================================================================
+\begin{frame}[fragile]{Konu 4: Sözlükler (\texttt{dict}) ve Demetler (\texttt{tuple})}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.5em}
+                \item \textbf{\texttt{dict}}: \texttt{anahtar: değer} çiftleri tutar.
+                \item Hızlı erişim sağlar; eksik anahtarlarda hata almamak için \texttt{.get()} kullanılır.
+                \item \textbf{\texttt{tuple}}: Değiştirilemeyen (\textit{immutable}) sıralı yapıdır — ör. \texttt{(satir, sutun)} boyutu.
+                \item ML'de model parametreleri ve sonuç raporları sıkça \texttt{dict} ile tutulur.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+\begin{lstlisting}
+ogrenci = {
+    "ad": "Elif",
+    "bolum": "Bilgisayar",
+    "not": 91
+}
+print(ogrenci["ad"])
+print(ogrenci.get("eposta", "Yok"))
+
+# Tuple ve unpacking (paket acma)
+boyut = (150, 4)
+satir, sutun = boyut
+print(f"{satir} satir, {sutun} sutun")
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 5 — Konu 4}
+\end{frame}
+
+% ======================================================================
+% SLAYT 6 — KONU 5
+% ======================================================================
+\begin{frame}[fragile]{Konu 5: Döngüler (\texttt{for}) ve List Comprehension}
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.5em}
+                \item \texttt{for} döngüsü bir koleksiyonun tüm elemanlarını sırayla gezer.
+                \item \texttt{range(n)} \texttt{0}'dan \texttt{n-1}'e sayı üretir; \texttt{enumerate()} hem sıra numarası hem eleman verir.
+                \item \textbf{List Comprehension}: Döngü + filtrelemeyi tek okunabilir satırda yazma yöntemi.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.53\textwidth}
+\begin{lstlisting}
+modeller = ["Linear", "KNN", "Tree"]
+
+for i, ad in enumerate(modeller, start=1):
+    print(f"{i}. {ad}")
+
+# Klasik dongu yerine tek satir:
+puanlar = [45, 72, 88, 39, 95]
+gecenler = [p for p in puanlar if p >= 50]
+kareler  = [x ** 2 for x in range(1, 6)]
+print(gecenler, kareler)
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 6 — Konu 5}
+\end{frame}
+
+% ======================================================================
+% SLAYT 7 — KONU 6
+% ======================================================================
+\begin{frame}[fragile]{Konu 6: Fonksiyon Tanımlama (\texttt{def}) ve \texttt{return}}
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.45em}
+                \item Aynı işlemi tekrar tekrar yazmamak için kodu \textbf{\texttt{def}} ile fonksiyon hâline getiririz.
+                \item Yapı: \texttt{def ad(parametreler):} + girintili gövde + \texttt{return}.
+                \item Varsayılan parametre (\texttt{esik=50}) çağrıyı esnekleştirir.
+                \item \texttt{print()} sadece ekrana yazar; \texttt{return} sonucu başka hesaplarda kullanmamızı sağlar.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.53\textwidth}
+\begin{lstlisting}
+def ortalama_hesapla(sayilar):
+    return sum(sayilar) / len(sayilar)
+
+def gecti_mi(puan, esik=50):
+    return puan >= esik
+
+ort = ortalama_hesapla([70, 85, 90])
+print(f"Ortalama: {ort:.2f}")
+print("Gecti mi?", gecti_mi(ort))
+print("Onur listesi?", gecti_mi(ort, 85))
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 7 — Konu 6}
+\end{frame}
+
+% ======================================================================
+% SLAYT 8 — KONU 7
+% ======================================================================
+\begin{frame}[fragile]{Konu 7: Kütüphaneler (\texttt{import}) ve Nesne Mantığı}
+    \centering
+    \resizebox{0.96\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.55cm]
+        \node[pcard={fillSky}{accSky}, text width=3.2cm, font=\scriptsize, text=fgMuted] (imp)
+            {{\footnotesize\bfseries\color{accSky!85!black}1. İçe Aktar}\\[2pt]\texttt{from sklearn... import ...}};
+        \node[pcard={fillIndigo}{accIndigo}, text width=3.4cm, font=\scriptsize, text=fgMuted, right=of imp] (obj)
+            {{\footnotesize\bfseries\color{accIndigo}2. Nesne Oluştur}\\[2pt]\texttt{model = LinearRegression()}};
+        \node[pcard={fillMint}{accMint}, text width=3.4cm, font=\scriptsize, text=fgMuted, right=of obj] (met)
+            {{\footnotesize\bfseries\color{accMint!85!black}3. Metot Çağır}\\[2pt]\texttt{model.fit(X, y)}\\ \texttt{model.predict(X\_yeni)}};
+
+        \draw[parrow] (imp) -- (obj);
+        \draw[parrow] (obj) -- (met);
+    \end{tikzpicture}%
+    }
+    \vspace{0.6em}
+\begin{lstlisting}
+import numpy as np  # Kisa takma ad (alias) ile kutuphane yukleme
+
+veriler = np.array([10, 20, 30, 40])   # Bir NumPy nesnesi (array)
+print("Ortalama:", veriler.mean())     # Nesnenin kendi metodu (.mean)
+print("Standart sapma:", veriler.std())
+\end{lstlisting}
+    \nbcue{Slayt 8 — Konu 7}
+\end{frame}
+
+% ======================================================================
+% SLAYT 9 — KONU 8 (MİNİ UYGULAMA & ÖZET)
+% ======================================================================
+\begin{frame}{Konu 8: Özet ve Mini Uygulama}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Bugün Öğrendiklerimiz}
+                \begin{itemize}
+                    \setlength\itemsep{0.35em}
+                    \item Değişkenler, veri tipleri, \texttt{f-string}
+                    \item \texttt{if / elif / else} karar yapısı
+                    \item \texttt{list}, \texttt{dict}, \texttt{tuple}
+                    \item \texttt{for} döngüsü ve list comprehension
+                    \item \texttt{def} fonksiyonları ve \texttt{import}
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Mini Uygulama (Defterde)}
+                Sınıf puan listesini alıp:
+                \begin{enumerate}
+                    \item Ortalama, en yüksek ve en düşük puanı bulan,
+                    \item Geçen öğrencileri (\texttt{>= 60}) filtreleyen,
+                    \item Sonucu bir \texttt{dict} olarak döndüren \texttt{sinif\_ozeti()} fonksiyonunu yazalım.
+                \end{enumerate}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.8em}
+    \centering
+    {\normalsize\bfseries\color{accIndigo}Artık \texttt{scikit-learn} ile Makine Öğrenmesine Geçmeye Hazırız!}
+    \nbcue{Slayt 9 — Konu 8}
+\end{frame}
+
+\end{document}

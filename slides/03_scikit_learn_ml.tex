@@ -1,0 +1,626 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Ultra-minimalist frameless Beamer base
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}{\color{accIndigo}$\bullet$}
+\setbeamertemplate{enumerate items}[circle]
+
+% Clean Light Minimalist + Soft Pastel Palette (high projector readability)
+\definecolor{bgPage}{RGB}{250, 251, 254}    % #FAFBFE Crisp soft off-white
+\definecolor{fgInk}{RGB}{15, 23, 42}        % #0F172A Deep slate ink
+\definecolor{fgMuted}{RGB}{100, 116, 139}   % #64748B Muted slate
+\definecolor{lineSoft}{RGB}{226, 232, 240}  % #E2E8F0 Subtle divider
+\definecolor{codeBg}{RGB}{244, 246, 251}    % #F4F6FB Clean light code box
+
+% Soft pastel fills + crisp modern accents
+\definecolor{accIndigo}{RGB}{99, 102, 241}  % #6366F1 Indigo
+\definecolor{fillIndigo}{RGB}{238, 242, 255}% #EEF2FF Soft indigo
+\definecolor{accMint}{RGB}{16, 185, 129}    % #10B981 Mint/emerald
+\definecolor{fillMint}{RGB}{236, 253, 245}  % #ECFDF5 Soft mint
+\definecolor{accSky}{RGB}{14, 165, 233}     % #0EA5E9 Sky cyan
+\definecolor{fillSky}{RGB}{240, 249, 255}   % #F0F9FF Soft sky
+\definecolor{accRose}{RGB}{244, 63, 94}     % #F43F5E Coral rose
+\definecolor{fillRose}{RGB}{255, 241, 242}  % #FFF1F2 Soft rose
+\definecolor{accAmber}{RGB}{217, 119, 6}    % #D97706 Warm amber
+\definecolor{fillAmber}{RGB}{255, 251, 235} % #FFFBEB Soft amber
+
+% Beamer colors
+\setbeamercolor{background canvas}{bg=bgPage}
+\setbeamercolor{normal text}{fg=fgInk,bg=bgPage}
+\setbeamercolor{structure}{fg=accIndigo}
+\setbeamercolor{frametitle}{fg=fgInk,bg=bgPage}
+\setbeamercolor{block title}{bg=fillIndigo,fg=accIndigo}
+\setbeamercolor{block body}{bg=fillIndigo,fg=fgInk}
+\setbeamercolor{item projected}{bg=accIndigo,fg=white}
+
+% Packages (XeLaTeX / Tectonic)
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shadows, shapes.geometric}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{listings}
+
+% Clean minimalist frametitle
+\setbeamertemplate{frametitle}{
+    \vspace*{0.6em}
+    {\Large\bfseries\color{fgInk}\insertframetitle}
+    \vspace*{0.25em}
+    \begin{tikzpicture}
+        \fill[lineSoft] (0,0) rectangle (\textwidth, 0.8pt);
+        \fill[accIndigo] (0,0) rectangle (2.2cm, 1.8pt);
+    \end{tikzpicture}
+    \vspace*{0.2em}
+}
+
+% Minimal footline
+\setbeamertemplate{footline}{
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
+            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{lineSoft}|\;\color{fgMuted} Scikit-Learn ile Makine Öğrenmesi
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
+            \hfill\scriptsize\color{fgMuted}\insertframenumber\,/\,\inserttotalframenumber
+        \end{beamercolorbox}%
+    }
+}
+
+% Clean minimalist Title Page
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[bgPage] (current page.south west) rectangle (current page.north east);
+        \fill[fillIndigo] ([xshift=-1.6cm,yshift=-1.2cm]current page.north east) circle (3.6cm);
+        \fill[fillMint] ([xshift=-4.2cm,yshift=1.0cm]current page.south east) circle (2.0cm);
+        \fill[fillRose] ([xshift=-0.8cm,yshift=2.2cm]current page.south east) circle (1.4cm);
+    \end{tikzpicture}
+
+    \vspace*{2.1cm}
+    \begin{minipage}{0.76\textwidth}
+        {\scriptsize\bfseries\color{accIndigo}MİLLİ TEKNOLOJİ ATÖLYESİ \;\textbullet\; 2026\par}
+        \vspace*{0.7em}
+        {\fontsize{26}{32}\selectfont\bfseries\color{fgInk}\inserttitle\par}
+        \vspace*{0.5em}
+        {\large\color{fgMuted}\insertsubtitle\par}
+        \vspace*{1.4cm}
+        \begin{tikzpicture}
+            \fill[accIndigo] (0,0) rectangle (1.6cm, 2.5pt);
+            \fill[accMint] (1.7cm,0) rectangle (2.5cm, 2.5pt);
+            \fill[accRose] (2.6cm,0) rectangle (3.1cm, 2.5pt);
+        \end{tikzpicture}
+        \vspace*{0.5em}\\
+        {\small\color{fgMuted}\insertauthor\par}
+    \end{minipage}
+}
+
+% Auto-sizing minimalist TikZ cards
+\tikzset{
+    pcard/.style 2 args={
+        rectangle, rounded corners=7pt,
+        fill=#1, draw=#2!55, line width=0.9pt,
+        inner xsep=9pt, inner ysep=6pt,
+        align=center, text=fgInk,
+        drop shadow={shadow xshift=0pt, shadow yshift=-2pt, opacity=0.07, fill=fgInk}
+    },
+    pnode/.style 2 args={
+        circle, fill=#1, draw=#2!75, line width=1pt,
+        minimum size=0.85cm, align=center, font=\footnotesize\bfseries, text=fgInk
+    },
+    parrow/.style={
+        -{Stealth[length=6pt,width=4.5pt]}, line width=1.1pt, color=fgMuted
+    }
+}
+
+% Clean light syntax highlighting
+\lstdefinestyle{pycode}{
+    language=Python,
+    backgroundcolor=\color{codeBg},
+    basicstyle=\ttfamily\footnotesize\color{fgInk},
+    keywordstyle=\color{accIndigo}\bfseries,
+    stringstyle=\color{accMint!80!black},
+    commentstyle=\color{fgMuted}\itshape,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{lineSoft},
+    breaklines=true,
+    tabsize=4,
+    xleftmargin=0.4em,
+    xrightmargin=0.4em,
+    framesep=5pt,
+    literate=
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+        {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
+        {ı}{{\i}}1    {İ}{{\.{I}}}1
+        {ö}{{\"o}}1   {Ö}{{\"O}}1
+        {ş}{{\c{s}}}1 {Ş}{{\c{S}}}1
+        {ü}{{\"u}}1   {Ü}{{\"U}}1
+}
+\lstset{style=pycode}
+
+\newcommand{\nbcue}[1]{%
+    \vfill
+    \hfill{\scriptsize\color{fgMuted}\texttt{notebooks/03\_scikit\_learn\_ml.ipynb} $\rightarrow$ \color{accIndigo}\textbf{#1}}
+}
+
+% Metadata
+\title{Scikit-Learn ile Makine Öğrenmesi}
+\subtitle{Veri Bölme ve Metriklerden Temel Gözetimli Algoritmalara}
+\author{Python ve Yapay Zeka Atölyesi}
+\date{2026}
+
+\begin{document}
+
+% ======================================================================
+% SLAYT 1 — KAPAK
+% ======================================================================
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% ======================================================================
+% SLAYT 2 — KONU 1: ML TÜRLERİ VE SCIKIT-LEARN AKIŞI
+% ======================================================================
+\begin{frame}{Konu 1: Makine Öğrenmesi Türleri ve Scikit-Learn Akışı}
+    \centering
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[pcard={fillSky}{accSky}, text width=2.4cm, font=\scriptsize, text=fgMuted] (d)
+            {{\footnotesize\bfseries\color{accSky!85!black}1. Veri ($X, y$)}\\[2pt]Özellikler ve hedef};
+        \node[pcard={fillAmber}{accAmber}, text width=2.5cm, font=\scriptsize, text=fgMuted, right=of d] (sp)
+            {{\footnotesize\bfseries\color{accAmber}2. Bölme}\\[2pt]64 / 16 / 20 ayrımı};
+        \node[pcard={fillIndigo}{accIndigo}, text width=2.5cm, font=\scriptsize, text=fgMuted, right=of sp] (fit)
+            {{\footnotesize\bfseries\color{accIndigo}3. Eğitim}\\[2pt]\texttt{model.fit(X, y)}};
+        \node[pcard={fillMint}{accMint}, text width=2.5cm, font=\scriptsize, text=fgMuted, right=of fit] (pred)
+            {{\footnotesize\bfseries\color{accMint!85!black}4. Tahmin}\\[2pt]\texttt{model.predict()}};
+        \node[pcard={fillRose}{accRose}, text width=2.4cm, font=\scriptsize, text=fgMuted, right=of pred] (ev)
+            {{\footnotesize\bfseries\color{accRose}5. Ölçüm}\\[2pt]MAE, RMSE, $R^2$, F1};
+
+        \draw[parrow] (d) -- (sp);
+        \draw[parrow] (sp) -- (fit);
+        \draw[parrow] (fit) -- (pred);
+        \draw[parrow] (pred) -- (ev);
+    \end{tikzpicture}%
+    }
+    \vspace{0.45em}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Gözetimli Öğrenme (\textit{Supervised})}
+                Etiketli veri ($X \rightarrow y$) ile öğrenir:
+                \begin{itemize}
+                    \item \textbf{Regresyon:} Sürekli sayı tahmini (fiyat, puan)
+                    \item \textbf{Sınıflandırma:} Kategori tahmini (hasta/sağlıklı)
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Gözetimsiz Öğrenme (\textit{Unsupervised})}
+                Etiket ($y$) yoktur; verideki gizli yapıyı keşfeder:
+                \begin{itemize}
+                    \item \textbf{Kümeleme:} Benzer örnekleri gruplama
+                    \item \textbf{Scikit-Learn Avantajı:} Tüm modeller aynı \texttt{fit / predict} arayüzünü kullanır!
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 2 — Konu 1}
+\end{frame}
+
+% ======================================================================
+% SLAYT 3 — KONU 2: VERİ BÖLME (64 / 16 / 20) VE ÖLÇEKLENDİRME
+% ======================================================================
+\begin{frame}[fragile]{Konu 2: Veri Bölme (\%64 / \%16 / \%20) ve Ölçeklendirme}
+    \centering
+    \resizebox{0.94\textwidth}{!}{%
+    \begin{tikzpicture}
+        \node[rectangle, rounded corners=4pt, fill=fillIndigo, draw=accIndigo!65, minimum width=7.68cm, minimum height=0.68cm, font=\footnotesize\bfseries, text=accIndigo] (tr) at (3.84, 0) {Eğitim (Train) — \%64};
+        \node[rectangle, rounded corners=4pt, fill=fillAmber, draw=accAmber!65, minimum width=1.92cm, minimum height=0.68cm, font=\scriptsize\bfseries, text=accAmber] (val) at (8.64, 0) {Val — \%16};
+        \node[rectangle, rounded corners=4pt, fill=fillMint, draw=accMint!65, minimum width=2.40cm, minimum height=0.68cm, font=\footnotesize\bfseries, text=accMint!85!black] (te) at (10.80, 0) {Test — \%20};
+    \end{tikzpicture}%
+    }
+    \vspace{0.2em}
+    \begin{columns}[T]
+        \begin{column}{0.44\textwidth}
+            \footnotesize
+            \begin{itemize}
+                \setlength\itemsep{0.25em}
+                \item \textbf{Eğitim (\%64):} Model ağırlıkları burada öğrenilir.
+                \item \textbf{Doğrulama (\%16):} Model ve hiperparametre ($K$, \texttt{max\_depth}) seçimi için kullanılır.
+                \item \textbf{Test (\%20):} En sona saklanır; nihai tarafsız sınav!
+                \item \textbf{Ölçeklendirme:} \texttt{fit\_transform} sadece eğitimde, \texttt{transform} doğrulama ve testte!
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.54\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize\color{fgInk}, framesep=3pt]
+# 1) %80 (Train+Val) / %20 (Test)
+X_tv, X_test, y_tv, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42)
+# 2) %80'in %20'si -> %64 Train / %16 Val
+X_train, X_val, y_train, y_val = train_test_split(
+    X_tv, y_tv, test_size=0.20, random_state=42)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_val_s   = scaler.transform(X_val)
+X_test_s  = scaler.transform(X_test)
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 3 — Konu 2}
+\end{frame}
+
+% ======================================================================
+% SLAYT 4 — KONU 3: METRİKLER VE HESAPLAMA SÜRECİ (REGRESYON)
+% ======================================================================
+\begin{frame}{Konu 3: Regresyon Metrikleri ve Hesaplama Süreci}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \centering
+            {\footnotesize\bfseries\color{accIndigo}Örnek 3 Tahmin Üzerinden Hesaplama}\\[0.35em]
+            \scriptsize
+            \begin{tabular}{cccc}
+                \toprule
+                \textbf{Gerçek ($y$)} & \textbf{Tahmin ($\hat{y}$)} & \textbf{$|e_i|$} & \textbf{$e_i^2$} \\
+                \midrule
+                50 & 54 & 4 & 16 \\
+                70 & 65 & 5 & 25 \\
+                90 & 93 & 3 & 9 \\
+                \midrule
+                \multicolumn{2}{r}{\textbf{Ortalama:}} & \textbf{4.0} & \textbf{16.67} \\
+                \bottomrule
+            \end{tabular}
+            \vspace{0.55em}
+            \begin{block}{Sonuçların Yorumu}
+                \scriptsize
+                \textbf{MAE = 4.0:} Ortalama 4 puan sapma.\\
+                \textbf{MSE = 16.67} $\rightarrow$ \textbf{RMSE = $\sqrt{16.67} \approx 4.08$}.\\
+                Büyük hatalar karesi alındığı için RMSE'yi daha çok büyütür.
+            \end{block}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \small
+            \begin{itemize}
+                \setlength\itemsep{0.35em}
+                \item \textbf{Hata (Artık):} $e_i = y_i - \hat{y}_i$
+                \item \textbf{MAE (Ort. Mutlak Hata):}
+                      $\dfrac{1}{n}\sum |y_i - \hat{y}_i|$
+                \item \textbf{MSE (Ort. Kare Hata):}
+                      $\dfrac{1}{n}\sum (y_i - \hat{y}_i)^2$ — eğitimde optimize edilen kayıp!
+                \item \textbf{RMSE:} $\sqrt{\text{MSE}}$ (hedefle aynı birim).
+                \item \textbf{$R^2$ Skoru:} $1 - \dfrac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$ (\texttt{1.0}'a yaklaştıkça başarı artar).
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 4 — Konu 3}
+\end{frame}
+
+% ======================================================================
+% SLAYT 5 — KONU 4: LİNEER REGRESYON (SEZGİ VE MATEMATİK)
+% ======================================================================
+\begin{frame}{Konu 4: Lineer Regresyon — Sezgi ve Matematik}
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \centering
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}
+                % Axes
+                \draw[parrow] (0,0) -- (5.0,0) node[right, font=\scriptsize] {Saat ($x$)};
+                \draw[parrow] (0,0) -- (0,3.4) node[above, font=\scriptsize] {Puan ($y$)};
+                % Regression line y = 0.55x + 0.6
+                \draw[accIndigo, line width=1.6pt] (0.3,0.76) -- (4.7,3.18)
+                    node[above left, font=\scriptsize\bfseries, text=accIndigo] {$\hat{y} = wx + b$};
+                % Points & residuals
+                \foreach \px/\py/\yhat in {0.8/1.35/1.04, 1.5/1.10/1.43, 2.2/2.15/1.81, 3.0/2.05/2.25, 3.7/2.95/2.64, 4.4/2.75/3.02} {
+                    \draw[accRose, dashed, line width=0.9pt] (\px,\py) -- (\px,\yhat);
+                    \fill[accSky] (\px,\py) circle (3pt);
+                }
+                \node[font=\scriptsize, text=accRose] at (3.5, 1.25) {Artık: $e_i = y_i - \hat{y}_i$};
+            \end{tikzpicture}%
+            }
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \small
+            \begin{itemize}
+                \setlength\itemsep{0.4em}
+                \item Amaç: Noktaların arasından geçen \textbf{en iyi doğruyu} bulmaktır: $\hat{y} = w \cdot x + b$
+                \item \textbf{$w$ (eğim / ağırlık):} $x$ bir birim artınca $y$'deki ortalama değişim.
+                \item \textbf{$b$ (kesim / bias):} $x=0$ iken başlangıç değeri.
+                \item \textbf{Öğrenme Hedefi:} Az önce gördüğümüz \textbf{MSE} değerini en küçük yapan $(w, b)$ ikilisini hesaplamak!
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 5 — Konu 4}
+\end{frame}
+
+% ======================================================================
+% SLAYT 6 — KONU 5: LİNEER REGRESYON (SCIKIT-LEARN UYGULAMASI)
+% ======================================================================
+\begin{frame}[fragile]{Konu 5: Lineer Regresyon — Scikit-Learn Uygulaması}
+    \begin{columns}[T]
+        \begin{column}{0.54\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize\color{fgInk}, framesep=4pt]
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import (
+    mean_absolute_error, root_mean_squared_error, r2_score
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print("Egim (w):", model.coef_, "| Bias:", model.intercept_)
+print("MAE :", mean_absolute_error(y_test, y_pred))
+print("RMSE:", root_mean_squared_error(y_test, y_pred))
+print("R2  :", r2_score(y_test, y_pred))
+\end{lstlisting}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \small
+            \begin{block}{Neden Bu Kadar Temiz?}
+                \begin{itemize}
+                    \setlength\itemsep{0.35em}
+                    \item \texttt{fit()} tüm MSE minimizasyonunu tek satırda çözer.
+                    \item Sonu alt çizgili (\texttt{coef\_}, \texttt{intercept\_}) özellikler \textbf{veriden öğrenilen} değerlerdir.
+                    \item Yeni bir girdi için \texttt{model.predict([[7.5]])} hemen tahmin üretir.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 6 — Konu 5}
+\end{frame}
+
+% ======================================================================
+% SLAYT 7 — KONU 6: ÇOKLU & POLİNOM REGRESYON (OVERFITTING)
+% ======================================================================
+\begin{frame}{Konu 6: Çoklu / Polinom Regresyon ve Aşırı Öğrenme}
+    \centering
+    \resizebox{0.94\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.55cm]
+        % Underfitting
+        \node[pcard={fillAmber}{accAmber}, minimum width=3.9cm, minimum height=2.5cm] (u) at (0,0) {};
+        \node[font=\footnotesize\bfseries, text=accAmber] at (0,0.95) {Eksik Öğrenme (Underfit)};
+        \draw[accIndigo, line width=1.3pt] (-1.3,-0.6) -- (1.3,0.45);
+        \foreach \x/\y in {-1.2/-0.7, -0.6/0.1, 0.0/0.45, 0.6/0.1, 1.2/-0.65} {\fill[accSky] (\x,\y) circle (2.2pt);}
+        \node[font=\scriptsize, text=fgMuted] at (0,-0.95) {Model fazla basit (derece=1)};
+
+        % Good fit
+        \node[pcard={fillMint}{accMint}, minimum width=3.9cm, minimum height=2.5cm] (g) at (4.5,0) {};
+        \node[font=\footnotesize\bfseries, text=accMint!85!black] at (4.5,0.95) {Dengeli Öğrenme (İdeal)};
+        \draw[accMint!85!black, line width=1.4pt] plot[smooth] coordinates {(3.3,-0.65) (3.9,0.12) (4.5,0.45) (5.1,0.12) (5.7,-0.65)};
+        \foreach \x/\y in {3.3/-0.7, 3.9/0.1, 4.5/0.45, 5.1/0.1, 5.7/-0.65} {\fill[accSky] (\x,\y) circle (2.2pt);}
+        \node[font=\scriptsize, text=fgMuted] at (4.5,-0.95) {Genel örüntüyü yakalar (derece=2)};
+
+        % Overfitting
+        \node[pcard={fillRose}{accRose}, minimum width=3.9cm, minimum height=2.5cm] (o) at (9.0,0) {};
+        \node[font=\footnotesize\bfseries, text=accRose] at (9.0,0.95) {Aşırı Öğrenme (Overfit)};
+        \draw[accRose, line width=1.3pt] plot[smooth] coordinates {(7.8,-0.7) (8.1,0.4) (8.4,0.1) (8.7,-0.3) (9.0,0.45) (9.3,0.55) (9.6,0.1) (9.9,-0.2) (10.2,-0.65)};
+        \foreach \x/\y in {7.8/-0.7, 8.4/0.1, 9.0/0.45, 9.6/0.1, 10.2/-0.65} {\fill[accSky] (\x,\y) circle (2.2pt);}
+        \node[font=\scriptsize, text=fgMuted] at (9.0,-0.95) {Gürültüyü ezberler (derece=12)};
+    \end{tikzpicture}%
+    }
+    \vspace{0.45em}
+    \small
+    \begin{itemize}
+        \setlength\itemsep{0.3em}
+        \item \textbf{Çoklu Lineer Regresyon:} $\hat{y} = w_1 x_1 + w_2 x_2 + \dots + w_k x_k + b$ (ör. ev fiyatı = m² + oda + yaş).
+        \item \textbf{Polinom Regresyon:} \texttt{PolynomialFeatures(degree=d)} doğrusal olmayan eğrileri öğrenir; ancak doğru dereceyi \textbf{Doğrulama (\%16)} setinde seçmezsek model ezberler!
+    \end{itemize}
+    \nbcue{Slayt 7 — Konu 6}
+\end{frame}
+
+% ======================================================================
+% SLAYT 8 — KONU 7: LOJİSTİK REGRESYON (SINIFLANDIRMA)
+% ======================================================================
+\begin{frame}{Konu 7: Lojistik Regresyon (Sınıflandırma)}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.82, transform shape]
+                \draw[parrow] (-2.3,0) -- (2.5,0) node[right, font=\scriptsize] {$z$};
+                \draw[parrow] (0,-0.2) -- (0,2.7) node[above, font=\scriptsize] {$\sigma(z)$};
+                \draw[lineSoft, dashed] (-2.2,2.2) -- (2.3,2.2);
+                \node[left, font=\scriptsize, text=fgMuted] at (0,2.2) {$1.0$};
+                \draw[accAmber, dashed, line width=0.9pt] (-2.2,1.1) -- (2.3,1.1);
+                \node[right, font=\scriptsize, text=accAmber] at (1.1,1.3) {Eşik: $0.5$};
+                % Sigmoid curve
+                \draw[accIndigo, line width=1.7pt, domain=-2.2:2.2, samples=60]
+                    plot (\x, {2.2 / (1 + exp(-2.2*\x))});
+                \fill[accRose] (-1.6,0.12) circle (2.8pt);
+                \fill[accRose] (-0.9,0.28) circle (2.8pt);
+                \fill[accMint] (1.0,1.98) circle (2.8pt);
+                \fill[accMint] (1.7,2.14) circle (2.8pt);
+            \end{tikzpicture}
+            \vspace{0.15em}
+            {\small
+            \[
+                \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad z = w^\top x + b
+            \]}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \small
+            \begin{itemize}
+                \setlength\itemsep{0.35em}
+                \item Adında "regresyon" geçse de bir \textbf{sınıflandırma} algoritmasıdır!
+                \item Doğrusal skoru ($z$) \textbf{Sigmoid} fonksiyonuyla \texttt{[0, 1]} arası \textbf{olasılığa} dönüştürür.
+                \item Olasılık $\ge 0.5$ ise Sınıf \textbf{1}, aksi halde Sınıf \textbf{0} tahmin edilir.
+                \item \textbf{Örnekler:} Hastalık tespiti, e-posta spam filtresi, kredi onayı.
+                \item Scikit-Learn: \texttt{LogisticRegression()} ve \texttt{predict\_proba()}.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 8 — Konu 7}
+\end{frame}
+
+% ======================================================================
+% SLAYT 9 — KONU 8: K-EN YAKIN KOMŞU (KNN)
+% ======================================================================
+\begin{frame}{Konu 8: K-En Yakın Komşu (K-Nearest Neighbors — KNN)}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}
+                \draw[parrow] (0,0) -- (4.5,0) node[right, font=\scriptsize] {$x_1$};
+                \draw[parrow] (0,0) -- (0,3.5) node[above, font=\scriptsize] {$x_2$};
+                % Neighborhood circle
+                \draw[accIndigo, dashed, fill=fillIndigo, fill opacity=0.45, line width=1.1pt] (2.2,1.8) circle (1.05cm);
+                % Class A (Mint)
+                \foreach \x/\y in {1.6/2.1, 2.5/2.4, 2.8/2.9, 1.4/2.9, 3.3/2.3} {\fill[accMint] (\x,\y) circle (3.5pt);}
+                % Class B (Rose)
+                \foreach \x/\y in {2.6/1.2, 1.0/0.9, 1.8/0.6, 3.4/0.9, 3.8/1.4} {\fill[accRose] (\x,\y) circle (3.5pt);}
+                % New point
+                \node[star, draw=accIndigo, fill=accAmber, inner sep=2.5pt] at (2.2,1.8) {};
+                \node[font=\scriptsize\bfseries, text=accIndigo] at (2.2,3.18) {$K=3$: 2 Yeşil, 1 Kırmızı $\rightarrow$ Yeşil};
+            \end{tikzpicture}%
+            }
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \small
+            \begin{itemize}
+                \setlength\itemsep{0.35em}
+                \item \textbf{Temel Fikir:} "Bana en yakın $K$ komşun kimse, sen de o sınıftansın!"
+                \item \textbf{Mesafe Ölçümü:} Genellikle Öklid mesafesi kullanılır $\rightarrow$ \textbf{Ölçeklendirme zorunludur!}
+                \item \textbf{$K$ Seçimi (Validation setinde!):}
+                      \begin{itemize}
+                          \item Çok küçük $K$ ($K=1$): Gürültüye hassas (overfitting).
+                          \item Çok büyük $K$: Sınırları aşırı yumuşatır (underfitting).
+                      \end{itemize}
+                \item Scikit-Learn: \texttt{KNeighborsClassifier(n\_neighbors=5)}.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 9 — Konu 8}
+\end{frame}
+
+% ======================================================================
+% SLAYT 10 — KONU 9: KARAR AĞAÇLARI (DECISION TREE)
+% ======================================================================
+\begin{frame}{Konu 9: Karar Ağaçları (Decision Tree)}
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.86, transform shape]
+                \node[pcard={fillIndigo}{accIndigo}, font=\scriptsize\bfseries] (root) at (0,2.8) {Çalışma Saati $\ge 4$?};
+                \node[pcard={fillSky}{accSky}, font=\scriptsize\bfseries] (l1) at (-2.0,1.2) {Devam $\ge \%80$?};
+                \node[pcard={fillMint}{accMint}, font=\scriptsize\bfseries] (r1) at (2.0,1.2) {Geçti (Sınıf 1)};
+                \node[pcard={fillRose}{accRose}, font=\scriptsize\bfseries] (l2) at (-3.1,-0.4) {Kaldı (0)};
+                \node[pcard={fillMint}{accMint}, font=\scriptsize\bfseries] (r2) at (-0.9,-0.4) {Geçti (1)};
+
+                \draw[parrow] (root) -- node[above left, font=\scriptsize] {Hayır} (l1);
+                \draw[parrow] (root) -- node[above right, font=\scriptsize] {Evet} (r1);
+                \draw[parrow] (l1) -- node[left, font=\scriptsize] {Hayır} (l2);
+                \draw[parrow] (l1) -- node[right, font=\scriptsize] {Evet} (r2);
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \small
+            \begin{itemize}
+                \setlength\itemsep{0.45em}
+                \item Veriyi en saf gruplara ayıran \textbf{\texttt{if-else} sorularını} otomatik öğrenir (Gini / Entropi).
+                \item \textbf{Büyük Avantaj:} Ölçeklendirme gerektirmez ve insan gözüyle kolayca yorumlanır.
+                \item \textbf{Risk:} Sınırsız büyürse her örneği ezberler!
+                \item \textbf{Çözüm:} \texttt{max\_depth} parametresiyle derinliği sınırlamak.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 10 — Konu 9}
+\end{frame}
+
+% ======================================================================
+% SLAYT 11 — KONU 10: RASTGELE ORMAN (RANDOM FOREST)
+% ======================================================================
+\begin{frame}{Konu 10: Rastgele Orman (Random Forest — Topluluk Öğrenmesi)}
+    \centering
+    \resizebox{0.70\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[pcard={fillSky}{accSky}, text width=2.2cm, font=\scriptsize] (data) {{\bfseries Eğitim Verisi}\\[2pt]Alt örneklemler};
+
+        \node[pcard={fillMint}{accMint}, text width=2.1cm, font=\scriptsize, right=1.0cm of data, yshift=0.92cm] (t1) {{\bfseries Ağaç 1}\\[1pt]Tahmin: \textbf{1}};
+        \node[pcard={fillMint}{accMint}, text width=2.1cm, font=\scriptsize, right=1.0cm of data] (t2) {{\bfseries Ağaç 2}\\[1pt]Tahmin: \textbf{1}};
+        \node[pcard={fillRose}{accRose}, text width=2.1cm, font=\scriptsize, right=1.0cm of data, yshift=-0.92cm] (t3) {{\bfseries Ağaç $N$}\\[1pt]Tahmin: \textbf{0}};
+
+        \node[pcard={fillIndigo}{accIndigo}, text width=2.8cm, font=\scriptsize, right=1.1cm of t2] (vote) {{\bfseries Çoğunluk Oyu}\\[2pt]Son Karar: \textbf{Sınıf 1}};
+
+        \draw[parrow] (data) -- (t1);
+        \draw[parrow] (data) -- (t2);
+        \draw[parrow] (data) -- (t3);
+        \draw[parrow] (t1) -- (vote);
+        \draw[parrow] (t2) -- (vote);
+        \draw[parrow] (t3) -- (vote);
+    \end{tikzpicture}%
+    }
+    \vspace{0.3em}
+    \small
+    \begin{itemize}
+        \setlength\itemsep{0.25em}
+        \item \textbf{Fikir (Bagging):} Tek bir karar ağacına güvenmek yerine, rastgele veri ve özellik alt kümeleriyle eğitilmiş \textbf{yüzlerce ağacın ortak kararını} alır.
+        \item Overfitting'i ciddi ölçüde azaltır; tablo verilerinde (\textit{tabular data}) ilk denenen en güçlü modellerden biridir.
+        \item Bonus: \texttt{model.feature\_importances\_} ile hangi özelliğin en etkili olduğunu gösterir!
+    \end{itemize}
+    \nbcue{Slayt 11 — Konu 10}
+\end{frame}
+
+% ======================================================================
+% SLAYT 12 — KONU 11: SINIFLANDIRMA METRİKLERİ & KARMAŞIKLIK MATRİSİ
+% ======================================================================
+\begin{frame}{Konu 11: Sınıflandırma Değerlendirme — Karmaşıklık Matrisi}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \small
+            \begin{tabular}{cc|cc}
+                & & \multicolumn{2}{c}{\textbf{Tahmin}} \\
+                & & Negatif (0) & Pozitif (1) \\
+                \midrule
+                \multirow{2}{*}{\textbf{Gerçek}} & \textbf{0} & \colorbox{fillMint}{\textbf{TN}} & \colorbox{fillRose}{\textbf{FP}} \\
+                & \textbf{1} & \colorbox{fillRose}{\textbf{FN}} & \colorbox{fillMint}{\textbf{TP}} \\
+            \end{tabular}
+            \vspace{0.55em}
+            \begin{block}{Accuracy Neden Yetmez?}
+                1000 hastadan 990'ı sağlıklıysa, herkese "sağlıklı" diyen model \textbf{\%99 accuracy} alır ama hiçbir hastayı yakalayamaz!
+            \end{block}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \small
+            \begin{itemize}
+                \setlength\itemsep{0.35em}
+                \item \textbf{Accuracy (Doğruluk):} $\dfrac{TP + TN}{\text{Toplam}}$
+                \item \textbf{Precision (Kesinlik):} Pozitif dediklerimizin kaçı gerçekten pozitif? $\dfrac{TP}{TP + FP}$
+                \item \textbf{Recall (Duyarlılık):} Gerçek pozitiflerin kaçını yakaladık? $\dfrac{TP}{TP + FN}$
+                \item \textbf{F1-Score:} Precision ve Recall'ın harmonik ortalaması.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \nbcue{Slayt 12 — Konu 11}
+\end{frame}
+
+% ======================================================================
+% SLAYT 13 — KONU 12: BÜYÜK RESİM — HANGİ ALGORİTMA NE ZAMAN?
+% ======================================================================
+\begin{frame}{Konu 12: Büyük Resim — Hangi Algoritmayı Ne Zaman Seçmeli?}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{Algoritma} & \textbf{Görev} & \textbf{Güçlü Yönü} & \textbf{Dikkat Edilecek Nokta} \\
+        \midrule
+        \color{accIndigo}\textbf{Lineer Regresyon} & Regresyon & Hızlı, yorumlanabilir & Doğrusal ilişki varsayar \\
+        \color{accSky!85!black}\textbf{Lojistik Regresyon} & Sınıflandırma & Olasılık üretir, güçlü baz & Doğrusal karar sınırı \\
+        \color{accAmber}\textbf{KNN} & Sınıfl. / Reg. & Sezgisel, eğitimi yok & Ölçeklendirme şart; büyük veride yavaş \\
+        \color{accMint!85!black}\textbf{Karar Ağacı} & Sınıfl. / Reg. & Kurallar okunabilir & \texttt{max\_depth} olmazsa ezberler \\
+        \color{accMint!60!black}\textbf{Random Forest} & Sınıfl. / Reg. & Yüksek başarı, sağlam & Yorumlaması tek ağaçtan zor \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \vspace{0.7em}
+    \small
+    \begin{block}{Altın Kural}
+        Her zaman \textbf{basit bir modelle} (Lineer / Lojistik Regresyon) başlayın, hiperparametreleri \textbf{Doğrulama (\%16)} setinde seçin ve son karar için \textbf{Test (\%20)} setinde karşılaştırın!
+    \end{block}
+    \nbcue{Slayt 13 — Konu 12}
+\end{frame}
+
+\end{document}

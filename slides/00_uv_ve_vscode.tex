@@ -1,0 +1,327 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Ultra-minimalist frameless Beamer base
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}{\color{accIndigo}$\bullet$}
+\setbeamertemplate{enumerate items}[circle]
+
+% Clean Light Minimalist + Soft Pastel Palette (high projector readability)
+\definecolor{bgPage}{RGB}{250, 251, 254}    % #FAFBFE Crisp soft off-white
+\definecolor{fgInk}{RGB}{15, 23, 42}        % #0F172A Deep slate ink
+\definecolor{fgMuted}{RGB}{100, 116, 139}   % #64748B Muted slate
+\definecolor{lineSoft}{RGB}{226, 232, 240}  % #E2E8F0 Subtle divider
+\definecolor{codeBg}{RGB}{244, 246, 251}    % #F4F6FB Clean light code box
+
+% Soft pastel fills + crisp modern accents
+\definecolor{accIndigo}{RGB}{99, 102, 241}  % #6366F1 Indigo
+\definecolor{fillIndigo}{RGB}{238, 242, 255}% #EEF2FF Soft indigo
+\definecolor{accMint}{RGB}{16, 185, 129}    % #10B981 Mint/emerald
+\definecolor{fillMint}{RGB}{236, 253, 245}  % #ECFDF5 Soft mint
+\definecolor{accSky}{RGB}{14, 165, 233}     % #0EA5E9 Sky cyan
+\definecolor{fillSky}{RGB}{240, 249, 255}   % #F0F9FF Soft sky
+\definecolor{accRose}{RGB}{244, 63, 94}     % #F43F5E Coral rose
+\definecolor{fillRose}{RGB}{255, 241, 242}  % #FFF1F2 Soft rose
+\definecolor{accAmber}{RGB}{217, 119, 6}    % #D97706 Warm amber
+\definecolor{fillAmber}{RGB}{255, 251, 235} % #FFFBEB Soft amber
+
+% Beamer colors
+\setbeamercolor{background canvas}{bg=bgPage}
+\setbeamercolor{normal text}{fg=fgInk,bg=bgPage}
+\setbeamercolor{structure}{fg=accIndigo}
+\setbeamercolor{frametitle}{fg=fgInk,bg=bgPage}
+\setbeamercolor{block title}{bg=fillIndigo,fg=accIndigo}
+\setbeamercolor{block body}{bg=fillIndigo,fg=fgInk}
+\setbeamercolor{item projected}{bg=accIndigo,fg=white}
+
+% Packages (XeLaTeX / Tectonic)
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shadows}
+\usepackage{booktabs}
+\usepackage{listings}
+
+% Clean minimalist frametitle
+\setbeamertemplate{frametitle}{
+    \vspace*{0.6em}
+    {\Large\bfseries\color{fgInk}\insertframetitle}
+    \vspace*{0.25em}
+    \begin{tikzpicture}
+        \fill[lineSoft] (0,0) rectangle (\textwidth, 0.8pt);
+        \fill[accIndigo] (0,0) rectangle (2.2cm, 1.8pt);
+    \end{tikzpicture}
+    \vspace*{0.2em}
+}
+
+% Minimal footline
+\setbeamertemplate{footline}{
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1.4em]{author}%
+            \scriptsize\color{fgMuted}Milli Teknoloji Atölyesi \;\color{lineSoft}|\;\color{fgMuted} \texttt{uv} ve VS Code Rehberi
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=1.4em]{author}%
+            \hfill\scriptsize\color{fgMuted}\insertframenumber\,/\,\inserttotalframenumber
+        \end{beamercolorbox}%
+    }
+}
+
+% Clean minimalist Title Page
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[bgPage] (current page.south west) rectangle (current page.north east);
+        \fill[fillSky] ([xshift=-1.6cm,yshift=-1.2cm]current page.north east) circle (3.6cm);
+        \fill[fillIndigo] ([xshift=-4.2cm,yshift=1.0cm]current page.south east) circle (2.0cm);
+        \fill[fillMint] ([xshift=-0.8cm,yshift=2.2cm]current page.south east) circle (1.4cm);
+    \end{tikzpicture}
+
+    \vspace*{2.1cm}
+    \begin{minipage}{0.76\textwidth}
+        {\scriptsize\bfseries\color{accIndigo}MİLLİ TEKNOLOJİ ATÖLYESİ \;\textbullet\; 2026\par}
+        \vspace*{0.7em}
+        {\fontsize{26}{32}\selectfont\bfseries\color{fgInk}\inserttitle\par}
+        \vspace*{0.5em}
+        {\large\color{fgMuted}\insertsubtitle\par}
+        \vspace*{1.4cm}
+        \begin{tikzpicture}
+            \fill[accSky] (0,0) rectangle (1.6cm, 2.5pt);
+            \fill[accIndigo] (1.7cm,0) rectangle (2.5cm, 2.5pt);
+            \fill[accMint] (2.6cm,0) rectangle (3.1cm, 2.5pt);
+        \end{tikzpicture}
+        \vspace*{0.5em}\\
+        {\small\color{fgMuted}\insertauthor\par}
+    \end{minipage}
+}
+
+% Auto-sizing minimalist TikZ cards
+\tikzset{
+    pcard/.style 2 args={
+        rectangle, rounded corners=7pt,
+        fill=#1, draw=#2!55, line width=0.9pt,
+        inner xsep=9pt, inner ysep=6pt,
+        align=center, text=fgInk,
+        drop shadow={shadow xshift=0pt, shadow yshift=-2pt, opacity=0.07, fill=fgInk}
+    },
+    parrow/.style={
+        -{Stealth[length=6pt,width=4.5pt]}, line width=1.1pt, color=fgMuted
+    }
+}
+
+% Clean light syntax highlighting (Shell / Bash)
+\lstdefinestyle{shcode}{
+    language=bash,
+    backgroundcolor=\color{codeBg},
+    basicstyle=\ttfamily\footnotesize\color{fgInk},
+    keywordstyle=\color{accIndigo}\bfseries,
+    stringstyle=\color{accMint!80!black},
+    commentstyle=\color{fgMuted}\itshape,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{lineSoft},
+    breaklines=true,
+    tabsize=4,
+    xleftmargin=0.4em,
+    xrightmargin=0.4em,
+    framesep=5pt,
+    literate=
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+        {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
+        {ı}{{\i}}1    {İ}{{\.{I}}}1
+        {ö}{{\"o}}1   {Ö}{{\"O}}1
+        {ş}{{\c{s}}}1 {Ş}{{\c{S}}}1
+        {ü}{{\"u}}1   {Ü}{{\"U}}1
+}
+\lstset{style=shcode}
+
+% Metadata
+\title{\texttt{uv} ve VS Code ile Modern Python}
+\subtitle{Hızlı, Tekrarlanabilir ve Sorunsuz Geliştirme Ortamı}
+\author{Python ve Yapay Zeka Atölyesi}
+\date{2026}
+
+\begin{document}
+
+% ======================================================================
+% SLAYT 1 — KAPAK
+% ======================================================================
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% ======================================================================
+% SLAYT 2 — NEDEN uv?
+% ======================================================================
+\begin{frame}{1. Neden \texttt{uv}? (\texttt{pip + venv} vs. \texttt{uv})}
+    \begin{itemize}
+        \setlength\itemsep{0.35em}
+        \small
+        \item \textbf{\texttt{uv}}, Rust ile yazılmış modern bir Python proje ve paket yöneticisidir (\texttt{pip}, \texttt{venv} ve \texttt{pyenv}'in yerini tek araçta alır).
+        \item \textbf{"Benim bilgisayarımda çalışıyordu!"} sorununu herkesin aynı Python ve kütüphane sürümlerini kurmasını sağlayarak çözer.
+    \end{itemize}
+    \vspace{0.45em}
+    \centering
+    \resizebox{0.96\textwidth}{!}{%
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Özellik} & \textbf{Klasik (\texttt{pip + venv})} & \textbf{Modern (\texttt{uv})} \\
+        \midrule
+        Kurulum Hızı & Yavaş (dakikalar sürebilir) & \color{accMint!85!black}\textbf{10--100x daha hızlı} (saniyeler) \\
+        Python Sürümü & Elle indirip kurmak gerekir & \color{accIndigo}\textbf{Otomatik} (\texttt{.python-version}) \\
+        Sanal Ortam & Elle \texttt{venv} oluştur \& aktive et & \color{accIndigo}\textbf{Otomatik} (\texttt{.venv/} yönetilir) \\
+        Tekrarlanabilirlik & \texttt{requirements.txt} sık bozulur & \color{accMint!85!black}\textbf{Birebir aynı ortam} (\texttt{uv.lock}) \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{frame}
+
+% ======================================================================
+% SLAYT 3 — TEMEL DOSYALAR VE KOMUTLAR
+% ======================================================================
+\begin{frame}[fragile]{2. \texttt{uv} Proje Yapısı ve Temel Komutlar}
+    \centering
+    \resizebox{0.94\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.5cm]
+        \node[pcard={fillSky}{accSky}, text width=3.1cm, font=\scriptsize, text=fgMuted] (cfg)
+            {{\footnotesize\bfseries\color{accSky!85!black}Proje Tanımı}\\[2pt]\texttt{pyproject.toml}\\ \texttt{.python-version}};
+        \node[pcard={fillAmber}{accAmber}, text width=2.8cm, font=\scriptsize, text=fgMuted, right=of cfg] (lock)
+            {{\footnotesize\bfseries\color{accAmber}Sürüm Kilidi}\\[2pt]\texttt{uv.lock}\\(tam sürümler)};
+        \node[pcard={fillIndigo}{accIndigo}, text width=2.5cm, font=\scriptsize, text=fgMuted, right=of lock] (cmd)
+            {{\footnotesize\bfseries\color{accIndigo}Tek Komut}\\[2pt]\texttt{uv sync}};
+        \node[pcard={fillMint}{accMint}, text width=3.0cm, font=\scriptsize, text=fgMuted, right=of cmd] (venv)
+            {{\footnotesize\bfseries\color{accMint!85!black}İzole Ortam}\\[2pt]\texttt{.venv/}\\(Python + paketler)};
+
+        \draw[parrow] (cfg) -- (lock);
+        \draw[parrow] (lock) -- (cmd);
+        \draw[parrow] (cmd) -- (venv);
+    \end{tikzpicture}%
+    }
+    \vspace{0.55em}
+\begin{lstlisting}
+uv sync                  # Projeyi ve .venv ortamini tek komutta kurar
+uv add pandas seaborn    # Yeni kutuphane ekler (pyproject.toml + uv.lock guncellenir)
+uv remove seaborn        # Kutuphaneyi temizce kaldirir
+uv run python app.py     # .venv'i elle aktive etmeden kodu calistirir
+uv init yeni-proje       # Sifirdan yeni bir uv projesi baslatir
+\end{lstlisting}
+\end{frame}
+
+% ======================================================================
+% SLAYT 4 — VS CODE KURULUMU VE PYTHON YORUMLAYICI
+% ======================================================================
+\begin{frame}[fragile]{3. VS Code İçinde \texttt{uv} Kullanımı: Python Ortamı}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \footnotesize
+            \begin{block}{Gerekli 2 VS Code Eklentisi}
+                \begin{itemize}
+                    \item \textbf{Python} (\textit{Microsoft})
+                    \item \textbf{Jupyter} (\textit{Microsoft})
+                \end{itemize}
+            \end{block}
+            \vspace{0.3em}
+            \begin{enumerate}
+                \setlength\itemsep{0.25em}
+                \item Proje klasörünü VS Code ile açın (\texttt{File $\rightarrow$ Open Folder}).
+                \item Entegre terminalde (\texttt{Ctrl + `}) \texttt{uv sync} çalıştırın.
+                \item Komut Paletini açın: \textbf{\texttt{Ctrl + Shift + P}}.
+                \item \textbf{\texttt{Python: Select Interpreter}} yazın ve \textbf{\texttt{.venv}} ortamını seçin.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \vspace{0.15em}
+            \begin{block}{VS Code Neyi Otomatik Algılar?}
+                \small
+                \texttt{uv sync} proje kökünde \texttt{.venv/} klasörünü oluşturur. VS Code bu yolu otomatik görür:
+                \begin{itemize}
+                    \item \textbf{Windows:} \texttt{.venv\textbackslash Scripts\textbackslash python.exe}
+                    \item \textbf{macOS/Linux:} \texttt{.venv/bin/python}
+                \end{itemize}
+            \end{block}
+            \vspace{0.45em}
+            \footnotesize\color{fgMuted}
+            \textbf{Sonuç:} Kod tamamlama (IntelliSense), hata kontrolü ve \texttt{Run} tuşu artık doğrudan \texttt{uv}'nin kurduğu izole ortamı kullanır!
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAYT 5 — VS CODE İÇİNDE JUPYTER NOTEBOOK + uv
+% ======================================================================
+\begin{frame}[fragile]{4. VS Code İçinde Jupyter Notebook (\texttt{.ipynb}) ve \texttt{uv}}
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \small
+            \begin{enumerate}
+                \setlength\itemsep{0.45em}
+                \item Herhangi bir \texttt{.ipynb} dosyasını VS Code içinde açın.
+                \item Sağ üst köşedeki \textbf{Select Kernel} butonuna tıklayın.
+                \item \textbf{Python Environments} seçeneğine girin.
+                \item Yanında \textbf{\texttt{.venv}} yazan proje ortamını seçin ve hücreleri \texttt{Shift + Enter} ile çalıştırın.
+            \end{enumerate}
+            \vspace{0.35em}
+            \footnotesize\color{fgMuted}
+            \textbf{İpucu:} Yeni bir paket eklediğinizde (\texttt{uv add ...}) defterin üstündeki \textbf{Restart} tuşuna basmanız yeterlidir.
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{Kendi Projenizde Jupyter İçin}
+                \small
+                VS Code'un \texttt{.venv} çekirdeğini çalıştırabilmesi için ortamda \texttt{ipykernel} bulunmalıdır (atölye depomuzda hazır kuruludur):
+            \end{block}
+            \vspace{0.3em}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize\color{fgInk}]
+# Kendi projenizde ilk kez kurarken:
+uv add --dev ipykernel
+
+# Notebook hucresinden hizli paket ekleme:
+!uv add plotly
+\end{lstlisting}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAYT 6 — HIZLI BAŞLANGIÇ VE ALTIN KURALLAR
+% ======================================================================
+\begin{frame}{5. Özet: Atölyede 4 Adımda Sorunsuz Çalışma}
+    \centering
+    \resizebox{0.96\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.45cm]
+        \node[pcard={fillSky}{accSky}, text width=2.7cm, font=\scriptsize, text=fgMuted] (s1)
+            {{\footnotesize\bfseries\color{accSky!85!black}1. Klonla \& Aç}\\[2pt]Depoyu VS Code'da aç};
+        \node[pcard={fillIndigo}{accIndigo}, text width=2.7cm, font=\scriptsize, text=fgMuted, right=of s1] (s2)
+            {{\footnotesize\bfseries\color{accIndigo}2. Ortamı Kur}\\[2pt]\texttt{uv sync} çalıştır};
+        \node[pcard={fillAmber}{accAmber}, text width=2.9cm, font=\scriptsize, text=fgMuted, right=of s2] (s3)
+            {{\footnotesize\bfseries\color{accAmber}3. \texttt{.venv} Seç}\\[2pt]Interpreter / Kernel};
+        \node[pcard={fillMint}{accMint}, text width=2.7cm, font=\scriptsize, text=fgMuted, right=of s3] (s4)
+            {{\footnotesize\bfseries\color{accMint!85!black}4. Kodla!}\\[2pt]\texttt{Shift+Enter} / \texttt{uv run}};
+
+        \draw[parrow] (s1) -- (s2);
+        \draw[parrow] (s2) -- (s3);
+        \draw[parrow] (s3) -- (s4);
+    \end{tikzpicture}%
+    }
+    \vspace{0.75em}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{\color{accMint!85!black}Yapılması Gerekenler}
+                \small
+                \begin{itemize}
+                    \item Paket eklerken daima \texttt{uv add <paket>} kullanın.
+                    \item Çekirdek / yorumlayıcı olarak \texttt{.venv} seçin.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{\color{accRose}Kaçınılması Gerekenler}
+                \small
+                \begin{itemize}
+                    \item Global Python'a \texttt{pip install} yapmayın.
+                    \item \texttt{.venv/} klasörünü Git'e göndermeyin (\texttt{.gitignore}).
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\end{document}

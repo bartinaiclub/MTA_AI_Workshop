@@ -22,10 +22,15 @@ MTA_AI_Workshop/
 ├── notebooks/                  # Ders ve uygulama defterleri (.ipynb)
 │   ├── 00_kodlamaya_giris.ipynb        # Kodlamaya giriş, neden Python ve ilk fonksiyon
 │   ├── 00_kurulum_testi.ipynb          # Ortam doğrulama defteri
-│   └── 01_hafta_python_temelleri.ipynb # 1. Hafta: Değişkenlerden sınıflara Python temelleri
-├── slides/                     # LaTeX Beamer sunum taslakları (.tex)
+│   ├── 01_hafta_python_temelleri.ipynb # 1. Hafta: Değişkenlerden sınıflara Python temelleri
+│   ├── 02_python_giris.ipynb           # Python'a Giriş (slaytla birebir eşli)
+│   └── 03_scikit_learn_ml.ipynb        # Scikit-Learn ile ML Algoritmaları (slaytla birebir eşli)
+├── slides/                     # LaTeX Beamer sunum taslakları (.tex / .pdf)
 │   ├── 00_kodlamaya_giris.tex          # Kodlamaya giriş ve neden Python (TikZ diyagramlı)
+│   ├── 00_uv_ve_vscode.tex             # uv ve VS Code ile modern Python ortamı rehberi
 │   ├── 01_yapay_zekaya_giris.tex       # Yapay zekaya giriş (nöron, perseptron, AI kışı, MLP, ANN)
+│   ├── 02_python_giris.tex             # Python'a Giriş
+│   ├── 03_scikit_learn_ml.tex          # Scikit-Learn ile ML Algoritmaları
 │   └── slide_structure.tex             # 1. Hafta sunum şablonu
 ├── src/                        # Ortak Python modülleri ve yardımcı betikler
 └── data/                       # Atölyede kullanılacak örnek veri setleri
